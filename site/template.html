@@ -438,10 +438,11 @@ const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + '
    another node, or none, is selected. 'hover' says the pointer moved onto another node, or off them all.
    Each map type is a renderer with one interface. height() gives the canvas height it wants at a width. geometry()
    lays the map out for a focus, a size and the rings, and blend() mixes two geometries during a zoom. cells() gives
-   the cells in sight, each with its node. path() and outline() draw a cell and labels() names the cells. hit() finds
-   the cell at a point, reach() is the smaller side of a cell as a tap target, and report() gives its box for the
-   test report. A renderer may also have load(), for the libraries it needs first, edge(), to stroke a cell after it
-   is filled, and opens(), for the node a click on a cell zooms to when that is not the cell's own. */
+   the cells in sight, each with its node. path() traces a cell to fill it, outline() draws a cell's outline and
+   labels() names the cells. hit() finds the cell at a point, reach() is the smaller side of a cell as a tap target,
+   and report() gives its box for the test report. A renderer may also have load(), for the libraries it needs first,
+   edge(), to stroke a cell after it is filled, opens(), for the node a click on a cell zooms to when that is not the
+   cell's own, and fill(), to fill all its cells at once in place of path(). */
 const NARROW_MAP = 520;  // Below this width the map works as on a phone: two rings, taller rows and larger targets.
 function createMap(box, opts) {
   'use strict';
@@ -537,18 +538,22 @@ function createMap(box, opts) {
      is shorter than the floor, so every child has room for its name and a finger: the larger children give up the
      length. Where the floor does not fit, every child keeps its share. Inside a child everything keeps its
      proportions, and outside the focus the map runs on in a straight line, so two warps blend smoothly. The warp gives
-     where a point of the span falls along the length. */
+     where a point of the span falls along the length. A zoom frame asks it four times for each cell, so it finds the
+     child holding the point by halving the list of children. */
   function warpFor(f, length, floor) {
-    const kids = f.children || [], [f0, f1] = span.get(f), h = floored(kids.map(k => span.get(k)[1] - span.get(k)[0]), length, floor);
-    const stops = [];
-    let y = 0;
-    kids.forEach((k, i) => { const [a, b] = span.get(k); stops.push([a, b, y, y + h[i]]); y += h[i]; });
+    const kids = f.children || [], n = kids.length, [f0, f1] = span.get(f);
+    const h = floored(kids.map(k => span.get(k)[1] - span.get(k)[0]), length, floor);
+    // Child i spans a[i] to b[i] and is drawn from y[i] to y[i + 1].
+    const a = new Float64Array(n), b = new Float64Array(n), y = new Float64Array(n + 1);
+    kids.forEach((k, i) => { [a[i], b[i]] = span.get(k); y[i + 1] = y[i] + h[i]; });
     const scale = length / (f1 - f0);
     return x => {
-      if (x <= f0 || !stops.length) return (x - f0) * scale;
+      if (x <= f0 || !n) return (x - f0) * scale;
       if (x >= f1) return length + (x - f1) * scale;
-      for (const [a, b, y0, y1] of stops) if (x <= b) return y0 + (x - a) / (b - a) * (y1 - y0);
-      return length;
+      if (x > b[n - 1]) return length;
+      let lo = 0, hi = n - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (x <= b[mid]) hi = mid; else lo = mid + 1; }
+      return y[lo] + (x - a[lo]) / (b[lo] - a[lo]) * (y[lo + 1] - y[lo]);
     };
   }
 
@@ -582,7 +587,19 @@ function createMap(box, opts) {
       })(top);
       return out;
     },
-    path(c) { ctx.rect(c.x, c.y, c.w - 1, c.h - (c.h > 3 ? 1 : 0)); },
+    // A cell is drawn with a 1 px gap below it, unless it is 3 px tall or less. Those rows meet, so a run of them in one
+    // column and one colour is drawn as one rect: a column of a thousand hairline rows takes a few dozen.
+    fill(list) {
+      let run = null;
+      const draw = () => { if (run) { ctx.fillStyle = run.fill; ctx.fillRect(run.x, run.y, run.w - 1, run.thin ? run.h : run.h - 1); } };
+      for (const c of list) {
+        const fill = cellFill(c), thin = c.h <= 3;
+        if (thin && run && run.thin && fill === run.fill && c.x === run.x && c.w === run.w && Math.abs(c.y - run.y - run.h) < 1e-6) { run.h += c.h; continue; }
+        draw();
+        run = { fill, x: c.x, y: c.y, w: c.w, h: c.h, thin };
+      }
+      draw();
+    },
     outline(c) { ctx.strokeRect(c.x + 1, c.y + 1, c.w - 3, Math.max(1, c.h - 3)); },
     hit(list, x, y) { return list.find(c => x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) || null; },
     reach: c => Math.min(c.w, c.h),
@@ -662,11 +679,20 @@ function createMap(box, opts) {
       if (r0) { ctx.moveTo(c.cx + r0, c.cy); ctx.arc(c.cx, c.cy, r0, TAU, 0, true); }
       return;
     }
-    const s = c.a1 - c.a0, p1 = Math.min(s / 4, inset / r1), p0 = r0 && Math.min(s / 4, inset / r0), a = c.a0 + p1 - up;
+    const s = c.a1 - c.a0, p1 = Math.min(s / 4, inset / r1), p0 = r0 && Math.min(s / 4, inset / r0);
+    const a = c.a0 + p1 - up, b = c.a1 - p1 - up, to = (r, angle) => ctx.lineTo(c.cx + r * Math.cos(angle), c.cy + r * Math.sin(angle));
     ctx.moveTo(c.cx + r1 * Math.cos(a), c.cy + r1 * Math.sin(a));
-    ctx.arc(c.cx, c.cy, r1, a, c.a1 - p1 - up);
-    if (r0) ctx.arc(c.cx, c.cy, r0, c.a1 - p0 - up, c.a0 + p0 - up, true);
-    else ctx.lineTo(c.cx, c.cy);
+    // An arc that bows out less than a twentieth of a pixel from its chord is drawn as the chord, which is cheaper.
+    // Most arcs of a zoom frame are that thin.
+    if (r1 * (1 - Math.cos((b - a) / 2)) < 0.05) {
+      to(r1, b);
+      if (r0) { to(r0, c.a1 - p0 - up); to(r0, c.a0 + p0 - up); }
+      else ctx.lineTo(c.cx, c.cy);
+    } else {
+      ctx.arc(c.cx, c.cy, r1, a, b);
+      if (r0) ctx.arc(c.cx, c.cy, r0, c.a1 - p0 - up, c.a0 + p0 - up, true);
+      else ctx.lineTo(c.cx, c.cy);
+    }
     ctx.closePath();
   }
   const radius = sz => Math.min(sz.w, sz.h) / 2 - 2;
@@ -981,13 +1007,16 @@ function createMap(box, opts) {
     ctx.clearRect(0, 0, size.w, size.h);
     cells = R.cells(geometry, root, size);
     // A cell may fade, as in the territory's zoom, be hollow, as a region with districts is, or have an edge.
-    for (const c of cells) {
-      ctx.globalAlpha = c.alpha ?? 1;
-      ctx.beginPath(); R.path(c);
-      if (!c.hollow) { ctx.fillStyle = cellFill(c); ctx.fill(); }
-      if (R.edge) R.edge(c);
+    if (R.fill) R.fill(cells);
+    else {
+      for (const c of cells) {
+        ctx.globalAlpha = c.alpha ?? 1;
+        ctx.beginPath(); R.path(c);
+        if (!c.hollow) { ctx.fillStyle = cellFill(c); ctx.fill(); }
+        if (R.edge) R.edge(c);
+      }
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
     const sel = selected && cells.find(c => c.d === selected);
     outlined = sel ? sel.d : null;
     if (sel) { ctx.lineWidth = 2; ctx.strokeStyle = INK; R.outline(sel); }
@@ -1015,9 +1044,12 @@ function createMap(box, opts) {
     // Lay out the labels of the end of the zoom now, so no frame of it waits for text measurement and the last
     // frame draws them as they are.
     settled = { geometry: to, labels: R.labels(R.cells(to, root, size), focus, false) };
-    const from = geometry, start = performance.now();
-    let frames = 0;
+    // The tween starts on the second frame. The first paints what else the zoom changed on the page, such as the
+    // panel and the path, and a frame that also drew the whole map would run late.
+    const from = geometry;
+    let start = 0, frames = 0;
     const step = now => {
+      if (!start) { start = now; raf = requestAnimationFrame(step); return; }
       const t = Math.max(0, Math.min(1, (now - start) / ZOOM_MS));
       moving = t < 1;
       geometry = moving ? R.blend(from, to, d3.easeCubicInOut(t)) : to;
