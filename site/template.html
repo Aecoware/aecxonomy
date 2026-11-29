@@ -473,6 +473,9 @@ function createMap(box, opts) {
   // settled holds the labels of the end of the last zoom. Labels depend on the cells and the focus alone: anything
   // else that changes them must clear it.
   let raf = 0, moving = false, lastZoom = { ms: 0, frames: 0 }, settled = null, wanted = type, resizeLater = false;
+  // A pinch in progress: the concept it heads for (none going up), the next level and its layout, how far along it
+  // is (0 to 1) and whether it is settling. See "pinch and Ctrl + wheel".
+  let pinch = null, pinchRaf = 0, pinchRest = 0, pinchHeld = false, gestureScale = 1;
   const span = new Map(), fills = new Map();
 
   // Each node's span of the map, from 0 to 1 for the root: its share of its parent's span by the concepts it holds.
@@ -1038,6 +1041,8 @@ function createMap(box, opts) {
   // Lay the map out for the focus and draw it, in one eased tween when animated. Reduced motion makes it instant.
   function render(animate) {
     cancelAnimationFrame(raf);
+    // A click, a key or a command ends a pinch where it is.
+    cancelAnimationFrame(pinchRaf); pinchRaf = 0; clearTimeout(pinchRest); pinch = null;
     moving = false;
     // A zoom cut short by this one may have left a new size waiting. The map takes it now, without a tween.
     if (resizeLater) { resizeLater = false; if (resize()) return; }
@@ -1131,6 +1136,118 @@ function createMap(box, opts) {
     emit('select', selected);
     redraw();
   }
+
+  /* ---------- pinch and Ctrl + wheel ----------
+     A touchpad pinch reaches the page as wheel events with the Ctrl key, or in Safari as gesture events with a scale.
+     Over the map they zoom the map, not the page. A pinch drives the map type's own zoom blend with the fingers, one
+     level at a time: spread, toward the child of the focus that holds the concept under the pointer; together, toward
+     the parent of the focus. A whole level makes that level the focus, and the pinch goes on toward the same concept.
+     Letting go finishes the zoom past halfway and springs back short of it. A pinch never selects. A wheel click with
+     Ctrl zooms one level with the usual tween, and with reduced motion a pinch zooms one level at once. */
+  const PINCH_LEVEL = 60;  // how far a pinch moves for one level, in wheel units: 100 × the log of the scale
+  const PINCH_REST = 160;  // ms without a pinch event that count as letting go
+  const SETTLE_MS = 180;
+  // The child of the focus that holds a concept, if it has children to show. None for the focus or outside it.
+  function stepToward(d) {
+    while (d && d.parent !== focus) d = d.parent;
+    return d && d.children ? d : null;
+  }
+  function beginLevel(inward, toward) {
+    const target = inward ? stepToward(toward) : focus.parent;
+    if (!target) return null;
+    moving = true;
+    return { inward, toward, target, from: geometry, to: RENDERERS[type].geometry(target, size, rings), p: 0, settling: false };
+  }
+  const takeLevel = P => { focus = P.target; describe(); emit('focus', focus); geometry = P.to; };
+  function pinchFrame() {
+    pinchRaf = 0;
+    if (pinch) { geometry = RENDERERS[type].blend(pinch.from, pinch.to, pinch.p); draw(); }
+  }
+  // Moves the pinch by some wheel units, positive as the fingers spread, at the point an event gives.
+  function pinchBy(units, e) {
+    if (!root || !geometry || !units) return;
+    clearTimeout(pinchRest);
+    if (reduced()) {
+      if (!pinchHeld) { const d = units > 0 ? stepToward(cellAt(e)?.d) : focus.parent; if (d) zoomTo(d); }
+      pinchHeld = true;
+      pinchRest = setTimeout(() => { pinchHeld = false; }, PINCH_REST);
+      return;
+    }
+    if (pinch?.settling) { pinch.settling = false; cancelAnimationFrame(pinchRaf); pinchRaf = 0; }
+    if (!pinch) {
+      if (moving) return;  // a zoom after a click ends first
+      pinch = beginLevel(units > 0, cellAt(e)?.d);
+      if (!pinch) return;
+    }
+    let p = pinch.p + (pinch.inward ? units : -units) / PINCH_LEVEL;
+    while (p >= 1) {
+      takeLevel(pinch);
+      const next = beginLevel(pinch.inward, pinch.toward);
+      if (!next) { pinch = null; moving = false; p = 0; break; }
+      pinch = next; p -= 1;
+    }
+    if (pinch && p < 0) {
+      // The fingers turned back past where this level started: the pinch goes on the other way.
+      const back = -p * PINCH_LEVEL * (pinch.inward ? -1 : 1);
+      geometry = pinch.from; pinch = null; moving = false;
+      pinchBy(back, e);
+      if (!pinch) redraw();
+      return;
+    }
+    if (!pinch) { redraw(); return; }
+    pinch.p = p;
+    if (!pinchRaf) pinchRaf = requestAnimationFrame(pinchFrame);
+    pinchRest = setTimeout(settle, PINCH_REST);
+  }
+  // The fingers let go: the pinch finishes the level past halfway, or springs back, in a short eased tween. Its last
+  // frame draws labels laid out here, outside any frame.
+  function settle() {
+    const P = pinch;
+    if (!P || P.settling) return;
+    const R = RENDERERS[type], end = P.p >= 0.5 ? 1 : 0, from = P.p, start = performance.now();
+    const final = end ? P.to : P.from;
+    settled = { geometry: final, labels: R.labels(R.cells(final, root, size), end ? P.target : focus, false) };
+    P.settling = true;
+    cancelAnimationFrame(pinchRaf);
+    const step = now => {
+      if (pinch !== P || !P.settling) return;
+      const t = Math.min(1, (now - start) / SETTLE_MS);
+      if (t < 1) {
+        P.p = from + (end - from) * d3.easeCubicOut(t);
+        geometry = R.blend(P.from, P.to, P.p); draw();
+        pinchRaf = requestAnimationFrame(step);
+        return;
+      }
+      pinch = null; pinchRaf = 0;
+      if (end) { focus = P.target; describe(); }
+      geometry = final; moving = false; draw();
+      // The page hears of the new focus after this frame, so the panel and the zoom path it redraws paint in a frame
+      // of their own, as in a zoom after a click.
+      if (end) setTimeout(() => { if (focus === P.target) emit('focus', focus); });
+      if (resizeLater) { resizeLater = false; setTimeout(resize); }
+    };
+    pinchRaf = requestAnimationFrame(step);
+  }
+  cv.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;  // a plain scroll scrolls the page
+    e.preventDefault();
+    if (e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50) {
+      // A wheel click: a line, or a step of about 100 px. A pinch moves by small fractions.
+      if (pinch || !root) return;
+      zoomTo(e.deltaY < 0 ? stepToward(cellAt(e)?.d) : focus.parent);
+      return;
+    }
+    pinchBy(-e.deltaY, e);
+  }, { passive: false });
+  // Safari: the scale is how far the fingers have spread since the gesture began.
+  cv.addEventListener('gesturestart', e => { e.preventDefault(); gestureScale = 1; });
+  cv.addEventListener('gesturechange', e => {
+    e.preventDefault();
+    pinchBy(100 * Math.log(e.scale / gestureScale), e);
+    gestureScale = e.scale;
+  });
+  cv.addEventListener('gestureend', e => { e.preventDefault(); clearTimeout(pinchRest); settle(); });
+
   return {
     setTree(top) {
       const lost = selected;
