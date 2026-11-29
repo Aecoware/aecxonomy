@@ -42,8 +42,8 @@ def click_cell(page, c):
     page.locator(CANVAS).click(position=c["mid"])
 
 
-def full_screen_button(page, exit=False):
-    return page.locator(".bar").get_by_role("button", name="Exit full screen" if exit else "Full screen", exact=True)
+def full_screen_button(page, leaving=False):
+    return page.locator(".bar").get_by_role("button", name="Exit full screen" if leaving else "Full screen", exact=True)
 
 
 def in_full_screen(page):
@@ -79,3 +79,22 @@ def children(taxonomy, code):
 def concepts_under(taxonomy, code):
     """How many concepts a concept holds, itself included."""
     return 1 + sum(concepts_under(taxonomy, k) for k in children(taxonomy, code))
+
+
+def branches(taxonomy):
+    return children(taxonomy, "")
+
+
+def biggest_branch(taxonomy):
+    """The branch that holds the most concepts."""
+    return max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
+
+
+def frame_tasks(trace):
+    """How long each main-thread task that ran a frame's animation callback took, in ms, from a performance trace."""
+    events = [e for e in trace if e.get("ph") == "X" and "dur" in e]
+    callbacks = [e for e in events if e["name"] == "FireAnimationFrame"]
+    main = {e["tid"] for e in callbacks}
+    tasks = [e for e in events if e["name"] == "ThreadControllerImpl::RunTask" and e["tid"] in main]
+    holding = [t for t in tasks if any(t["ts"] <= c["ts"] and c["ts"] + c["dur"] <= t["ts"] + t["dur"] for c in callbacks)]
+    return [t["dur"] / 1000 for t in holding]

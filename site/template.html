@@ -475,7 +475,7 @@ function createMap(box, opts) {
   let raf = 0, moving = false, lastZoom = { ms: 0, frames: 0 }, settled = null, wanted = type, resizeLater = false;
   // A pinch in progress: the concept it heads for (none going up), the next level and its layout, how far along it
   // is (0 to 1) and whether it is settling. See "pinch and Ctrl + wheel".
-  let pinch = null, pinchRaf = 0, pinchRest = 0, pinchHeld = false, gestureScale = 1;
+  let pinch = null, pinchRaf = 0, letGoTimer = 0, zoomedThisPinch = false, gestureScale = 1, touching = false;
   const span = new Map(), fills = new Map();
 
   // Each node's span of the map, from 0 to 1 for the root: its share of its parent's span by the concepts it holds.
@@ -1042,7 +1042,7 @@ function createMap(box, opts) {
   function render(animate) {
     cancelAnimationFrame(raf);
     // A click, a key or a command ends a pinch where it is.
-    cancelAnimationFrame(pinchRaf); pinchRaf = 0; clearTimeout(pinchRest); pinch = null;
+    cancelAnimationFrame(pinchRaf); pinchRaf = 0; pinch = null;
     moving = false;
     // A zoom cut short by this one may have left a new size waiting. The map takes it now, without a tween.
     if (resizeLater) { resizeLater = false; if (resize()) return; }
@@ -1055,7 +1055,7 @@ function createMap(box, opts) {
     }
     // Lay out the labels of the end of the zoom now, so no frame of it waits for text measurement and the last
     // frame draws them as they are.
-    settled = { geometry: to, labels: R.labels(R.cells(to, root, size), focus, false) };
+    settled = labelsAtRest(to, focus);
     // The tween starts on the second frame. The first paints what else the zoom changed on the page, such as the
     // panel and the path, and a frame that also drew the whole map would run late.
     const from = geometry;
@@ -1068,11 +1068,17 @@ function createMap(box, opts) {
       draw(); frames++;
       if (moving) { raf = requestAnimationFrame(step); return; }
       lastZoom = { ms: now - start, frames };
-      // The size that changed during the zoom is taken in a task of its own, not in the zoom's last frame.
-      if (resizeLater) { resizeLater = false; setTimeout(resize); }
+      atRest();
     };
     moving = true;
     raf = requestAnimationFrame(step);
+  }
+  // The labels of a map at rest, laid out once, so the frame that draws them measures nothing.
+  const labelsAtRest = (g, f) => ({ geometry: g, labels: RENDERERS[type].labels(RENDERERS[type].cells(g, root, size), f, false) });
+  // A zoom or a pinch has come to rest. A size that changed meanwhile is taken in a task of its own, not in a frame.
+  function atRest() {
+    moving = false;
+    if (resizeLater) { resizeLater = false; setTimeout(resize); }
   }
   // The canvas takes the box's width, the height the map type wants and the screen's pixel ratio, or the height the
   // page asks it to fill. It is skipped while the box is hidden. Says whether it laid the map out again. A size that
@@ -1130,6 +1136,12 @@ function createMap(box, opts) {
     emit('focus', focus);
     render(animate);
   }
+  // The focus moves on without a tween of its own, as when a pinch takes a level. The page hears of it after this
+  // frame, so the panel and the zoom path it redraws paint in a frame of their own, as in a zoom after a click.
+  function focusOn(d) {
+    focus = d; describe();
+    setTimeout(() => { if (focus === d) emit('focus', d); });
+  }
   function select(d) {
     if ((d || null) === selected) return;
     selected = d || null;
@@ -1147,18 +1159,26 @@ function createMap(box, opts) {
   const PINCH_LEVEL = 60;  // how far a pinch moves for one level, in wheel units: 100 × the log of the scale
   const PINCH_REST = 160;  // ms without a pinch event that count as letting go
   const SETTLE_MS = 180;
-  // The child of the focus that holds a concept, if it has children to show. None for the focus or outside it.
-  function stepToward(d) {
-    while (d && d.parent !== focus) d = d.parent;
+  // The level a zoom from a node goes to: in, the child of the node that holds a concept, if it has children to show
+  // (none for the node itself or outside it); out, the node's parent.
+  function nextLevel(inward, toward, from = focus) {
+    if (!inward) return from.parent;
+    let d = toward;
+    while (d && d.parent !== from) d = d.parent;
     return d && d.children ? d : null;
   }
   function beginLevel(inward, toward) {
-    const target = inward ? stepToward(toward) : focus.parent;
+    const target = nextLevel(inward, toward);
     if (!target) return null;
     moving = true;
+    // The level after this one is laid out in a task of its own, so a pinch that carries on into it does not wait for
+    // its layout in a frame. The territory keeps the layout; the other map types lay out in no time.
+    const after = nextLevel(inward, toward, target);
+    if (after) setTimeout(() => RENDERERS[type].geometry(after, size, rings));
     return { inward, toward, target, from: geometry, to: RENDERERS[type].geometry(target, size, rings), p: 0, settling: false };
   }
-  const takeLevel = P => { focus = P.target; describe(); emit('focus', focus); geometry = P.to; };
+  // The pinch has ended where it is: the map is at rest.
+  function endPinch() { pinch = null; atRest(); }
   function pinchFrame() {
     pinchRaf = 0;
     if (pinch) { geometry = RENDERERS[type].blend(pinch.from, pinch.to, pinch.p); draw(); }
@@ -1166,11 +1186,11 @@ function createMap(box, opts) {
   // Moves the pinch by some wheel units, positive as the fingers spread, at the point an event gives.
   function pinchBy(units, e) {
     if (!root || !geometry || !units) return;
-    clearTimeout(pinchRest);
+    clearTimeout(letGoTimer);
+    letGoTimer = setTimeout(letGo, PINCH_REST);
     if (reduced()) {
-      if (!pinchHeld) { const d = units > 0 ? stepToward(cellAt(e)?.d) : focus.parent; if (d) zoomTo(d); }
-      pinchHeld = true;
-      pinchRest = setTimeout(() => { pinchHeld = false; }, PINCH_REST);
+      if (!zoomedThisPinch) zoomTo(nextLevel(units > 0, cellAt(e)?.d));
+      zoomedThisPinch = true;
       return;
     }
     if (pinch?.settling) { pinch.settling = false; cancelAnimationFrame(pinchRaf); pinchRaf = 0; }
@@ -1181,32 +1201,32 @@ function createMap(box, opts) {
     }
     let p = pinch.p + (pinch.inward ? units : -units) / PINCH_LEVEL;
     while (p >= 1) {
-      takeLevel(pinch);
+      focusOn(pinch.target); geometry = pinch.to;
       const next = beginLevel(pinch.inward, pinch.toward);
-      if (!next) { pinch = null; moving = false; p = 0; break; }
+      if (!next) { endPinch(); redraw(); return; }
       pinch = next; p -= 1;
     }
-    if (pinch && p < 0) {
+    if (p < 0) {
       // The fingers turned back past where this level started: the pinch goes on the other way.
       const back = -p * PINCH_LEVEL * (pinch.inward ? -1 : 1);
-      geometry = pinch.from; pinch = null; moving = false;
+      geometry = pinch.from; endPinch();
       pinchBy(back, e);
       if (!pinch) redraw();
       return;
     }
-    if (!pinch) { redraw(); return; }
     pinch.p = p;
     if (!pinchRaf) pinchRaf = requestAnimationFrame(pinchFrame);
-    pinchRest = setTimeout(settle, PINCH_REST);
   }
-  // The fingers let go: the pinch finishes the level past halfway, or springs back, in a short eased tween. Its last
-  // frame draws labels laid out here, outside any frame.
+  // The fingers let go: a pinch settles, and with reduced motion the next pinch may zoom again.
+  function letGo() { clearTimeout(letGoTimer); zoomedThisPinch = false; settle(); }
+  // A pinch finishes the level past halfway, or springs back, in a short eased tween. Its last frame draws labels laid
+  // out here, outside any frame.
   function settle() {
     const P = pinch;
     if (!P || P.settling) return;
     const R = RENDERERS[type], end = P.p >= 0.5 ? 1 : 0, from = P.p, start = performance.now();
     const final = end ? P.to : P.from;
-    settled = { geometry: final, labels: R.labels(R.cells(final, root, size), end ? P.target : focus, false) };
+    settled = labelsAtRest(final, end ? P.target : focus);
     P.settling = true;
     cancelAnimationFrame(pinchRaf);
     const step = now => {
@@ -1218,13 +1238,10 @@ function createMap(box, opts) {
         pinchRaf = requestAnimationFrame(step);
         return;
       }
-      pinch = null; pinchRaf = 0;
-      if (end) { focus = P.target; describe(); }
-      geometry = final; moving = false; draw();
-      // The page hears of the new focus after this frame, so the panel and the zoom path it redraws paint in a frame
-      // of their own, as in a zoom after a click.
-      if (end) setTimeout(() => { if (focus === P.target) emit('focus', focus); });
-      if (resizeLater) { resizeLater = false; setTimeout(resize); }
+      pinchRaf = 0;
+      if (end) focusOn(P.target);
+      geometry = final; pinch = null; moving = false; draw();
+      atRest();
     };
     pinchRaf = requestAnimationFrame(step);
   }
@@ -1233,20 +1250,24 @@ function createMap(box, opts) {
     e.preventDefault();
     if (e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50) {
       // A wheel click: a line, or a step of about 100 px. A pinch moves by small fractions.
-      if (pinch || !root) return;
-      zoomTo(e.deltaY < 0 ? stepToward(cellAt(e)?.d) : focus.parent);
+      if (!pinch && root) zoomTo(nextLevel(e.deltaY < 0, cellAt(e)?.d));
       return;
     }
     pinchBy(-e.deltaY, e);
   }, { passive: false });
-  // Safari: the scale is how far the fingers have spread since the gesture began.
-  cv.addEventListener('gesturestart', e => { e.preventDefault(); gestureScale = 1; });
+  // Safari on a Mac: the scale is how far the fingers have spread since the gesture began. Safari on a touch screen
+  // sends the same events for a two-finger pinch, which stays the page's zoom there, so a gesture with fingers on the
+  // screen is left alone.
+  cv.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  for (const end of ['touchend', 'touchcancel']) cv.addEventListener(end, e => { touching = e.touches.length > 0; }, { passive: true });
+  cv.addEventListener('gesturestart', e => { if (touching) return; e.preventDefault(); gestureScale = 1; });
   cv.addEventListener('gesturechange', e => {
+    if (touching) return;
     e.preventDefault();
     pinchBy(100 * Math.log(e.scale / gestureScale), e);
     gestureScale = e.scale;
   });
-  cv.addEventListener('gestureend', e => { e.preventDefault(); clearTimeout(pinchRest); settle(); });
+  cv.addEventListener('gestureend', e => { if (touching) return; e.preventDefault(); letGo(); });
 
   return {
     setTree(top) {
@@ -2035,7 +2056,7 @@ function start(DATA) {
     else if (e.key === 'Escape') { q.value = ''; runSearch(); q.blur(); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); q.select(); }
+    if (e.key === '/' && document.activeElement !== q && !q.closest('[inert]') && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); q.select(); }
   });
 
   /* ---------- controls ---------- */
@@ -2045,32 +2066,35 @@ function start(DATA) {
      does it where it has the Fullscreen API. Where it has not, as on an iPhone, the explorer fills the window. Either
      way the map fills the height under the bar. However full screen ends, the page comes back where it was, with the
      map in view. It is not written to the address or kept. */
-  const fullBtn = document.getElementById('full');
+  const fullBtn = document.getElementById('full'), topbar = document.querySelector('.topbar');
+  // What full screen hides. It is made inert too, so Tab and screen readers do not reach it under the explorer.
+  const outside = [topbar, document.querySelector('.hero'), document.querySelector('.filters'), document.querySelector('footer.site')];
   let full = false, scrolledTo = 0;
   function fillScreen() {
     if (!full) return;
     const m = mainEl.getBoundingClientRect(), c = chartEl.getBoundingClientRect(), pad = parseFloat(getComputedStyle(mainEl).paddingBottom);
-    map.setHeight(Math.max(240, Math.floor(mainEl.clientHeight - (c.top - m.top + mainEl.scrollTop) - pad - 2)));  // 2: the chart's border
+    map.setHeight(Math.max(240, Math.floor(mainEl.clientHeight - (c.top - m.top + mainEl.scrollTop) - pad - 2)));  // 2: the map's border
   }
   function showFull(on) {
     if (on === full) return;
     full = on;
-    if (on) scrolledTo = window.scrollY;
     mainEl.classList.toggle('full', on); document.body.classList.toggle('full', on);
+    for (const el of outside) el.inert = on;
     fullBtn.textContent = on ? 'Exit full screen' : 'Full screen';
     if (on) { mainEl.scrollTop = 0; fillScreen(); return; }
     map.setHeight(null);
     window.scrollTo(0, scrolledTo);
-    const r = chartEl.getBoundingClientRect(), top = document.querySelector('.topbar');
-    const under = getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;  // the header kept on screen
+    const r = chartEl.getBoundingClientRect();
+    const under = getComputedStyle(topbar).position === 'sticky' ? topbar.offsetHeight : 0;  // the header kept on screen
     if (r.top < under || r.top > innerHeight / 2) {
       window.scrollTo(0, window.scrollY + document.getElementById('view-map').getBoundingClientRect().top - under - 16);
     }
   }
   const leaveFull = () => { if (document.fullscreenElement) document.exitFullscreen(); else showFull(false); };
   fullBtn.addEventListener('click', () => {
-    if (full) leaveFull();
-    else if (document.fullscreenEnabled && mainEl.requestFullscreen) mainEl.requestFullscreen().catch(() => showFull(true));
+    if (full) { leaveFull(); return; }
+    scrolledTo = window.scrollY;  // before the browser's full screen can move the page
+    if (document.fullscreenEnabled && mainEl.requestFullscreen) mainEl.requestFullscreen().catch(() => showFull(true));
     else showFull(true);
   });
   // The browser's own control and Esc end the Fullscreen API's full screen. Esc ends the window-filling one here.
@@ -2078,8 +2102,8 @@ function start(DATA) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && full) leaveFull(); });
   // The map fills the screen again when the window, the bar above the map or the note under the bar changes size.
   window.addEventListener('resize', fillScreen);
-  const above = new ResizeObserver(fillScreen);
-  above.observe(document.querySelector('#view-map .bar')); above.observe(document.getElementById('map-note'));
+  const aboveMap = new ResizeObserver(fillScreen);
+  aboveMap.observe(document.querySelector('#view-map .bar')); aboveMap.observe(document.getElementById('map-note'));
   document.getElementById('home').addEventListener('click', e => { e.preventDefault(); map.select(null); map.zoomTo(root); renderPanel(null, false); });
   function setRings(n) {
     document.querySelectorAll('#rings button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.r === n)));

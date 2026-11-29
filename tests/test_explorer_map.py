@@ -5,12 +5,8 @@ import math
 import pytest
 from playwright.sync_api import expect
 
-from explorer import (CANVAS, MAP_TYPES, cell, children, click_cell, code_of, concepts_under, enter_full_screen,
-                      expect_loaded, frame, narrow, open_concept, open_map)
-
-
-def branches(taxonomy):
-    return children(taxonomy, "")
+from explorer import (CANVAS, MAP_TYPES, biggest_branch, branches, cell, children, click_cell, code_of, concepts_under,
+                      enter_full_screen, expect_loaded, frame, frame_tasks, narrow, open_concept, open_map)
 
 
 def test_the_explorer_opens_on_the_icicle_with_every_branch_named_and_sized_by_its_concepts(page, taxonomy):
@@ -342,7 +338,7 @@ def test_territory_labels_sit_inside_their_cells_never_overlap_and_name_every_re
 
 
 def test_coming_back_to_a_focus_gives_the_same_territory(page, taxonomy):
-    biggest = max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
+    biggest = biggest_branch(taxonomy)
     shapes = lambda f: {c["code"]: (c["x"], c["y"], c["w"], c["h"]) for c in f["cells"]}
     before = shapes(open_territory(page, taxonomy))
     click_cell(page, cell(page, biggest))
@@ -422,7 +418,7 @@ def test_the_canvas_matches_the_pixel_ratio_and_a_resize_redraws_and_keeps_the_f
 @pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_the_page_stays_under_1400_elements_as_the_map_zooms(page, taxonomy, map_type, full):
     count = lambda: page.evaluate("document.getElementsByTagName('*').length")
-    biggest = max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
+    biggest = biggest_branch(taxonomy)
     child = max(children(taxonomy, biggest), key=lambda k: concepts_under(taxonomy, k))
     open_map(page, taxonomy, map_type)
     if full:
@@ -442,20 +438,10 @@ def test_the_map_is_a_canvas_with_no_application_role_and_the_hint_describes_it(
     expect(page.locator(".hint")).to_contain_text("Click the left column to go up")
 
 
-def frame_tasks(trace):
-    """How long each main-thread task that ran a frame's animation callback took, in ms."""
-    events = [e for e in trace if e.get("ph") == "X" and "dur" in e]
-    callbacks = [e for e in events if e["name"] == "FireAnimationFrame"]
-    main = {e["tid"] for e in callbacks}
-    tasks = [e for e in events if e["name"] == "ThreadControllerImpl::RunTask" and e["tid"] in main]
-    holding = [t for t in tasks if any(t["ts"] <= c["ts"] and c["ts"] + c["dur"] <= t["ts"] + t["dur"] for c in callbacks)]
-    return [t["dur"] / 1000 for t in holding]
-
-
 @pytest.mark.parametrize("full", [False, True], ids=["on the page", "in full screen"])
 @pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_each_frame_of_a_zoom_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page, browser, taxonomy, map_type, full):
-    biggest = max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
+    biggest = biggest_branch(taxonomy)
     # Open the branch first, so its Turtle is in and no download lands during the zoom. Then go back to all
     # branches and rest the pointer on the branch, as a person does before clicking: hover previews it.
     open_map(page, taxonomy, map_type, f"#{biggest}")

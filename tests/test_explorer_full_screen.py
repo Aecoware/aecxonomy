@@ -52,7 +52,7 @@ def test_in_full_screen_the_map_fills_the_height_under_the_bar_and_keeps_what_it
     fills = {c["code"]: c["fill"] for c in before["cells"]}
     assert all(c["fill"] == fills[c["code"]] for c in after["cells"] if c["code"] in fills)
     assert after["labels"] and all(12 <= l["size"] <= 14 for l in after["labels"])
-    expect(full_screen_button(page, exit=True)).to_be_visible()
+    expect(full_screen_button(page, leaving=True)).to_be_visible()
 
 
 def test_in_full_screen_the_header_intro_and_footer_are_hidden_and_the_panel_shows(page, taxonomy):
@@ -66,6 +66,22 @@ def test_in_full_screen_the_header_intro_and_footer_are_hidden_and_the_panel_sho
     else:
         assert panel["x"] >= box(page, CANVAS)["x"] + box(page, CANVAS)["width"]  # beside the map
         assert panel["y"] < page.viewport_size["height"]
+
+
+@pytest.mark.parametrize("api", [True, False], ids=["fullscreen API", "no fullscreen API"])
+def test_in_full_screen_what_it_hides_cannot_be_reached_with_the_keyboard(page, taxonomy, api):
+    if not api:
+        page.add_init_script(NO_FULLSCREEN_API)
+    open_map(page, taxonomy, "icicle")
+    enter_full_screen(page)
+    page.keyboard.press("/")
+    assert page.evaluate("document.activeElement.id") != "q"
+    for _ in range(40):
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.querySelector('main').contains(document.activeElement) || document.activeElement === document.body")
+    leave(page, "the button")
+    page.keyboard.press("/")
+    assert page.evaluate("document.activeElement.id") == "q"
 
 
 def test_changing_the_map_type_in_full_screen_keeps_full_screen_on(page, taxonomy):
@@ -82,7 +98,7 @@ def leave(page, how):
     if how == "Esc":
         page.keyboard.press("Escape")
     else:
-        full_screen_button(page, exit=True).click()
+        full_screen_button(page, leaving=True).click()
     page.wait_for_function("!document.fullscreenElement && !document.querySelector('main').classList.contains('full')")
 
 

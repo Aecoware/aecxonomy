@@ -4,8 +4,7 @@ import json
 
 import pytest
 
-from explorer import (MAP_TYPES, cell, children, click_cell, code_of, concepts_under, frame, open_map)
-from test_explorer_map import branches, frame_tasks
+from explorer import MAP_TYPES, biggest_branch, cell, children, click_cell, frame, frame_tasks, open_map
 
 # Wheel events with the Ctrl key over the map, one per frame, as Chrome sends a touchpad pinch: small negative deltaY
 # as the fingers spread, positive as they come together. Returns how many the page kept from zooming, and the map's
@@ -40,10 +39,6 @@ def level(n):
 
 def area(c):
     return c["w"] * c["h"]
-
-
-def biggest_branch(taxonomy):
-    return max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
 
 
 @pytest.mark.parametrize("map_type", MAP_TYPES)
@@ -94,7 +89,7 @@ def test_spreading_on_the_focus_or_a_concept_without_children_moves_nothing(page
         assert not mid["moving"] and mid["cells"] == f["cells"]
 
 
-@pytest.mark.parametrize("map_type", ["icicle", "sunburst"])
+@pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_pinching_past_a_whole_level_goes_on_toward_the_same_concept(page, taxonomy, map_type):
     big = biggest_branch(taxonomy)
     open_map(page, taxonomy, map_type)
@@ -155,21 +150,48 @@ def test_a_pinch_does_not_change_the_selection(page, taxonomy):
     assert page.evaluate("location.hash") == f"#{chosen}"
 
 
+# Gesture events as Safari sends them for a pinch: a start, changes with the scale so far, and an end. Chromium has no
+# GestureEvent, so these are plain events with a scale. Returns whether the page kept all of them from zooming.
+GESTURE = """async ([x, y, scales, touch]) => {
+    const cv = document.querySelector('#chart canvas'), r = cv.getBoundingClientRect();
+    if (touch) cv.dispatchEvent(new Event('touchstart'));
+    const send = (type, scale) => { const e = new Event(type, { cancelable: true });
+        Object.assign(e, { scale, clientX: r.left + x, clientY: r.top + y }); cv.dispatchEvent(e); return e.defaultPrevented; };
+    let kept = send('gesturestart', 1);
+    for (const s of scales) { await new Promise(res => requestAnimationFrame(res)); kept = send('gesturechange', s) && kept; }
+    return send('gestureend', scales[scales.length - 1]) && kept;
+}"""
+
+
+def gesture(page, at, scales, touch=False):
+    return page.evaluate(GESTURE, [at["x"], at["y"], scales, touch])
+
+
 def test_safari_gesture_events_spread_to_zoom_in_and_close_to_zoom_out(page, taxonomy):
-    # Checked by hand in Safari too: Chromium has no GestureEvent, so these are plain events with a scale.
+    # Checked by hand in Safari on a Mac too.
     big = biggest_branch(taxonomy)
     open_map(page, taxonomy, "icicle")
     at = cell(page, big)["mid"]
-    gesture = """async ([x, y, scales]) => {
-        const cv = document.querySelector('#chart canvas'), r = cv.getBoundingClientRect();
-        const send = (type, scale) => { const e = new Event(type, { cancelable: true });
-            Object.assign(e, { scale, clientX: r.left + x, clientY: r.top + y }); cv.dispatchEvent(e); return e.defaultPrevented; };
-        let kept = send('gesturestart', 1);
-        for (const s of scales) { await new Promise(res => requestAnimationFrame(res)); kept = send('gesturechange', s) && kept; }
-        return send('gestureend', scales[scales.length - 1]) && kept; }"""
-    assert page.evaluate(gesture, [at["x"], at["y"], [1.1, 1.25, 1.45]])
+    assert gesture(page, at, [1.1, 1.25, 1.45])
     assert frame(page)["focus"] == big
-    assert page.evaluate(gesture, [at["x"], at["y"], [0.9, 0.8, 0.7]])
+    assert gesture(page, at, [0.9, 0.8, 0.7])
+    assert frame(page)["focus"] is None
+
+
+def test_with_reduced_motion_each_safari_pinch_zooms_one_level(page, taxonomy):
+    page.emulate_media(reduced_motion="reduce")
+    big = biggest_branch(taxonomy)
+    open_map(page, taxonomy, "icicle")
+    gesture(page, cell(page, big)["mid"], [1.2, 1.5])
+    assert frame(page)["focus"] == big
+    gesture(page, cell(page, big)["mid"], [0.8, 0.6])
+    assert frame(page)["focus"] is None
+
+
+def test_a_pinch_with_fingers_on_a_touch_screen_stays_the_page_zoom(page, taxonomy):
+    big = biggest_branch(taxonomy)
+    open_map(page, taxonomy, "icicle")
+    assert not gesture(page, cell(page, big)["mid"], [1.2, 1.6, 2.0], touch=True)
     assert frame(page)["focus"] is None
 
 
@@ -183,7 +205,7 @@ def test_each_frame_of_a_pinch_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page
     cdp = page.context.new_cdp_session(page)
     cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
     browser.start_tracing(page=page, categories=["devtools.timeline", "toplevel"])
-    pinch(page, at, level(0.8))
+    pinch(page, at, level(1.4))  # past a whole level, so the frame where the focus moves on is counted too
     page.wait_for_function("!explorerMap.lastFrame().moving", polling=100)
     trace = json.loads(browser.stop_tracing())["traceEvents"]
     cdp.send("Emulation.setCPUThrottlingRate", {"rate": 1})
