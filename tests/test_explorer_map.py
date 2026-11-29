@@ -5,8 +5,8 @@ import math
 import pytest
 from playwright.sync_api import expect
 
-from explorer import (CANVAS, MAP_TYPES, cell, children, click_cell, code_of, concepts_under, expect_loaded, frame,
-                      narrow, open_concept, open_map)
+from explorer import (CANVAS, MAP_TYPES, cell, children, click_cell, code_of, concepts_under, enter_full_screen,
+                      expect_loaded, frame, narrow, open_concept, open_map)
 
 
 def branches(taxonomy):
@@ -418,12 +418,15 @@ def test_the_canvas_matches_the_pixel_ratio_and_a_resize_redraws_and_keeps_the_f
     assert {l["code"] for l in f["labels"]} >= set(children(taxonomy, spaces))
 
 
+@pytest.mark.parametrize("full", [False, True], ids=["on the page", "in full screen"])
 @pytest.mark.parametrize("map_type", MAP_TYPES)
-def test_the_page_stays_under_1400_elements_as_the_map_zooms(page, taxonomy, map_type):
+def test_the_page_stays_under_1400_elements_as_the_map_zooms(page, taxonomy, map_type, full):
     count = lambda: page.evaluate("document.getElementsByTagName('*').length")
     biggest = max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
     child = max(children(taxonomy, biggest), key=lambda k: concepts_under(taxonomy, k))
     open_map(page, taxonomy, map_type)
+    if full:
+        enter_full_screen(page)
     assert count() < 1400
     for code in (biggest, child, child, biggest):  # in, in, then up twice by the focus
         click_cell(page, cell(page, code))
@@ -449,13 +452,16 @@ def frame_tasks(trace):
     return [t["dur"] / 1000 for t in holding]
 
 
+@pytest.mark.parametrize("full", [False, True], ids=["on the page", "in full screen"])
 @pytest.mark.parametrize("map_type", MAP_TYPES)
-def test_each_frame_of_a_zoom_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page, browser, taxonomy, map_type):
+def test_each_frame_of_a_zoom_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page, browser, taxonomy, map_type, full):
     biggest = max(branches(taxonomy), key=lambda b: concepts_under(taxonomy, b))
     # Open the branch first, so its Turtle is in and no download lands during the zoom. Then go back to all
     # branches and rest the pointer on the branch, as a person does before clicking: hover previews it.
     open_map(page, taxonomy, map_type, f"#{biggest}")
     expect(page.locator("#panel pre")).to_contain_text(f"aeco:{biggest} ")
+    if full:
+        enter_full_screen(page)
     zoom_path(page).get_by_role("button", name="All branches").click()
     target = cell(page, biggest)
     page.locator(CANVAS).hover(position=target["mid"])

@@ -183,6 +183,10 @@ main.wrap { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 32px 64px;
 .col button.ctx.sel { color: var(--paper); }
 .cols-foot { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 12px 16px; border-top: 1px solid var(--stone-300); font-size: 13px; color: var(--stone-600); }
 
+/* Full screen: the explorer covers the screen, by the Fullscreen API or, where there is none, by filling the window. It
+   scrolls on its own, to the legend and the hint, and on a narrow screen to the panel under the map. */
+main.wrap.full { position: fixed; inset: 0; z-index: 40; max-width: none; margin: 0; overflow: auto; background: var(--ground); padding-block: 16px; }
+body.full { overflow: hidden; }
 aside.panel { flex: 1 1 360px; min-width: 0; background: var(--paper); border: 1px solid var(--ink); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 /* Drag handle between the map and the panel. At 900 px and below the panel wraps under the map and the handle is hidden. */
 .splitter { display: none; }
@@ -377,6 +381,7 @@ footer.site li a:hover { color: var(--ink); text-decoration: underline; }
         </div>
       </div>
       <button type="button" class="btn outline small" id="up">Zoom out</button>
+      <button type="button" class="btn outline small" id="full">Full screen</button>
     </div>
     <p class="map-note" id="map-note" role="status" hidden></p>
     <div class="chart" id="chart">
@@ -464,10 +469,10 @@ function createMap(box, opts) {
 
   let root = null, focus = null, selected = null, hovered = null, outlined = null;
   let rings = 3, colorMode = 'branch', type = 'icicle';
-  let size = { w: 0, h: 0, ratio: 1 }, geometry = null, cells = [], labels = [];
+  let size = { w: 0, h: 0, ratio: 1 }, fillHeight = null, geometry = null, cells = [], labels = [];
   // settled holds the labels of the end of the last zoom. Labels depend on the cells and the focus alone: anything
   // else that changes them must clear it.
-  let raf = 0, moving = false, lastZoom = { ms: 0, frames: 0 }, settled = null, wanted = type;
+  let raf = 0, moving = false, lastZoom = { ms: 0, frames: 0 }, settled = null, wanted = type, resizeLater = false;
   const span = new Map(), fills = new Map();
 
   // Each node's span of the map, from 0 to 1 for the root: its share of its parent's span by the concepts it holds.
@@ -1034,6 +1039,8 @@ function createMap(box, opts) {
   function render(animate) {
     cancelAnimationFrame(raf);
     moving = false;
+    // A zoom cut short by this one may have left a new size waiting. The map takes it now, without a tween.
+    if (resizeLater) { resizeLater = false; if (resize()) return; }
     if (!root || !size.w) return;
     const R = RENDERERS[type], to = R.geometry(focus, size, rings);
     if (!animate || !geometry || reduced()) {
@@ -1054,19 +1061,24 @@ function createMap(box, opts) {
       moving = t < 1;
       geometry = moving ? R.blend(from, to, d3.easeCubicInOut(t)) : to;
       draw(); frames++;
-      if (moving) raf = requestAnimationFrame(step); else lastZoom = { ms: now - start, frames };
+      if (moving) { raf = requestAnimationFrame(step); return; }
+      lastZoom = { ms: now - start, frames };
+      // The size that changed during the zoom is taken in a task of its own, not in the zoom's last frame.
+      if (resizeLater) { resizeLater = false; setTimeout(resize); }
     };
     moving = true;
     raf = requestAnimationFrame(step);
   }
-  // The canvas takes the box's width, the height the map type wants and the screen's pixel ratio. It is skipped while
-  // the box is hidden. Says whether it laid the map out again.
+  // The canvas takes the box's width, the height the map type wants and the screen's pixel ratio, or the height the
+  // page asks it to fill. It is skipped while the box is hidden. Says whether it laid the map out again. A size that
+  // changes during a zoom, as when the zoom path above a full-screen map takes another line, waits for the zoom to end.
   function resize() {
     const w = box.clientWidth;
     if (!w) return false;
     const tall = w < NARROW_MAP ? 560 : Math.min(720, Math.max(560, Math.round(window.innerHeight * 0.72)));
-    const h = RENDERERS[type].height(w, tall), ratio = window.devicePixelRatio || 1;
+    const h = fillHeight ?? RENDERERS[type].height(w, tall), ratio = window.devicePixelRatio || 1;
     if (w === size.w && h === size.h && ratio === size.ratio) return false;
+    if (moving) { resizeLater = true; return false; }
     size = { w, h, ratio };
     cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio);
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
@@ -1144,6 +1156,8 @@ function createMap(box, opts) {
       return R.load ? R.load().then(show, e => { if (wanted !== t) return false; throw e; }) : Promise.resolve(show());
     },
     setRings(n) { rings = n; render(true); },
+    // The height to fill, as in full screen, or null for the height the map type wants.
+    setHeight(h) { fillHeight = h; resize(); },
     setColorMode(m) { colorMode = m; fills.clear(); redraw(); },
     zoomTo, select, resize,
     on(event, fn) { listeners[event].push(fn); },
@@ -1909,6 +1923,46 @@ function start(DATA) {
 
   /* ---------- controls ---------- */
   document.getElementById('up').addEventListener('click', () => map.zoomTo(focus.parent));
+
+  /* Full screen gives the screen to the explorer: the bar, the map, the legend, the hint and the panel. The browser
+     does it where it has the Fullscreen API. Where it has not, as on an iPhone, the explorer fills the window. Either
+     way the map fills the height under the bar. However full screen ends, the page comes back where it was, with the
+     map in view. It is not written to the address or kept. */
+  const fullBtn = document.getElementById('full');
+  let full = false, scrolledTo = 0;
+  function fillScreen() {
+    if (!full) return;
+    const m = mainEl.getBoundingClientRect(), c = chartEl.getBoundingClientRect(), pad = parseFloat(getComputedStyle(mainEl).paddingBottom);
+    map.setHeight(Math.max(240, Math.floor(mainEl.clientHeight - (c.top - m.top + mainEl.scrollTop) - pad - 2)));  // 2: the chart's border
+  }
+  function showFull(on) {
+    if (on === full) return;
+    full = on;
+    if (on) scrolledTo = window.scrollY;
+    mainEl.classList.toggle('full', on); document.body.classList.toggle('full', on);
+    fullBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+    if (on) { mainEl.scrollTop = 0; fillScreen(); return; }
+    map.setHeight(null);
+    window.scrollTo(0, scrolledTo);
+    const r = chartEl.getBoundingClientRect(), top = document.querySelector('.topbar');
+    const under = getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;  // the header kept on screen
+    if (r.top < under || r.top > innerHeight / 2) {
+      window.scrollTo(0, window.scrollY + document.getElementById('view-map').getBoundingClientRect().top - under - 16);
+    }
+  }
+  const leaveFull = () => { if (document.fullscreenElement) document.exitFullscreen(); else showFull(false); };
+  fullBtn.addEventListener('click', () => {
+    if (full) leaveFull();
+    else if (document.fullscreenEnabled && mainEl.requestFullscreen) mainEl.requestFullscreen().catch(() => showFull(true));
+    else showFull(true);
+  });
+  // The browser's own control and Esc end the Fullscreen API's full screen. Esc ends the window-filling one here.
+  document.addEventListener('fullscreenchange', () => showFull(document.fullscreenElement === mainEl));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && full) leaveFull(); });
+  // The map fills the screen again when the window, the bar above the map or the note under the bar changes size.
+  window.addEventListener('resize', fillScreen);
+  const above = new ResizeObserver(fillScreen);
+  above.observe(document.querySelector('#view-map .bar')); above.observe(document.getElementById('map-note'));
   document.getElementById('home').addEventListener('click', e => { e.preventDefault(); map.select(null); map.zoomTo(root); renderPanel(null, false); });
   function setRings(n) {
     document.querySelectorAll('#rings button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.r === n)));
