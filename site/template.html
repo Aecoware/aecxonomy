@@ -156,6 +156,12 @@ main.wrap { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 32px 64px;
 
 .chart { position: relative; background: var(--paper); border: 1px solid var(--ink); touch-action: manipulation; }
 .chart canvas { display: block; }
+.tip { position: absolute; z-index: 20; max-width: 300px; padding: 12px 16px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.45; pointer-events: none; }
+.tip[hidden] { display: none; }
+.tip .t1 { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.tip .t1 b { font-size: 15px; }
+.tip .t1 code { font-family: var(--mono); font-size: 13px; opacity: 0.75; }
+.tip .t2 { opacity: 0.78; margin-bottom: 4px; }
 .load { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 320px; padding: 24px; text-align: center; color: var(--stone-600); }
 .load[hidden] { display: none; }
 .load p { margin: 0; }
@@ -386,6 +392,7 @@ footer.site li a:hover { color: var(--ink); text-decoration: underline; }
     <p class="map-note" id="map-note" role="status" hidden></p>
     <div class="chart" id="chart">
       <div class="load" id="load"><p id="load-msg" role="status">Loading the taxonomy…</p><button type="button" class="btn outline small" id="load-retry" hidden>Try again</button></div>
+      <div class="tip" id="tip" aria-hidden="true" hidden></div>
     </div>
     <div class="legend" id="legend" hidden></div>
     <div class="hint" aria-hidden="true">
@@ -441,6 +448,7 @@ const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + '
    code, count and summary give a node's text. fill gives its colour in a colour mode.
    The page sends it commands and listens to three events. 'focus' says the map zoomed to another node. 'select' says
    another node, or none, is selected. 'hover' says the pointer moved onto another node, or off them all.
+   A zoom takes the pointer off them all too, until it moves again.
    Each map type is a renderer with one interface. height() gives the canvas height it wants at a width. geometry()
    lays the map out for a focus, a size and the rings, and blend() mixes two geometries during a zoom. cells() gives
    the cells in sight, each with its node. path() traces a cell to fill it, outline() draws a cell's outline and
@@ -476,7 +484,9 @@ function createMap(box, opts) {
   // A pinch in progress: the concept it heads for (none going up), the next level and its layout, how far along it
   // is (0 to 1) and whether it is settling. See "pinch and Ctrl + wheel".
   let pinch = null, pinchRaf = 0, letGoTimer = 0, zoomedThisPinch = false, gestureScale = 1, touching = false;
-  const span = new Map(), fills = new Map();
+  // What is lit, or null when everything is. See setHighlight.
+  let highlight = null;
+  const span = new Map(), fills = new Map(), shades = new Map(), mixes = new Map();
 
   // Each node's span of the map, from 0 to 1 for the root: its share of its parent's span by the concepts it holds.
   function partition(d, from, to) {
@@ -487,7 +497,24 @@ function createMap(box, opts) {
   }
   const fillOf = d => { let f = fills.get(d); if (!f) fills.set(d, f = opts.fill(d, colorMode)); return f; };
   // A cell may have a colour of its own, as the sunburst's disc does.
-  const cellFill = c => c.fill || fillOf(c.d);
+  const baseFill = c => c.fill || fillOf(c.d);
+  const emphasisOf = d => !highlight || highlight.lit.has(d) ? 'full' : highlight.half.has(d) ? 'half' : 'dimmed';
+  // The colour a cell is drawn in. A half lit or dimmed cell is mixed toward the paper rather than drawn see-through,
+  // so a frame of a zoom costs the same with a highlight as without. Each mix is made once.
+  function mix(color, strength) {
+    const key = color + '|' + strength;
+    if (!mixes.has(key)) mixes.set(key, d3.interpolateRgb(PAPER, color)(strength));
+    return mixes.get(key);
+  }
+  function cellFill(c) {
+    if (!highlight || c.fill) return baseFill(c);
+    let f = shades.get(c.d);
+    if (!f) {
+      const e = emphasisOf(c.d);
+      shades.set(c.d, f = e === 'full' ? fillOf(c.d) : mix(fillOf(c.d), e === 'half' ? 0.5 : highlight.dim));
+    }
+    return f;
+  }
 
   /* Text is measured with the canvas's own measureText, once for each text and font. */
   const widths = new Map(), fits = new Map();
@@ -1116,7 +1143,8 @@ function createMap(box, opts) {
     cv.style.cursor = d || (c && focus.parent) ? 'pointer' : 'default';
     if (d !== hovered) { hovered = d; emit('hover', d, e); }
   });
-  cv.addEventListener('pointerleave', () => { if (hovered) { hovered = null; emit('hover', null); } });
+  const endHover = () => { if (hovered) { hovered = null; emit('hover', null); } };
+  cv.addEventListener('pointerleave', endHover);
   cv.addEventListener('click', e => {
     const c = e.pointerType === 'mouse' ? cellAt(e) : tapTarget(cellAt(e));
     if (!c) return;
@@ -1134,13 +1162,14 @@ function createMap(box, opts) {
     focus = d;
     describe();
     emit('focus', focus);
+    endHover();
     render(animate);
   }
   // The focus moves on without a tween of its own, as when a pinch takes a level. The page hears of it after this
   // frame, so the panel and the zoom path it redraws paint in a frame of their own, as in a zoom after a click.
   function focusOn(d) {
     focus = d; describe();
-    setTimeout(() => { if (focus === d) emit('focus', d); });
+    setTimeout(() => { if (focus === d) { emit('focus', d); endHover(); } });
   }
   function select(d) {
     if ((d || null) === selected) return;
@@ -1272,8 +1301,8 @@ function createMap(box, opts) {
   return {
     setTree(top) {
       const lost = selected;
-      root = focus = top; selected = hovered = null; geometry = null;
-      span.clear(); fills.clear(); partition(top, 0, 1);
+      root = focus = top; selected = hovered = highlight = null; geometry = null;
+      span.clear(); fills.clear(); shades.clear(); partition(top, 0, 1);
       describe();
       emit('focus', focus);
       if (lost) emit('select', null);
@@ -1296,11 +1325,14 @@ function createMap(box, opts) {
     setRings(n) { rings = n; render(true); },
     // The height to fill, as in full screen, or null for the height the map type wants.
     setHeight(h) { fillHeight = h; resize(); },
-    setColorMode(m) { colorMode = m; fills.clear(); redraw(); },
+    setColorMode(m) { colorMode = m; fills.clear(); shades.clear(); redraw(); },
+    // Lights some nodes: the sets of those lit and half lit, and how strong the rest stay, from 0 to 1. Null lights
+    // every node. A new tree starts with every node lit.
+    setHighlight(h) { highlight = h; shades.clear(); redraw(); },
     zoomTo, select, resize,
     on(event, fn) { listeners[event].push(fn); },
     // What the last frame drew, in CSS px to the hundredth. Each cell has its node, colour (none if it is hollow),
-    // bounding box and a point inside it; a sunburst cell also has its arc, with angles in radians clockwise from the
+    // emphasis (full, half or dimmed), bounding box and a point inside it. The colour is the one before any dimming; a sunburst cell also has its arc, with angles in radians clockwise from the
     // top, and a territory cell its polygon. Each label has its text, size, the corners of its box, its angle and its
     // bounding box. The focus is named as well as coded, since a group of a grouping has no code.
     lastFrame() {
@@ -1312,7 +1344,7 @@ function createMap(box, opts) {
         cells: cells.map(c => {
           const { box: b, mid, arc, poly } = R.report(c);
           return {
-            code: opts.code(c.d), name: opts.name(c.d), fill: c.hollow ? null : cellFill(c), ...boxOf(...b), mid: { x: px(mid[0]), y: px(mid[1]) },
+            code: opts.code(c.d), name: opts.name(c.d), fill: c.hollow ? null : baseFill(c), emphasis: emphasisOf(c.d), ...boxOf(...b), mid: { x: px(mid[0]), y: px(mid[1]) },
             ...(arc && { arc: { cx: px(arc.cx), cy: px(arc.cy), r0: px(arc.r0), r1: px(arc.r1), a0: rad(arc.a0), a1: rad(arc.a1) } }),
             ...(poly && { poly: poly.map(p => p.map(px)) })
           };
@@ -1444,7 +1476,7 @@ function start(DATA) {
   let linksOn = false;
   try { linksOn = localStorage.getItem('aot-links') === '1'; } catch (e) {}
   let viewKey = 'branches', T = buildTree('branches'), root = T.root;
-  let focus = root, selected = null, view = 'map', colorMode = 'branch';
+  let focus = root, selected = null, hovered = null, searchHits = null, view = 'map', colorMode = 'branch';
 
   /* ---------- filters ---------- */
   const fTags = new Set(), fStd = new Set();
@@ -1522,7 +1554,7 @@ function start(DATA) {
     clr.addEventListener('click', () => { fTags.clear(); fStd.clear(); exactOnly = false; document.getElementById('exact').checked = false; document.querySelectorAll('#fq .chipbtn, #fs .chipbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); onFilter(); });
     box.appendChild(clr);
   }
-  function onFilter() { computeMatches(); renderCount(); if (view === 'cols') colsRender(); renderPanel(selected, false); }
+  function onFilter() { computeMatches(); renderCount(); showHighlight(); if (view === 'cols') colsRender(); renderPanel(selected, false); }
 
   /* ---------- view switcher ---------- */
   const vseg = document.getElementById('vseg'), vdesc = document.getElementById('vdesc');
@@ -1588,7 +1620,12 @@ function start(DATA) {
   });
   map.on('focus', f => { focus = f; drawCrumbs(); if (!selected) renderPanel(null, false); });
   map.on('select', d => { selected = d; renderPanel(d, false); if (view === 'cols') colsRender(); writeHash(); });
-  map.on('hover', d => renderPanel(d || selected, !!d));
+  map.on('hover', (d, e) => {
+    hovered = d;
+    showHighlight();
+    if (d) showTip(d, e); else tip.hidden = true;
+    renderPanel(d || selected, !!d);
+  });
   // The map's report of what it drew last. Tests read it, since it is the only way to look inside the canvas.
   window.explorerMap = { lastFrame: map.lastFrame };
   function renderLegend() {
@@ -1614,14 +1651,53 @@ function start(DATA) {
   }
   function twinsOf(d) { return d.data.c ? (T.occAll.get(d.data.c.code) || [d]) : [d]; }
 
+  /* ---------- highlight and hover tip ----------
+     Hovering lights every place of the concept, with its path and what is below it. Otherwise search hits are lit, or
+     else the filters' matches, with their ancestors half lit. */
+  function showHighlight() {
+    const lit = new Set(), half = new Set(), hits = searchHits || matchSet;
+    if (hovered) {
+      for (const t of twinsOf(hovered)) { t.ancestors().forEach(a => lit.add(a)); t.each(d => lit.add(d)); }
+      map.setHighlight({ lit, half, dim: 0.3 });
+    } else if (hits) {
+      for (const n of hits) { lit.add(n); n.ancestors().forEach(a => half.add(a)); }
+      map.setHighlight({ lit, half, dim: 0.12 });
+    } else map.setHighlight(null);
+  }
+  const tip = document.getElementById('tip');
+  const otherPlaces = d => twinsOf(d).filter(t => t !== d && t.group && t.group.data.g).map(t => t.group.data.g.label);
+  function showTip(d, e) {
+    const { c, g } = d.data, parts = [], chain = pathText(d), others = otherPlaces(d), def = c ? c.def : g ? g.def : '';
+    if (chain) parts.push(chain);
+    parts.push(!d.children ? 'no children' : matchSet ? `${fmt(matchCount.get(d) || 0)} matches below` : `${fmt(below(d))} below`);
+    if (c) parts.push(c.tags.join(', '));
+    if (c && !d.data.member) parts.push('path only');
+    if (others.length) parts.push('also under ' + others.join(', '));
+    const title = el('div', 't1');
+    title.append(el('b', null, nameOf(d)), el('code', null, c ? c.code : VIEWS[viewKey].label));
+    tip.replaceChildren(title, el('div', 't2', parts.join(' · ')), el('div', null, def.length > 150 ? def.slice(0, 148).trimEnd() + '…' : def));
+    tip.hidden = false;
+    moveTip(e);
+  }
+  // Beside the pointer, on the side with room.
+  function moveTip(e) {
+    if (tip.hidden) return;
+    const r = chartEl.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    const x = px + 16 + tip.offsetWidth > r.width - 8 ? px - tip.offsetWidth - 16 : px + 16;
+    const y = py + 16 + tip.offsetHeight > r.height - 8 ? py - tip.offsetHeight - 16 : py + 16;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+  }
+  chartEl.addEventListener('pointermove', moveTip);
+
   /* ---------- switch grouping: the same concepts, re-cut ---------- */
   function setDim(vk) {
     if (vk === viewKey || !VIEWS[vk]) return;
     const selCode = selected && selected.data.c ? selected.data.c.code : null;
     viewKey = vk; T = buildTree(vk); root = T.root;
     results.hidden = true; q.setAttribute('aria-expanded', 'false');
+    hovered = searchHits = null; tip.hidden = true;
     computeMatches(); renderViewbar();
-    map.setTree(root);
+    map.setTree(root); showHighlight();
     map.select(selCode ? T.byC.get(selCode) || null : null);
     writeHash();
     if (view === 'cols') colsRender();
@@ -2019,7 +2095,7 @@ function start(DATA) {
   const pathText = n => n.ancestors().reverse().slice(1, -1).map(nameOf).join(' › ');
   function runSearch() {
     const v = q.value.trim().toLowerCase();
-    if (!v) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    if (!v) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); searchHits = null; showHighlight(); return; }
     const amb = ambiguous.get(v), scored = [];
     for (const it of index) {
       let s = -1;
@@ -2030,6 +2106,8 @@ function start(DATA) {
     }
     scored.sort((a, b) => b[0] - a[0] || a[1].label.length - b[1].label.length);
     list = scored.slice(0, 9).map(x => T.byC.get(x[1].code)).filter(Boolean);
+    searchHits = scored.flatMap(x => T.occAll.get(x[1].code) || []);
+    showHighlight();
     active = 0; results.textContent = '';
     if (amb && amb.length > 1) { const f = el('div', 'flag'); f.appendChild(el('strong', null, `"${q.value.trim()}" fits ${amb.length} concepts.`)); f.appendChild(el('span', null, 'Pick the one you mean.')); results.appendChild(f); }
     if (!list.length) results.appendChild(el('div', 'empty', 'No concept matches. Try a synonym or a code like aeco-01008.'));
@@ -2045,7 +2123,7 @@ function start(DATA) {
     results.querySelectorAll('button[role="option"]').forEach((b, i) => b.setAttribute('aria-selected', i === active ? 'true' : 'false'));
     if (list.length) q.setAttribute('aria-activedescendant', 'opt' + active); else q.removeAttribute('aria-activedescendant');
   }
-  function pick(n) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); goTo(n); }
+  function pick(n) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); searchHits = null; showHighlight(); goTo(n); }
   q.addEventListener('input', runSearch);
   q.addEventListener('focus', () => { if (q.value.trim()) runSearch(); });
   q.addEventListener('blur', () => setTimeout(() => { results.hidden = true; q.setAttribute('aria-expanded', 'false'); }, 120));
