@@ -354,7 +354,8 @@ def test_on_a_touch_screen_a_tap_on_a_thin_cell_counts_for_the_concept_above_it(
     expect_loaded(page, taxonomy)
     if not page.evaluate("navigator.maxTouchPoints"):
         pytest.skip("the desktop size has no touch screen")
-    thin = next(c for c in frame(page)["cells"] if c["code"] and depth(taxonomy, c["code"]) == 2 and c["h"] < 24)
+    # At least 2 px tall, so the tap lands inside the canvas whatever fraction of a pixel the page above it ends on.
+    thin = next(c for c in frame(page)["cells"] if c["code"] and depth(taxonomy, c["code"]) == 2 and 2 <= c["h"] < 24)
     page.locator(CANVAS).tap(position=thin["mid"])
     parent = taxonomy[thin["code"]]["parent"]
     f = frame(page)
