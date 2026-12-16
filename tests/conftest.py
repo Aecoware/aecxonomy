@@ -95,3 +95,8 @@ def page(request, browser, base_url):
     pg = context.new_page()
     yield pg
     context.close()
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "perf: a frame-time budget, measured with the CPU slowed 4x. Advisory on CI's shared "
+                            "runners, which stall now and then; run with -m perf.")

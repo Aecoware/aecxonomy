@@ -220,6 +220,7 @@ def test_the_branch_with_the_most_when_concepts_can_be_read_off_the_map(page, ta
     assert count(lit) == count([k for k, c in taxonomy.items() if "when" in c["tags"]])
 
 
+@pytest.mark.perf
 @pytest.mark.parametrize("lit_by", ["filter", "search"])
 @pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_the_budgets_hold_with_a_filter_on_and_with_search_hits_lit(page, browser, taxonomy, map_type, lit_by):

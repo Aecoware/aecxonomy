@@ -194,6 +194,7 @@ def test_a_pinch_with_fingers_on_a_touch_screen_stays_the_page_zoom(page, taxono
     assert frame(page)["focus"] is None
 
 
+@pytest.mark.perf
 @pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_each_frame_of_a_pinch_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page, browser, taxonomy, map_type):
     big = biggest_branch(taxonomy)

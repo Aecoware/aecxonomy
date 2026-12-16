@@ -438,6 +438,7 @@ def test_the_map_is_a_canvas_with_no_application_role_and_the_hint_describes_it(
     expect(page.locator(".hint")).to_contain_text("Click the left column to go up")
 
 
+@pytest.mark.perf
 @pytest.mark.parametrize("full", [False, True], ids=["on the page", "in full screen"])
 @pytest.mark.parametrize("map_type", MAP_TYPES)
 def test_each_frame_of_a_zoom_takes_at_most_16_7_ms_with_the_cpu_slowed_4x(page, browser, taxonomy, map_type, full):

@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     # Playwright 1.60 has no Chromium for ubuntu-latest (26.04) yet. Move up when it does.
@@ -17,4 +20,20 @@ jobs:
       - run: python3 -m playwright install --with-deps chromium
       - run: python3 scripts/taxo.py check
       - name: Build the site and test it in a headless browser
-        run: python3 -m pytest tests
+        run: python3 -m pytest tests -m "not perf"
+
+  perf:
+    # The frame-time budgets. Shared runners stall now and then, so a miss here is a warning on the run, not a red
+    # check and not a block on a merge. Run the same tests locally before a change to the map:
+    # python3 -m pytest tests -m perf
+    name: Frame-time budgets (advisory)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tests/requirements.txt
+      - run: python3 -m playwright install --with-deps chromium
+      - name: Measure the frame times; a miss is a warning
+        run: python3 -m pytest tests -m perf || echo "::warning title=Frame-time budgets missed::A frame took more than 16.7 ms with the CPU slowed 4x. Run python3 -m pytest tests -m perf locally; shared runners stall now and then."

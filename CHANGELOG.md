@@ -6,6 +6,18 @@ All notable changes to the Aecoware Open Taxonomy are listed here. The format fo
 
 ### Added
 
+- An ARIA tree beside the map, for keyboard and screen-reader users. It mirrors the map's focus and its children, takes keyboard focus from the Tab key, and drives the map: Up and Down move and select, Home and End jump, Right or Enter zooms in, Left and Escape go up. While it has focus the map draws a focus ring around the active concept. Each zoom is announced once, and the canvas is hidden from assistive technology. This finishes #12, and with it #13 and #14.
+
+## [0.2.0] - 2026-12-16
+
+1,118 concepts in 16 branches, with 2,288 synonyms, 378 related links, 854 links to outside standards and 23 links by name.
+
+### Added
+
+- The explorer draws its map on a canvas and opens on an icicle. A Map switch gives a sunburst and a territory map. Every map type has full screen, and zooms with a touchpad pinch or Ctrl and the wheel. The explorer loads its data from separate files, so the page itself stays small.
+- The Kinds view in the explorer, marked draft: six kinds of thing aligned to the IFC kernel, such as Actor, Physical object and Process. The kinds are not part of the published data yet.
+- Sharing metadata on the explorer page: Open Graph and Twitter cards with a preview image, a canonical address, schema.org Dataset data, `robots.txt`, a sitemap and a 404 page.
+- `SECURITY.md`, Dependabot for the Actions and Python dependencies, and a Subresource Integrity hash on the D3 script.
 - The Actions branch (`aeco-01074`): 37 actions in 5 groups, such as Submit, Review, Approve, Return, Close and Share. A record of work names one action and the thing it acts on.
 - `aeco:actionType` and `aeco:actsOn`: the 25 activity concepts, such as Approve change order, point to their action and the thing it acts on.
 - Mechanical completion (`aeco-01117`) and Punch item (`aeco-01118`, "Snag" in UK English).
@@ -20,6 +32,13 @@ All notable changes to the Aecoware Open Taxonomy are listed here. The format fo
 - "CE" and "change event" find Potential change order.
 - "CO" and "PM" are hidden labels on each of their two candidates, so neither candidate ranks first.
 - "submittal" finds Submittals.
+- The frame-time tests of the explorer run in their own CI job, which does not block a merge. The budget, 16.7 ms a frame with the CPU slowed 4x, is unchanged and still enforced locally.
+
+### Known gaps
+
+- 93 concepts have no UK English label yet: 59 shared concepts and 34 that apply only under US standard sets.
+- 606 concepts have no link to an outside standard yet.
+- Three field words, "clash", "MEP" and "IFC", still find the wrong concepts. The check warns on them.
 
 ## [0.1.0] - 2026-11-01
 

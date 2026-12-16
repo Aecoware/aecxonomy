@@ -11,3 +11,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .obsidian/
+
+# Research reports and notes written by agents for the founders. Not published.
+reports/
+research_notes/
