@@ -107,7 +107,7 @@ tests/                       tests of the build and the explorer
 
 ## The explorer
 
-[The explorer](https://aecoware.github.io/aecxonomy/) shows the taxonomy as a map (an icicle, a sunburst or a territory map) or as columns, with search, 5W1H and standard filters, and each concept's Turtle and a SPARQL example. Four views arrange the same concepts:
+[The explorer](https://aecoware.github.io/aecxonomy/) shows the taxonomy as a map (an icicle, a sunburst or a territory map) or as columns, with search, 5W1H and standard filters, and each concept's Turtle and a SPARQL example. The map is drawn on a canvas, so a tree beside it, reached with the Tab key, gives keyboard and screen-reader users the same focus and the same moves. Four views arrange the same concepts:
 
 - **Branches**: the core tree. Every concept has exactly one place.
 - **Kinds** (draft): six kinds of thing aligned to the IFC kernel: Actor, Physical object, Resource, Process, Control and Property. Work results and Phases sit under two kinds. The kinds exist only in the explorer so far. The Turtle and SPARQL it shows for a kind are a proposal, not published data.

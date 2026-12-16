@@ -206,6 +206,9 @@ main.wrap { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 32px 64px;
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 .hint { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; color: var(--stone-600); }
 .hint b { color: var(--ink); font-weight: 600; }
+/* Read by assistive technology and reached with the keyboard, but not drawn: the map's tree and its status line. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
 
 .cols-wrap { background: var(--paper); border: 1px solid var(--ink); overflow: hidden; display: flex; flex-direction: column; }
 .cols-scroll { overflow-x: auto; }
@@ -430,12 +433,15 @@ footer.site li a:hover { color: var(--ink); text-decoration: underline; }
       <div class="load" id="load"><p id="load-msg" role="status">Loading the taxonomy…</p><button type="button" class="btn outline small" id="load-retry" hidden>Try again</button></div>
       <div class="tip" id="tip" aria-hidden="true" hidden></div>
     </div>
+    <p class="sr-only" id="map-status" role="status"></p>
+    <ul class="sr-only tree" id="tree" role="tree" aria-label="The map as a tree" tabindex="0"></ul>
     <div class="legend" id="legend" hidden></div>
     <div class="hint" aria-hidden="true">
       <span><b>Click</b> a concept to open it and zoom in</span>
       <span id="hint-up"><b>Click the left column</b> to go up</span>
       <span><b>Hover</b> to preview</span>
       <span><b>The zoom path</b> jumps to any level</span>
+      <span id="hint-keys"><b>Tab</b> to the map's tree, then <b>↑ ↓</b> move, <b>→</b> or <b>Enter</b> zoom in, <b>←</b> or <b>Esc</b> go up</span>
     </div>
   </section>
 
@@ -497,6 +503,8 @@ function createMap(box, opts) {
   'use strict';
   const ZOOM_MS = 350, TAP = 24;
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  // The tree beside the map stands in for the canvas, which assistive technology cannot read.
+  cv.setAttribute('aria-hidden', 'true');
   cv.setAttribute('role', 'img');
   box.prepend(cv);
   const style = getComputedStyle(box), cssVar = n => style.getPropertyValue(n).trim();
@@ -511,7 +519,7 @@ function createMap(box, opts) {
   const listeners = { focus: [], select: [], hover: [] };
   const emit = (type, ...args) => listeners[type].forEach(fn => fn(...args));
 
-  let root = null, focus = null, selected = null, hovered = null, outlined = null;
+  let root = null, focus = null, selected = null, hovered = null, outlined = null, ring = null, ringed = null;
   let rings = 3, colorMode = 'branch', type = 'icicle';
   let size = { w: 0, h: 0, ratio: 1 }, fillHeight = null, geometry = null, cells = [], labels = [];
   // settled holds the labels of the end of the last zoom. Labels depend on the cells and the focus alone: anything
@@ -1091,6 +1099,11 @@ function createMap(box, opts) {
     const sel = selected && cells.find(c => c.d === selected);
     outlined = sel ? sel.d : null;
     if (sel) { ctx.lineWidth = 2; ctx.strokeStyle = INK; R.outline(sel); }
+    // The keyboard's place in the map, while the tree has focus: a 2 px ink ring with a 2 px paper halo on each side,
+    // so it keeps 3:1 contrast on any fill and stands apart from the selection outline.
+    const rg = ring && cells.find(c => c.d === ring);
+    ringed = rg ? rg.d : null;
+    if (rg) { ctx.lineWidth = 6; ctx.strokeStyle = PAPER; R.outline(rg); ctx.lineWidth = 2; ctx.strokeStyle = INK; R.outline(rg); }
     labels = settled && settled.geometry === geometry ? settled.labels : R.labels(cells, focus, moving);
     ctx.textBaseline = 'middle';
     for (const l of labels) {
@@ -1365,7 +1378,9 @@ function createMap(box, opts) {
     // Lights some nodes: the sets of those lit and half lit, and how strong the rest stay, from 0 to 1. Null lights
     // every node. A new tree starts with every node lit.
     setHighlight(h) { highlight = h; shades.clear(); redraw(); },
-    zoomTo, select, resize,
+    // Draws the focus ring around a node, or none.
+    setFocusRing(d) { ring = d || null; redraw(); },
+    zoomTo, select, resize, endHover,
     on(event, fn) { listeners[event].push(fn); },
     // What the last frame drew, in CSS px to the hundredth. Each cell has its node, colour (none if it is hollow),
     // emphasis (full, half or dimmed), bounding box and a point inside it. The colour is the one before any dimming; a sunburst cell also has its arc, with angles in radians clockwise from the
@@ -1376,7 +1391,7 @@ function createMap(box, opts) {
       const boxOf = (x, y, w, h) => ({ x: px(x), y: px(y), w: px(w), h: px(h) }), R = RENDERERS[type];
       return {
         map: type, focus: focus && opts.code(focus), focusName: focus && opts.name(focus), rings,
-        selected: outlined && opts.code(outlined), moving, zoom: { ...lastZoom },
+        selected: outlined && opts.code(outlined), ring: ringed && opts.code(ringed), moving, zoom: { ...lastZoom },
         cells: cells.map(c => {
           const { box: b, mid, arc, poly } = R.report(c);
           return {
@@ -1654,8 +1669,8 @@ function start(DATA) {
     name: nameOf, code: d => d.data.c ? d.data.c.code : null, fill: fillOf, summary: summaryOf,
     count: d => fmt(d.data.g ? d.uniq : below(d))
   });
-  map.on('focus', f => { focus = f; drawCrumbs(); if (!selected) renderPanel(null, false); });
-  map.on('select', d => { selected = d; renderPanel(d, false); if (view === 'cols') colsRender(); writeHash(); });
+  map.on('focus', f => { focus = f; drawCrumbs(); if (!selected) renderPanel(null, false); buildTreeList(); announceFocus(f); });
+  map.on('select', d => { selected = d; renderPanel(d, false); if (view === 'cols') colsRender(); writeHash(); if (d && (d === focus || d.parent === focus)) setActive(d); });
   map.on('hover', (d, e) => {
     hovered = d;
     showHighlight();
@@ -1703,6 +1718,7 @@ function start(DATA) {
   const tip = document.getElementById('tip');
   const otherPlaces = d => twinsOf(d).filter(t => t !== d && t.group && t.group.data.g).map(t => t.group.data.g.label);
   function showTip(d, e) {
+    if (treeHasFocus) return;  // the tip never covers the focus ring
     const { c, g } = d.data, parts = [], chain = pathText(d), others = otherPlaces(d), def = c ? c.def : g ? g.def : '';
     if (chain) parts.push(chain);
     parts.push(!d.children ? 'no children' : matchSet ? `${fmt(matchCount.get(d) || 0)} matches below` : `${fmt(below(d))} below`);
@@ -1724,6 +1740,73 @@ function start(DATA) {
     tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
   }
   chartEl.addEventListener('pointermove', moveTip);
+
+  /* ---------- the tree beside the map ----------
+     A canvas is invisible to screen readers and gives the keyboard nothing to hold. The tree mirrors the map's focus:
+     the focus as an expanded item, its children in a group inside it. It is visually hidden and takes keyboard focus;
+     while it has it, the map draws a focus ring around the active item. The keys do what a click does: Up and Down
+     move between siblings and select them, Home and End jump to the first and last, Right or Enter zooms in, Enter on
+     a concept without children selects it, Left and Escape go up. Each new focus is announced once. */
+  const tree = document.getElementById('tree'), mapStatus = document.getElementById('map-status');
+  let treeActive = null, treeHasFocus = false, announced = null;
+  const itemId = d => 'ti-' + (d.data.c ? d.data.c.code : d.data.g ? 'g-' + d.data.g.key : 'root');
+  const itemName = d => [nameOf(d), d.data.c && d.data.c.code, d.children ? `${fmt(below(d))} below` : 'no children'].filter(Boolean).join(', ');
+  function buildTreeList() {
+    tree.textContent = '';
+    if (!focus) return;
+    const kids = focus.children || [];
+    if (!treeActive || (treeActive !== focus && treeActive.parent !== focus)) treeActive = selected && (selected === focus || selected.parent === focus) ? selected : focus;
+    const item = (d, level, pos, size) => {
+      // The name is set on the item, so the group inside it adds nothing to it.
+      const li = el('li'); li.appendChild(el('span', null, itemName(d)));
+      li.id = itemId(d); li.setAttribute('role', 'treeitem'); li.setAttribute('aria-label', itemName(d));
+      li.setAttribute('aria-level', level); li.setAttribute('aria-posinset', pos); li.setAttribute('aria-setsize', size);
+      if (d.children) li.setAttribute('aria-expanded', String(d === focus));
+      li.setAttribute('aria-selected', String(d === treeActive));
+      return li;
+    };
+    const top = item(focus, focus.depth + 1, 1, 1), group = el('ul');
+    group.setAttribute('role', 'group');
+    kids.forEach((k, i) => group.appendChild(item(k, focus.depth + 2, i + 1, kids.length)));
+    top.appendChild(group); tree.appendChild(top);
+    tree.setAttribute('aria-activedescendant', itemId(treeActive));
+    map.setFocusRing(treeHasFocus ? treeActive : null);
+  }
+  function setActive(d) {
+    if (!d || !focus || (d !== focus && d.parent !== focus)) return;
+    treeActive = d;
+    tree.querySelectorAll('[role=treeitem]').forEach(li => li.setAttribute('aria-selected', String(li.id === itemId(d))));
+    tree.setAttribute('aria-activedescendant', itemId(d));
+    map.setFocusRing(treeHasFocus ? d : null);
+  }
+  function announceFocus(f) {
+    if (f === announced) return;
+    announced = f;
+    const n = (f.children || []).length;
+    mapStatus.textContent = `${nameOf(f)}: ${n} ${n === 1 ? 'child' : 'children'}`;
+  }
+  tree.addEventListener('focus', () => { treeHasFocus = true; map.endHover(); tip.hidden = true; panel.setAttribute('aria-live', 'off'); map.setFocusRing(treeActive); });
+  tree.addEventListener('blur', () => { treeHasFocus = false; panel.setAttribute('aria-live', 'polite'); map.setFocusRing(null); });
+  tree.addEventListener('keydown', e => {
+    if (!focus) return;
+    const kids = focus.children || [], i = kids.indexOf(treeActive), atTop = treeActive === focus;
+    // Moving to an item selects it, as the columns' keys do. The root of a view is not a concept, so it is not selected.
+    const go = d => { if (d && d !== treeActive) { setActive(d); map.select(d === root ? null : d); } };
+    switch (e.key) {
+      case 'ArrowDown': go(atTop ? kids[0] : kids[Math.min(kids.length - 1, i + 1)]); break;
+      case 'ArrowUp': go(atTop ? null : i === 0 ? focus : kids[i - 1]); break;
+      case 'Home': go(atTop ? null : kids[0]); break;
+      case 'End': go(atTop ? null : kids[kids.length - 1]); break;
+      case 'ArrowRight': if (atTop) go(kids[0]); else if (treeActive.children) { map.select(treeActive); map.zoomTo(treeActive); } break;
+      case 'Enter': if (atTop) go(kids[0]); else { map.select(treeActive); if (treeActive.children) map.zoomTo(treeActive); } break;
+      case 'ArrowLeft': case 'Escape': {
+        if (!focus.parent) return;  // at the top, Escape still leaves full screen
+        const was = focus; map.zoomTo(focus.parent); setActive(was); e.stopPropagation(); break;
+      }
+      default: return;
+    }
+    e.preventDefault();
+  });
 
   /* ---------- switch grouping: the same concepts, re-cut ---------- */
   function setDim(vk) {

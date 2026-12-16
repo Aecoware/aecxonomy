@@ -4,6 +4,10 @@ All notable changes to the Aecoware Open Taxonomy are listed here. The format fo
 
 ## [Unreleased]
 
+### Added
+
+- An ARIA tree beside the map, for keyboard and screen-reader users. It mirrors the map's focus and its children, takes keyboard focus from the Tab key, and drives the map: Up and Down move and select, Home and End jump, Right or Enter zooms in, Left and Escape go up. While it has focus the map draws a focus ring around the active concept. Each zoom is announced once, and the canvas is hidden from assistive technology. This finishes #12, and with it #13 and #14.
+
 ## [0.2.0] - 2026-12-16
 
 1,118 concepts in 16 branches, with 2,288 synonyms, 378 related links, 854 links to outside standards and 23 links by name.
