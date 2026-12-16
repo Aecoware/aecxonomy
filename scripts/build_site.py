@@ -198,11 +198,14 @@ def main():
     core, links = write_exports(version)
     data, turtle = explorer_file_contents(version, repo)
     template = (SITE / "template.html").read_text(encoding="utf-8")
+    if template.count("__VERSION__") != 1:
+        print("site/template.html must hold the marker __VERSION__ exactly once.")
+        return 1
     if template.count("/*FILES*/null") != 1:
         print("site/template.html must hold the marker /*FILES*/null exactly once.")
         return 1
     files = {"data": write_hashed_json("explorer-data.json", data), "turtle": write_hashed_json("explorer-turtle.json", turtle)}
-    (SITE / "index.html").write_text(template.replace("/*FILES*/null", json.dumps(files)), encoding="utf-8")
+    (SITE / "index.html").write_text(template.replace("/*FILES*/null", json.dumps(files)).replace("__VERSION__", version), encoding="utf-8")
     print(f"site/index.html: {len(data['c'])} concepts, version {version}.")
     print(f"site/aeco.ttl and site/aeco.jsonld: {core} triples. site/aeco-mappings.ttl: {links} triples.")
     return 0

@@ -16,7 +16,7 @@ This repository contains the Aecoware Open Taxonomy, made by Aecoware (https://a
 
 If you share or adapt the taxonomy, you must credit it. Use this line or one with the same information:
 
-> Aecoware Open Taxonomy v0.1.0, © 2026 Roman Makarov, Tomasz Pijanowski and Kamil Grecki, licensed under CC BY 4.0, https://w3id.org/aeco/
+> Aecoware Open Taxonomy v0.2.0, © 2026 Roman Makarov, Tomasz Pijanowski and Kamil Grecki, licensed under CC BY 4.0, https://w3id.org/aeco/
 
 If you redistribute the code, keep this NOTICE file with it, as the Apache License 2.0 requires.
 

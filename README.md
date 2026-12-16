@@ -1,8 +1,10 @@
 # Aecoware Open Taxonomy
 
+[![Check](https://github.com/Aecoware/aecxonomy/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Aecoware/aecxonomy/actions/workflows/check.yml)
+
 An open SKOS taxonomy for architecture, engineering, construction and operations (AECO). It gives people and AI agents one shared set of terms for the built environment.
 
-**Status:** draft v0.1.0. Codes are permanent from v0.1.0: a code never changes its meaning, and a concept is never deleted. Before v1.0.0, a concept can still move in the tree, and its labels and definition can still improve.
+**Status:** draft v0.2.0. Codes are permanent from v0.1.0: a code never changes its meaning, and a concept is never deleted. Before v1.0.0, a concept can still move in the tree, and its labels and definition can still improve.
 
 [Explore the taxonomy](https://aecoware.github.io/aecxonomy/) · [Cite it](CITATION.cff) · [Propose a change](CONTRIBUTING.md) · [Licence and credits](NOTICE.md)
 
@@ -103,6 +105,15 @@ tests/                       tests of the build and the explorer
 
 `scripts/build_site.py` writes `site/index.html` (the explorer) and the two files it loads, `site/explorer-data.json` and `site/explorer-turtle.json`. It also writes `site/aeco.ttl` and `site/aeco.jsonld` (the core taxonomy in one file) and `site/aeco-mappings.ttl` (all mappings to outside standards). GitHub Actions builds and publishes them on every change to `main`.
 
+## The explorer
+
+[The explorer](https://aecoware.github.io/aecxonomy/) shows the taxonomy as a map (an icicle, a sunburst or a territory map) or as columns, with search, 5W1H and standard filters, and each concept's Turtle and a SPARQL example. Four views arrange the same concepts:
+
+- **Branches**: the core tree. Every concept has exactly one place.
+- **Kinds** (draft): six kinds of thing aligned to the IFC kernel: Actor, Physical object, Resource, Process, Control and Property. Work results and Phases sit under two kinds. The kinds exist only in the explorer so far. The Turtle and SPARQL it shows for a kind are a proposal, not published data.
+- **Kipling 5W1H**: each concept under every 5W1H tag it carries.
+- **Standards**: each concept under every outside standard it links to, plus the concepts with no link yet.
+
 ## Use it
 
 Load the core files with Python and rdflib, then ask a question with SPARQL:
@@ -173,7 +184,7 @@ Proposals are welcome. Open an issue with the concept proposal form. A maintaine
 
 When you reuse the taxonomy, credit it like this:
 
-> Aecoware Open Taxonomy v0.1.0, © 2026 Roman Makarov, Tomasz Pijanowski and Kamil Grecki, licensed under CC BY 4.0, https://w3id.org/aeco/
+> Aecoware Open Taxonomy v0.2.0, © 2026 Roman Makarov, Tomasz Pijanowski and Kamil Grecki, licensed under CC BY 4.0, https://w3id.org/aeco/
 
 ## Trademarks
 

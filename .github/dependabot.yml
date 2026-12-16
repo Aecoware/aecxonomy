@@ -1,0 +1,11 @@
+# Keeps the GitHub Actions and the Python test dependencies current. One pull request a week at most for each.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /tests
+    schedule:
+      interval: weekly

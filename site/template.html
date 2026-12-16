@@ -5,6 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aecoware Open Taxonomy</title>
 <meta name="description" content="Explore the Aecoware Open Taxonomy: an open SKOS taxonomy for architecture, engineering, construction and operations, with 5W1H routing tags and SHACL checks.">
+<link rel="canonical" href="https://aecoware.github.io/aecxonomy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aecoware">
+<meta property="og:title" content="Aecoware Open Taxonomy">
+<meta property="og:description" content="One shared vocabulary for the built environment: an open SKOS taxonomy for architecture, engineering, construction and operations, with plain definitions, US and UK labels and 5W1H routing tags for AI agents. Free under CC BY 4.0.">
+<meta property="og:url" content="https://aecoware.github.io/aecxonomy/">
+<meta property="og:image" content="https://aecoware.github.io/aecxonomy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aecoware Open Taxonomy. One shared vocabulary for the built environment.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aecoware Open Taxonomy">
+<meta name="twitter:description" content="An open SKOS taxonomy for architecture, engineering, construction and operations, with plain definitions, US and UK labels and 5W1H routing tags for AI agents. Free under CC BY 4.0.">
+<meta name="twitter:image" content="https://aecoware.github.io/aecxonomy/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Aecoware Open Taxonomy",
+  "alternateName": "Aecxonomy",
+  "description": "An open SKOS taxonomy for architecture, engineering, construction and operations (AECO), with plain definitions, US and UK English labels, synonyms, 5W1H routing tags for AI agents, SHACL checks and opt-in links to IFC 4.3, BOT, Brick, RealEstateCore, Uniclass 2015 and Wikidata.",
+  "url": "https://aecoware.github.io/aecxonomy/",
+  "sameAs": ["https://w3id.org/aeco/", "https://github.com/Aecoware/aecxonomy"],
+  "identifier": "https://w3id.org/aeco/",
+  "version": "__VERSION__",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": ["AECO", "construction", "built environment", "taxonomy", "SKOS", "controlled vocabulary", "knowledge graph", "linked data", "BIM", "AI agents"],
+  "creator": {"@type": "Organization", "name": "Aecoware", "url": "https://aecoware.com"},
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "text/turtle", "contentUrl": "https://aecoware.github.io/aecxonomy/aeco.ttl"},
+    {"@type": "DataDownload", "encodingFormat": "application/ld+json", "contentUrl": "https://aecoware.github.io/aecxonomy/aeco.jsonld"},
+    {"@type": "DataDownload", "encodingFormat": "text/turtle", "contentUrl": "https://aecoware.github.io/aecxonomy/aeco-mappings.ttl", "name": "Links to outside standards"}
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='61 66 232 232'%3E%3Crect x='61' y='66' width='232' height='232' fill='%23121211'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8'/%3E%3Cpolygon points='81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5'/%3E%3Cpolygon points='81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -437,7 +473,7 @@ footer.site li a:hover { color: var(--ink); text-decoration: underline; }
     </p>
   </div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script>
 const FILES = /*FILES*/null;
 const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ': ' + r.status); return r.json(); });
@@ -1871,7 +1907,7 @@ function start(DATA) {
     k.branches.forEach((b, i) => L.push((i ? '        ' : '    skos:member ') + `aeco:${b}${i < k.branches.length - 1 ? ' ,' : ' .'}   # ${byCode.get(b).label}`));
     return L.join('\n');
   }
-  const kindSparql = k => [sparqlPfx([P.aeco, P.skos]), '', `# Every concept of the kind ${k.label}`, 'SELECT DISTINCT ?concept ?label WHERE {', `  aeco:kind-${k.key} skos:member ?branch .`, '  ?concept skos:broader* ?branch ;', '           skos:prefLabel ?label .', '  FILTER (lang(?label) = "en-US")', '}'].join('\n');
+  const kindSparql = k => [sparqlPfx([P.aeco, P.skos]), '', `# Every concept of the kind ${k.label}`, '# Draft: the aeco:kind-* collections are not in the published data yet, so this returns nothing today.', 'SELECT DISTINCT ?concept ?label WHERE {', `  aeco:kind-${k.key} skos:member ?branch .`, '  ?concept skos:broader* ?branch ;', '           skos:prefLabel ?label .', '  FILTER (lang(?label) = "en-US")', '}'].join('\n');
   const tagTtl = t => [P.aeco, P.skos, '', `aeco:tag-${t.toLowerCase()} a skos:Concept ; skos:inScheme aeco:tags ; skos:topConceptOf aeco:tags ;`, `    skos:prefLabel "${t}"@en ;`, `    skos:definition "${DATA.tags[t]}"@en .`].join('\n');
   const tagSparql = t => [sparqlPfx([P.aeco, P.skos]), '', `# The concepts an agent follows for a ${t} question`, 'SELECT ?concept ?label ?primary WHERE {', `  ?concept aeco:tag aeco:tag-${t.toLowerCase()} ;`, '           skos:prefLabel ?label .', `  BIND (EXISTS { ?concept aeco:primaryTag aeco:tag-${t.toLowerCase()} } AS ?primary)`, '  FILTER (lang(?label) = "en-US")', '}'].join('\n');
   const stdSparql = s => [sparqlPfx([P.aeco, P.skos, `@prefix ${PFX_OF[s]}: <${NS[s]}> .`]), '', `# Every concept linked to ${SRC[s]}, with the link type`, 'SELECT ?concept ?match ?target WHERE {', '  VALUES ?match { skos:exactMatch skos:closeMatch skos:broadMatch skos:narrowMatch }', '  ?concept ?match ?target .', `  FILTER (STRSTARTS(STR(?target), STR(${PFX_OF[s]}:)))`, '}'].join('\n');
@@ -1993,7 +2029,7 @@ function start(DATA) {
     const kids = visibleKids(d);
     panel.appendChild(sec(matchSet ? `Inside that match (${kids.length} of ${d.children.length})` : `Inside (${kids.length})`, kidList(kids)));
     let spec = null;
-    if (g.kind) spec = [{ k: 'ttl', label: 'Turtle (draft)', lang: 'ttl', text: () => kindTtl(g.kind), note: 'A SKOS collection over branches. The core tree does not change.' }, { k: 'sparql', label: 'SPARQL', lang: 'sparql', text: () => kindSparql(g.kind), note: 'How an agent lists every concept of this kind.' }];
+    if (g.kind) spec = [{ k: 'ttl', label: 'Turtle (draft)', lang: 'ttl', text: () => kindTtl(g.kind), note: 'A SKOS collection over branches. The core tree does not change.' }, { k: 'sparql', label: 'SPARQL', lang: 'sparql', text: () => kindSparql(g.kind), note: 'How an agent would list every concept of this kind once the kinds are published. They are a proposal and not in the data yet.' }];
     else if (g.tag) spec = [{ k: 'ttl', label: 'Turtle', lang: 'ttl', text: () => tagTtl(g.tag), note: 'From src/tags.ttl.' }, { k: 'sparql', label: 'SPARQL', lang: 'sparql', text: () => tagSparql(g.tag), note: 'How an agent finds the concepts for this question.' }];
     else if (NS[g.src]) spec = [{ k: 'sparql', label: 'SPARQL', lang: 'sparql', text: () => stdSparql(g.src), note: 'Links live in src/mappings-' + g.src + '.ttl.' }];
     else if (g.src === 'none') spec = [{ k: 'sparql', label: 'SPARQL', lang: 'sparql', text: noneSparql, note: 'The gap list. Close these with new links.' }];
