@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · Aecoware Open Taxonomy</title>
+<meta name="description" content="__DESCRIPTION__">
+<link rel="canonical" href="__CANONICAL__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aecoware Open Taxonomy">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:url" content="__CANONICAL__">
+<meta property="og:image" content="https://aecoware.github.io/aecxonomy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aecoware Open Taxonomy. One shared vocabulary for the built environment.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESCRIPTION__">
+<meta name="twitter:image" content="https://aecoware.github.io/aecxonomy/og.png">
+<script type="application/ld+json">
+__LDJSON__
+</script>
+<!-- The same concept as SKOS, for agents and linked-data tools. The two links point at the same data as files. -->
+<script type="application/ld+json">
+__SKOS_LDJSON__
+</script>
+<link rel="alternate" type="text/turtle" href="__CODE__.ttl" title="This concept in Turtle">
+<link rel="alternate" type="application/ld+json" href="__CODE__.jsonld" title="This concept in JSON-LD">
+<link rel="alternate" type="text/turtle" href="../aeco.ttl" title="The whole taxonomy in Turtle">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='61 66 232 232'%3E%3Crect x='61' y='66' width='232' height='232' fill='%23121211'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8'/%3E%3Cpolygon points='81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5'/%3E%3Cpolygon points='81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<!-- Built by scripts/build_site.py from site/concept-template.html. Edit the template, not the pages in site/c/. -->
+<link rel="stylesheet" href="../__CSS__">
+</head>
+<body>
+<div class="topbar">
+  <div class="ribbon"><div class="wrap"><a href="https://aecoware.com">Aecoware.com ↗</a></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Aecoware Open Taxonomy, back to the explorer">
+        <svg width="28" height="28" viewBox="61 66 232 232" aria-hidden="true"><rect x="61" y="66" width="232" height="232"></rect><g><polygon points="81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8"></polygon><polygon points="81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5"></polygon><polygon points="81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5"></polygon></g></svg>
+        <span>Aecoware Open Taxonomy</span>
+      </a>
+      <form class="search" role="search" action="../">
+        <div class="box">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="square"><circle cx="11" cy="11" r="7"></circle><path d="M20 20 L16 16"></path></g></svg>
+          <label for="q" class="sr-only">Search concepts</label>
+          <input id="q" name="q" type="search" autocomplete="off" placeholder="Search concepts, synonyms or codes">
+        </div>
+      </form>
+      <a class="btn outline small mapbtn" href="../#__CODE__">Open in the map</a>
+    </div>
+  </header>
+</div>
+<main class="wrap entry">
+  <article>
+__ARTICLE__
+  </article>
+  <aside class="rail" aria-label="About this entry">
+__RAIL__
+  </aside>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand"><p class="f-name">Aecoware Open Taxonomy</p><p>An open SKOS taxonomy for architecture, engineering, construction and operations.</p></div>
+      <ul><li><a href="../">The explorer</a></li><li><a href="https://github.com/Aecoware/aecxonomy">Source on GitHub</a></li><li><a href="https://github.com/Aecoware/aecxonomy/blob/main/NOTICE.md">Credits and third-party notices</a></li><li><a href="https://aecoware.com">Aecoware.com</a></li></ul>
+    </div>
+    <p class="f-note"><span>© 2026 the Aecoware founders</span><span>Content <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, code Apache 2.0</span><span>v__VERSION__</span></p>
+  </div>
+</footer>
+<script>
+/* The Data tabs, the copy buttons and the 3D viewer. The viewer, model-viewer 4.4.0, loads from jsDelivr, pinned and
+   with an integrity hash, only when someone presses Open in 3D. A page with no model never loads it. */
+(() => {
+  'use strict';
+  const VIEWER = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
+  const VIEWER_HASH = 'sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p';
+  const copied = (b, value) => navigator.clipboard.writeText(value).then(() => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => { b.textContent = t; }, 1400); }, () => { b.textContent = value; });
+  document.querySelectorAll('.datasec').forEach(box => {
+    const show = k => box.querySelectorAll('[data-k]').forEach(n => { if (n.matches('[role=tab]')) n.setAttribute('aria-selected', String(n.dataset.k === k)); else n.hidden = n.dataset.k !== k; });
+    box.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+    box.querySelector('[data-copy-pre]').addEventListener('click', e => copied(e.target, box.querySelector('pre:not([hidden])').textContent));
+  });
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copied(b, b.dataset.copy)));
+  function loadViewer() {
+    return new Promise((ok, fail) => {
+      if (customElements.get('model-viewer')) return ok();
+      const s = document.createElement('script');
+      s.type = 'module'; s.src = VIEWER; s.integrity = VIEWER_HASH; s.crossOrigin = 'anonymous';
+      s.addEventListener('load', () => customElements.whenDefined('model-viewer').then(ok));
+      s.addEventListener('error', fail);
+      document.head.appendChild(s);
+    });
+  }
+  const fig = document.getElementById('model');
+  if (fig) {
+    const stage = fig.querySelector('.stage3d'), still = stage.innerHTML;
+    const open = () => {
+      const b = stage.querySelector('.open3d'); b.disabled = true; b.textContent = 'Loading the viewer…';
+      loadViewer().then(() => {
+        const mv = document.createElement('model-viewer');
+        mv.setAttribute('src', fig.dataset.src); mv.setAttribute('alt', fig.dataset.alt);
+        mv.setAttribute('camera-controls', ''); mv.setAttribute('touch-action', 'pan-y'); mv.setAttribute('shadow-intensity', '0.6');
+        mv.setAttribute('exposure', '0.9'); mv.setAttribute('camera-orbit', '-40deg 70deg auto'); mv.setAttribute('interaction-prompt', 'none');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) mv.setAttribute('auto-rotate', '');
+        stage.replaceChildren(mv);
+        const close = document.createElement('button'); close.type = 'button'; close.className = 'btn outline small close3d'; close.textContent = 'Back to the drawing';
+        close.addEventListener('click', () => { stage.innerHTML = still; stage.querySelector('.open3d').addEventListener('click', open); });
+        stage.appendChild(close);
+      }, () => { b.disabled = false; b.textContent = 'The viewer did not load. Try again'; });
+    };
+    stage.querySelector('.open3d').addEventListener('click', open);
+  }
+})();
+</script>
+</body>
+</html>

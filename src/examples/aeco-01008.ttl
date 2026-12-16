@@ -1,0 +1,38 @@
+# Examples for Beam (aeco-01008). Links to outside works, not copies. See src/examples/README.md.
+@prefix aeco: <https://w3id.org/aeco/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aeco:aeco-01008 skos:example aeco:example-01008-1 , aeco:example-01008-2 , aeco:example-01008-3 .
+
+aeco:example-01008-1 a schema:CreativeWork ;
+    schema:about aeco:aeco-01008 ;
+    schema:name "UFGS 05 12 00, Structural Steel"@en ;
+    dct:type "Specification"@en ;
+    dct:publisher "Whole Building Design Guide, National Institute of Building Sciences" ;
+    schema:url <https://www.wbdg.org/ffc/dod/unified-facilities-guide-specifications-ufgs/ufgs-05-12-00> ;
+    dct:license <https://www.usa.gov/government-copyright> ;
+    schema:description "The US government's guide specification for steel beams and columns: what the steel is and how it is made and set."@en ;
+    dct:date "2026-12-16"^^xsd:date .
+
+aeco:example-01008-2 a schema:CreativeWork ;
+    schema:about aeco:aeco-01008 ;
+    schema:name "Steel Construction Manual"@en ;
+    dct:type "Reference"@en ;
+    dct:publisher "American Institute of Steel Construction" ;
+    schema:url <https://www.aisc.org/publications/steel-construction-manual-resources/> ;
+    dct:rights "Copyright AISC. Linked, not reproduced."@en ;
+    schema:description "The standard sizes of steel beams in the US, such as W16x36."@en ;
+    dct:date "2026-12-16"^^xsd:date .
+
+aeco:example-01008-3 a schema:CreativeWork ;
+    schema:about aeco:aeco-01008 ;
+    schema:name "Steel beams, photographs"@en ;
+    dct:type "Pictures"@en ;
+    dct:publisher "Wikimedia Commons" ;
+    schema:url <https://commons.wikimedia.org/wiki/Category:Steel_beams> ;
+    dct:rights "CC BY-SA and public domain, varies by file. Linked, not reproduced."@en ;
+    schema:description "Beams on site and in buildings, for what one looks like in place."@en ;
+    dct:date "2026-12-16"^^xsd:date .

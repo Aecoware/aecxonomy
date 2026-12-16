@@ -25,7 +25,7 @@
 <main>
   <p class="eyebrow">Aecoware Open Taxonomy · 404</p>
   <h1>There is no page at this address.</h1>
-  <p>The explorer is one page. Every concept has an address inside it, such as <code>https://aecoware.github.io/aecxonomy/#aeco-01008</code>, and a permanent IRI, such as <code>https://w3id.org/aeco/aeco-01008</code>, that sends a browser there.</p>
+  <p>Every concept has a page, such as <code>https://aecoware.github.io/aecxonomy/c/aeco-01008.html</code>, a place in the explorer, such as <code>https://aecoware.github.io/aecxonomy/#aeco-01008</code>, and a permanent IRI, such as <code>https://w3id.org/aeco/aeco-01008</code>.</p>
   <p id="hint"></p>
   <a class="btn" href="/aecxonomy/">Open the explorer</a>
 </main>
@@ -33,7 +33,7 @@
   // A path that ends in a concept code, such as /aecxonomy/aeco-01008, most likely meant the concept.
   const m = location.pathname.match(/(aeco-\d{5})\/?$/);
   if (m) {
-    const a = document.createElement('a'); a.href = '/aecxonomy/#' + m[1]; a.textContent = 'Open ' + m[1] + ' in the explorer';
+    const a = document.createElement('a'); a.href = '/aecxonomy/c/' + m[1] + '.html'; a.textContent = 'Open the page of ' + m[1];
     const p = document.getElementById('hint'); p.textContent = 'This address ends in a concept code. '; p.appendChild(a); p.append('.');
   }
 </script>

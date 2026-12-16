@@ -260,6 +260,7 @@ aside.panel { flex: 1 1 360px; min-width: 0; background: var(--paper); border: 1
 .code-pill { font-family: var(--mono); font-size: 13px; padding: 4px 8px; background: var(--ground); }
 .copy { min-height: 28px; padding: 0 8px; font-size: 13px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .copy:hover { background: var(--ground); }
+a.copy { display: inline-flex; align-items: center; text-decoration: none; }
 .iri { font-family: var(--mono); font-size: 13px; color: var(--stone-600); overflow-wrap: anywhere; }
 .def { margin: 0; max-width: 40rem; font-size: 17px; line-height: 1.6; }
 .note { margin: 0; font-size: 13px; color: var(--stone-600); }
@@ -2129,7 +2130,8 @@ function start(DATA) {
     const pth = pathLine(d); if (pth.childNodes.length) panel.appendChild(pth);
     const tr = el('div', 'titlerow');
     tr.appendChild(el('h2', null, c.label)); tr.appendChild(el('span', 'code-pill', c.code));
-    tr.appendChild(copyBtn('Copy IRI', 'https://w3id.org/aeco/' + c.code)); panel.appendChild(tr);
+    tr.appendChild(copyBtn('Copy IRI', 'https://w3id.org/aeco/' + c.code));
+    const pg = el('a', 'copy page', 'Page'); pg.href = 'c/' + c.code + '.html'; pg.title = 'The page of this concept, to share or to read'; tr.appendChild(pg); panel.appendChild(tr);
     panel.appendChild(el('div', 'iri', 'https://w3id.org/aeco/' + c.code));
     panel.appendChild(el('p', 'def', c.def));
     if (c.scope) panel.appendChild(el('p', 'note', c.scope + '.'));
@@ -2255,6 +2257,16 @@ function start(DATA) {
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== q && !q.closest('[inert]') && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); q.select(); }
   });
+  // A concept page's search box sends its words here as ?q=. Search for them, then take q off the address.
+  {
+    const p = new URLSearchParams(location.search), asked = (p.get('q') || '').trim();
+    if (asked) {
+      p.delete('q');
+      const s = p.toString();
+      try { history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+      q.value = asked; q.focus(); runSearch();
+    }
+  }
 
   /* ---------- controls ---------- */
   document.getElementById('up').addEventListener('click', () => map.zoomTo(focus.parent));

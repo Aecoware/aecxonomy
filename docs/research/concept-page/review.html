@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept page review: four options · Aecoware Open Taxonomy</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz@6..72&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* The review page: the same look, one reading column, each item with Accept, Decline, Comment and Clarify. */
+main.wrap { max-width: 52rem; display: flex; flex-direction: column; gap: 48px; padding-block: 48px 96px; }
+.intro h1 { font-size: var(--h1); line-height: 1.03; letter-spacing: -0.02em; margin: 0 0 24px; }
+.intro p { margin: 0 0 12px; max-width: 40rem; font-size: 17px; line-height: 1.6; }
+.intro ul { margin: 0 0 12px; padding-left: 20px; max-width: 40rem; }
+.intro li { margin: 4px 0; }
+.how { padding: 16px 24px; background: var(--paper); border: 1px solid var(--ink); }
+.how + .how { border-top: 0; }
+.how p { margin: 0; font-size: 15px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: var(--h2); line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 16px; }
+.item { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--paper); border: 1px solid var(--ink); }
+.item + .item { margin-top: 24px; }
+.item h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; }
+.item h3 small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone-600); margin-right: 12px; vertical-align: middle; }
+.item p { margin: 0; }
+.item .lede { font-size: 17px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.shots a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; font-size: 13px; color: var(--stone-600); }
+.shots img { display: block; width: 100%; aspect-ratio: 800 / 562; object-fit: cover; object-position: top; border: 1px solid var(--ink); background: var(--paper); }
+.shots a:hover img { outline: 2px solid var(--ink); outline-offset: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links .btn.small { min-height: 36px; }
+.pros { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; font-size: 15px; }
+.pros h4 { margin: 0 0 4px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone-600); }
+.pros ul { margin: 0; padding-left: 18px; color: var(--stone-700); }
+.pros li { margin: 2px 0; }
+.answer { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--stone-300); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { min-height: 36px; padding: 0 16px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; font-weight: 500; }
+.choices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.choices button[data-v="decline"][aria-pressed="true"] { background: var(--paper); color: var(--ink); border-style: dashed; }
+.answer textarea { width: 100%; min-height: 64px; padding: 8px 12px; border: 1px solid var(--stone-300); background: var(--ground); font: inherit; font-size: 15px; resize: vertical; }
+.answer textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--paper); }
+.state { font-size: 13px; color: var(--stone-600); }
+.export { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--paper); border: 1px solid var(--ink); }
+.export pre { margin: 0; padding: 16px; background: var(--ground); font-family: var(--mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px; }
+.same { columns: 2; column-gap: 48px; max-width: none; }
+@media (max-width: 900px) { main.wrap { gap: 32px; padding-block: 24px 64px; } .same { columns: 1; } .choices button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="ribbon"><div class="wrap"><span class="mock">Design review · 16 December 2026 · <a href="compare.html">Compare side by side</a></span><a href="https://aecoware.com">Aecoware.com ↗</a></div></div>
+</div>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Concept page</p>
+    <h1>One page for each concept. Four ways to lay it out.</h1>
+    <p>Today a concept's permanent address, such as <code>w3id.org/aeco/aeco-01008</code>, opens the whole explorer and jumps to one concept. We decided (ADR 0001) that each of the 1,118 concepts gets its own small page instead. The pages are not built yet. Before building them, here are four layouts to choose from, each shown on the same three concepts:</p>
+    <ul>
+      <li><b>Beam</b>, a physical thing. It gets a 3D model and three examples.</li>
+      <li><b>Owner-contractor agreement</b>, a document. No 3D model, three example forms.</li>
+      <li><b>Design review</b>, a process. No model and no examples, so you can see how an empty page looks.</li>
+    </ul>
+    <p>Every option carries the same content, in the words the explorer already uses: the US and UK labels, the definition, synonyms, the code and address, the broader concept, the concepts beside it and below it, the 5W1H tags, the standard sets, related concepts, the links to outside standards, the Turtle and JSON-LD, and a button back into the map at that concept. Two blocks are new:</p>
+    <ul>
+      <li><b>A 3D model</b>, only for physical things. The page opens with a line drawing. The viewer and the model load only when you press <i>Open in 3D</i>. Here the beam is a placeholder we made from simple shapes.</li>
+      <li><b>Examples</b>: real documents, products or pictures that show what the concept is. Each is a link with its maker, its terms and one line on why it is there. We link and do not copy.</li>
+    </ul>
+    <div class="how"><p><b>How to open.</b> Each option has three pictures below (the top of each page) and buttons that open the full pages. For the buttons on this page to work, open this file in Safari, Chrome or Firefox, not in a file preview. <a href="compare.html">Compare side by side</a> shows the four options on one screen.</p></div>
+    <div class="how"><p><b>How to answer.</b> For each option and each question press <b>Accept</b>, <b>Decline</b> or <b>Clarify</b>, and write a comment if you like. Your answers are kept in this browser. At the end, press <b>Copy answers</b> and paste the text into the chat.</p></div>
+  </section>
+
+  <section id="options">
+    <h2>The four options</h2>
+
+    <div class="item" data-id="option-a">
+      <h3><small>Option A</small>The panel, as a page</h3>
+      <p class="lede">One column of paper, in the same order as the explorer's side panel. The drawing of the beam sits under the definition. Examples are a ruled list near the end.</p>
+      <div class="shots"><a href="a/aeco-01008.html"><img src="shots/a-aeco-01008.jpg" alt="Option A on Beam"><span>Beam</span></a><a href="a/aeco-00140.html"><img src="shots/a-aeco-00140.jpg" alt="Option A on Owner-contractor agreement"><span>Owner-contractor agreement</span></a><a href="a/aeco-00199.html"><img src="shots/a-aeco-00199.jpg" alt="Option A on Design review"><span>Design review</span></a></div>
+      <div class="links"><a class="btn outline small" href="a/aeco-01008.html">Beam</a><a class="btn outline small" href="a/aeco-00140.html">Owner-contractor agreement</a><a class="btn outline small" href="a/aeco-00199.html">Design review</a></div>
+      <div class="pros">
+        <div><h4>What you get</h4><ul><li>Looks exactly like the panel people already know.</li><li>The simplest to build and to keep in step with the explorer.</li><li>Reads well on a phone with no changes.</li></ul></div>
+        <div><h4>What you give up</h4><ul><li>A long scroll: the data is far down.</li><li>Wide screens stay mostly empty.</li><li>The 3D model and the examples do not stand out.</li></ul></div>
+      </div>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="option-b">
+      <h3><small>Option B</small>Entry with a sidebar</h3>
+      <p class="lede">Like a dictionary or encyclopaedia entry. The text runs down the left. A column on the right keeps the facts and a list of what is on the page, and stays in view as you scroll. Examples are cards.</p>
+      <div class="shots"><a href="b/aeco-01008.html"><img src="shots/b-aeco-01008.jpg" alt="Option B on Beam"><span>Beam</span></a><a href="b/aeco-00140.html"><img src="shots/b-aeco-00140.jpg" alt="Option B on Owner-contractor agreement"><span>Owner-contractor agreement</span></a><a href="b/aeco-00199.html"><img src="shots/b-aeco-00199.jpg" alt="Option B on Design review"><span>Design review</span></a></div>
+      <div class="links"><a class="btn outline small" href="b/aeco-01008.html">Beam</a><a class="btn outline small" href="b/aeco-00140.html">Owner-contractor agreement</a><a class="btn outline small" href="b/aeco-00199.html">Design review</a></div>
+      <div class="pros">
+        <div><h4>What you get</h4><ul><li>The code, address and tags are always in view.</li><li>Uses a wide screen without a long scroll.</li><li>A familiar shape: Wikipedia, MDN and most reference sites work this way.</li></ul></div>
+        <div><h4>What you give up</h4><ul><li>On a phone the sidebar drops under the text.</li><li>Two columns to keep tidy when sections are empty.</li></ul></div>
+      </div>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="option-c">
+      <h3><small>Option C</small>Picture first</h3>
+      <p class="lede">Like a catalogue card. The top of the page is split: the name and definition on the left, and on the right the 3D model, or for a document a shelf of its example forms, or nothing when there is nothing to show. Then wide bands: the taxonomy, other standards, examples, the entry, the data.</p>
+      <div class="shots"><a href="c/aeco-01008.html"><img src="shots/c-aeco-01008.jpg" alt="Option C on Beam"><span>Beam</span></a><a href="c/aeco-00140.html"><img src="shots/c-aeco-00140.jpg" alt="Option C on Owner-contractor agreement"><span>Owner-contractor agreement</span></a><a href="c/aeco-00199.html"><img src="shots/c-aeco-00199.jpg" alt="Option C on Design review"><span>Design review</span></a></div>
+      <div class="links"><a class="btn outline small" href="c/aeco-01008.html">Beam</a><a class="btn outline small" href="c/aeco-00140.html">Owner-contractor agreement</a><a class="btn outline small" href="c/aeco-00199.html">Design review</a></div>
+      <div class="pros">
+        <div><h4>What you get</h4><ul><li>The 3D model and the examples are the point of the page, as you asked.</li><li>Every page looks different in a good way: a thing, a document, a process.</li><li>The most shareable: a link preview can show the picture.</li></ul></div>
+        <div><h4>What you give up</h4><ul><li>About 900 pages have nothing to show at the top, so most pages are the plain version.</li><li>The most work to build and to draw a specimen for each kind of example.</li><li>The data and the tags sit lowest of all four.</li></ul></div>
+      </div>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="option-d">
+      <h3><small>Option D</small>Where it sits</h3>
+      <p class="lede">The map stays the centre, as ADR 0002 says. The top of each page is a small still map of the path to the concept, one column per level, drawn by the build with no script. Under it the text on the left and, on the right, a box called <i>In the world</i> with the 3D model and the examples. Then the family of the concept in columns.</p>
+      <div class="shots"><a href="d/aeco-01008.html"><img src="shots/d-aeco-01008.jpg" alt="Option D on Beam"><span>Beam</span></a><a href="d/aeco-00140.html"><img src="shots/d-aeco-00140.jpg" alt="Option D on Owner-contractor agreement"><span>Owner-contractor agreement</span></a><a href="d/aeco-00199.html"><img src="shots/d-aeco-00199.jpg" alt="Option D on Design review"><span>Design review</span></a></div>
+      <div class="links"><a class="btn outline small" href="d/aeco-01008.html">Beam</a><a class="btn outline small" href="d/aeco-00140.html">Owner-contractor agreement</a><a class="btn outline small" href="d/aeco-00199.html">Design review</a></div>
+      <div class="pros">
+        <div><h4>What you get</h4><ul><li>You see at once where the concept sits, and one click opens the map there.</li><li>The taxonomy and the outside world are kept apart, which fits how the data is kept apart.</li><li>Every page has a picture, even a process, so the pages look alike.</li></ul></div>
+        <div><h4>What you give up</h4><ul><li>The strip is small: on a phone it scrolls sideways.</li><li>Two drawings of the map to keep in step: the live one and the still one.</li><li>Busier at the top than the others.</li></ul></div>
+      </div>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2>Questions that hold for whichever option you pick</h2>
+
+    <div class="item" data-id="q1">
+      <h3><small>Question 1</small>The 3D model loads only when asked</h3>
+      <p>A page opens with a line drawing of the thing. The viewer (about 290 KB) and the model load only when someone presses <i>Open in 3D</i>. A page without a model loads no viewer at all. The drawing also serves search engines, link previews and readers with no JavaScript. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q2">
+      <h3><small>Question 2</small>We make the first models ourselves</h3>
+      <p>The libraries people know, BIMobject, NBS Source, BIM&amp;CO and 3D Warehouse, let you download objects for your own projects but not put them on another website; we read their terms. So the first models would be simple shapes we make ourselves and release under CC BY 4.0, like the beam here, with the same look for all. Where a real object helps, two open sources are clean: Poly Haven (CC0, has ducts, pipes, an outdoor air conditioning unit, electrical boxes) and buildingSMART's sample IFC files (CC BY 4.0, has a small building with beams, columns, doors, walls and rooms). Each one gets a credit line under the viewer and in NOTICE.md. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q3">
+      <h3><small>Question 3</small>Which concepts get a model, and when</h3>
+      <p>Not all 1,118. A first set of about 40 for the most common physical things: the main elements (beam, column, slab, wall, door, window, stair), products and equipment (air handling unit, pump, boiler, chiller), and a few spaces. More can be added by anyone through a pull request. A page with no model shows nothing where the model would be, not an empty box. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q4">
+      <h3><small>Question 4</small>Examples are links, never copies</h3>
+      <p>An example is a link to the real thing, with its title, who made it, its terms of use and one line on why it is there. We never copy a contract form, a data sheet or a code clause into the taxonomy, because most of them are copyrighted. Public-domain items (US federal forms, rules and guide specifications) are linked the same way. One oddity we found: ConsensusDocs' terms say nobody may link to its website, so it is left out of the mock. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q5">
+      <h3><small>Question 5</small>How many examples, and who picks them</h3>
+      <p>At most five per concept, all shown. Anyone can suggest one through a GitHub issue or pull request; a maintainer approves it, as with the links to outside standards. Each example says who added it and when. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q6">
+      <h3><small>Question 6</small>What an empty page says</h3>
+      <p>When a concept has no examples, the page says <i>No examples yet</i> with a <i>Suggest one</i> link that opens a prefilled GitHub issue. The other choice is to hide the block, which is what every vocabulary site we looked at does (Getty, AGROVOC, the buildingSMART data dictionary, Wikidata): a missing field is simply not shown. The mocks show the first. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q7">
+      <h3><small>Question 7</small>Where the new data lives</h3>
+      <p>Models and examples go in opt-in files beside the core tree, like the mappings: <code>src/models.ttl</code> with one entry per model, and <code>src/examples/</code> with one small Turtle file per concept. They use the standard words <code>skos:example</code> for an example and <code>schema:3DModel</code> for a model, so other tools understand them. The core tree, the codes and the SHACL shapes do not change. The <i>Model and examples</i> tab in the Data block of each mock shows the exact lines. Fine?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q8">
+      <h3><small>Question 8</small>The page shows the concepts beside it</h3>
+      <p>The explorer's panel shows the broader concept and the narrower ones. The mocks add <i>Beside it</i>: the other children of the same parent, so a reader can step sideways from Beam to Column without the map. Keep it?</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+
+    <div class="item" data-id="q9">
+      <h3><small>Question 9</small>Anything else</h3>
+      <p>Anything you want on the page that is not here, or anything here you do not want. Write it in the box.</p>
+      <div class="answer"><div class="choices"></div><textarea placeholder="Comment"></textarea><span class="state"></span></div>
+    </div>
+  </section>
+
+  <section class="export" id="export">
+    <h2>Your answers</h2>
+    <p class="note">Kept in this browser only. Press the button and paste the text into the chat.</p>
+    <div class="row2"><button type="button" class="btn" id="copy">Copy answers</button><button type="button" class="btn outline" id="clear">Clear all</button></div>
+    <pre id="out"></pre>
+  </section>
+</main>
+<script>
+(() => {
+  const KEY = 'aecxonomy-concept-page-review-2026-12';
+  const CHOICES = [['accept', 'Accept'], ['decline', 'Decline'], ['clarify', 'Clarify']];
+  const items = [...document.querySelectorAll('.item[data-id]')];
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(state)); render(); };
+  const titleOf = it => it.querySelector('h3').textContent.replace(/^(Option [A-D]|Question \d+)/, '$1: ');
+  function render() {
+    const lines = ['Concept page review, 16 December 2026', ''];
+    items.forEach(it => {
+      const s = state[it.dataset.id] || {};
+      it.querySelectorAll('.choices button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s.v));
+      it.querySelector('.state').textContent = s.v ? `Answered: ${s.v}` : 'Not answered yet';
+      lines.push(`${titleOf(it)}`, `  Answer: ${s.v || '(none)'}` + (s.c ? `\n  Comment: ${s.c}` : ''), '');
+    });
+    document.getElementById('out').textContent = lines.join('\n');
+  }
+  items.forEach(it => {
+    const box = it.querySelector('.choices');
+    CHOICES.forEach(([v, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = label;
+      b.addEventListener('click', () => { state[it.dataset.id] = { ...(state[it.dataset.id] || {}), v }; save(); });
+      box.appendChild(b);
+    });
+    const ta = it.querySelector('textarea');
+    ta.value = (state[it.dataset.id] || {}).c || '';
+    ta.addEventListener('input', () => { state[it.dataset.id] = { ...(state[it.dataset.id] || {}), c: ta.value }; localStorage.setItem(KEY, JSON.stringify(state)); render(); });
+  });
+  document.getElementById('copy').addEventListener('click', e => {
+    const t = document.getElementById('out').textContent;
+    navigator.clipboard.writeText(t).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy answers', 1400); }, () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('out')); getSelection().removeAllRanges(); getSelection().addRange(r); });
+  });
+  document.getElementById('clear').addEventListener('click', () => { if (confirm('Clear every answer on this page?')) { state = {}; items.forEach(it => it.querySelector('textarea').value = ''); save(); } });
+  render();
+})();
+</script>
+</body>
+</html>

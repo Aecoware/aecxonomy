@@ -1,0 +1,5 @@
+/* Option A, the panel as a page: one column of paper, 44 rem wide, in the side panel's order. */
+main.one { max-width: 44rem; display: flex; flex-direction: column; gap: 24px; margin-block: 32px 64px; padding: 32px 24px; background: var(--paper); border: 1px solid var(--ink); }
+main.one h1 { font-size: var(--h2); }
+main.one figure.model { max-width: 100%; }
+@media (max-width: 900px) { main.one { margin-block: 16px 48px; padding: 24px 16px; } }
