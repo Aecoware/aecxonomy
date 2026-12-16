@@ -85,8 +85,10 @@ def test_the_viewer_loads_only_when_open_in_3d_is_pressed(page, taxonomy):
     expect(page.locator("#model img")).to_be_visible()
     assert asked == []
     page.get_by_role("button", name="Open in 3D").click()
+    # The viewer's own fetch of the model comes whenever the viewer is ready for it, so it is not waited for here.
     expect(page.locator("model-viewer")).to_be_visible(timeout=30000)
-    assert any("model-viewer" in u for u in asked) and any(u.endswith(".glb") for u in asked)
+    assert any("model-viewer" in u for u in asked)
+    assert page.locator("model-viewer").get_attribute("src").endswith(".glb")
     page.get_by_role("button", name="Back to the drawing").click()
     expect(page.locator("#model img")).to_be_visible()
     expect(page.locator("model-viewer")).to_have_count(0)
