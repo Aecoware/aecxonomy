@@ -3,5 +3,5 @@
 #   python3 -m playwright install chromium
 rdflib
 pyshacl
-pytest==8.4.2
+pytest==9.2.0
 playwright==1.60.0
