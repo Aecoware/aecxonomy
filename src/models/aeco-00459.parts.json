@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00459",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "divider",
+   "opening",
+   "finish",
+   "specialty",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "partition",
+   "label": "Partition",
+   "note": "A wall that is not part of the structure. It divides the floor into rooms.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "divider"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "interior-door",
+   "label": "Interior door assembly",
+   "note": "A frame, a leaf and hardware in an opening of the partition.",
+   "concept": "aeco-00603",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "interior-glazing",
+   "label": "Interior glazing",
+   "note": "Glass in a frame within the partition. It lets daylight and view pass between rooms.",
+   "concept": "aeco-00607",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ceiling",
+   "label": "Ceiling",
+   "note": "Tiles in a metal grid hung below the floor above. Ducts, pipes and cables run in the space over it.",
+   "concept": "aeco-00604",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-finish",
+   "label": "Floor finish",
+   "note": "The wearing surface laid on the floor slab, here carpet tile.",
+   "concept": "aeco-00605",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-finish",
+   "label": "Wall finish",
+   "note": "The surface put on a wall, here ceramic tile to door height.",
+   "concept": "aeco-00606",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    -0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "interior-specialties",
+   "label": "Interior specialties",
+   "note": "Factory-made items fixed in the room, here a row of lockers and a room sign.",
+   "concept": "aeco-00608",
+   "params": {
+    "role": "specialty"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

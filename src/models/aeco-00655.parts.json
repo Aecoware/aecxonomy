@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00655",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "inlet",
+   "conveyance",
+   "access",
+   "storage",
+   "control",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  -0.06
+ ],
+ "parts": [
+  {
+   "id": "catch-basins",
+   "label": "Catch basins",
+   "note": "A grate over a concrete box at each low point. Water runs in, and grit settles in the sump at the bottom.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    -3.523988,
+    0.064,
+    0.0
+   ]
+  },
+  {
+   "id": "trench-drain",
+   "label": "Trench drain",
+   "note": "A long narrow channel with a grate. It catches water across the whole width of a ramp or a doorway.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    -1.883988,
+    0.504,
+    0.0
+   ]
+  },
+  {
+   "id": "storm-pipes",
+   "label": "Storm pipes",
+   "note": "Buried pipes that carry the water from the inlets, sloping all the way.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "conveyance"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "manhole",
+   "label": "Manhole",
+   "note": "A chamber where pipes meet, with a cover at the surface. A person or a machine gets in here to clean the pipes.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    -0.723988,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "detention-basin",
+   "label": "Detention basin",
+   "note": "A shallow hollow in the ground. In a storm it fills, and it lets the water go slowly, so the stream below is not flooded.",
+   "concept": null,
+   "params": {
+    "role": "storage"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "outlet-structure",
+   "label": "Outlet structure",
+   "note": "A concrete box with a small opening low down and an overflow on top. The size of the opening sets how fast the basin empties.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "paving",
+   "label": "Paved area",
+   "note": "The paved surface, drawn as a ghost. It slopes gently towards the inlets.",
+   "concept": "aeco-00652",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

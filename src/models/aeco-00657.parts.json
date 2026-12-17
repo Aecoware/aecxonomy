@@ -1,0 +1,128 @@
+{
+ "concept": "aeco-00657",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "light source",
+   "foundation",
+   "conductor",
+   "control",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "poles",
+   "label": "Poles",
+   "note": "Steel or aluminium poles that carry the luminaires high enough to light a wide area evenly.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "luminaires",
+   "label": "Luminaires",
+   "note": "The light fittings at the top of the poles. They throw the light down and forward, and not up into the sky.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "light source"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "pole-bases",
+   "label": "Pole bases",
+   "note": "A concrete pier under each pole, raised above the paving so that a car hits the concrete and not the pole.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bollard-lights",
+   "label": "Bollard lights",
+   "note": "Short posts with a light near the top. They mark the walk and light the ground without glare.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "light source"
+   },
+   "move": [
+    -0.12,
+    -1.16,
+    -1.64
+   ]
+  },
+  {
+   "id": "conduit",
+   "label": "Buried conduit",
+   "note": "Conduit with the lighting circuit in it, from the controller to every pole and bollard.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "Lighting controller",
+   "note": "A cabinet with a time switch and a photocell. It turns the lights on at dusk and off, or down, late at night.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    3.24,
+    -0.38,
+    -2.04
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building",
+   "note": "The wall of the building the lot belongs to, drawn as a ghost.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "parking-lot",
+   "label": "Parking lot and walk",
+   "note": "The surfaces that are lit, drawn as a ghost.",
+   "concept": "aeco-00578",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "concept": "aeco-00626",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "mover",
+   "driver",
+   "distribution",
+   "pressure maintenance",
+   "control",
+   "testing",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "suction",
+   "label": "Suction pipe",
+   "note": "It brings water from the city main or a tank to the pump, through a valve that stays open.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fire-pump",
+   "label": "Fire pump",
+   "note": "It raises the pressure of the water when the supply alone is not enough for the sprinklers and standpipes.",
+   "concept": "aeco-00970",
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "driver",
+   "label": "Electric motor",
+   "note": "The driver of the pump. Some fire pumps have a diesel engine instead, so they run when the power is out.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "driver"
+   },
+   "move": [
+    0.8,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "discharge",
+   "label": "Discharge pipe",
+   "note": "It takes the water from the pump up to the sprinkler and standpipe risers.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "jockey-pump",
+   "label": "Jockey pump",
+   "note": "A small pump that tops up the pressure after small leaks, so the fire pump does not start for nothing.",
+   "concept": "aeco-00970",
+   "params": {
+    "role": "pressure maintenance"
+   },
+   "move": [
+    -1.5896,
+    -0.204,
+    -1.3232
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "Fire pump controller",
+   "note": "It starts the pump by itself when the pressure in the system drops, which means a sprinkler has opened.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.34,
+    -0.18,
+    -1.528
+   ]
+  },
+  {
+   "id": "test-header",
+   "label": "Test header",
+   "note": "A row of hose outlets on the outside wall. Once a year the pump is run at full flow through them.",
+   "concept": null,
+   "params": {
+    "role": "testing"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "room",
+   "label": "Pump room",
+   "note": "The room, drawn as a ghost: a floor and two walls.",
+   "concept": "aeco-00547",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

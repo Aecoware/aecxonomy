@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00628",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "conductor",
+   "measurement",
+   "distribution",
+   "protection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "utility-transformer",
+   "label": "Utility transformer",
+   "note": "A transformer on a pad outside. It steps the utility's voltage down to the voltage the building uses.",
+   "concept": "aeco-00825",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    3.48,
+    -1.26,
+    0.96
+   ]
+  },
+  {
+   "id": "service-lateral",
+   "label": "Service conductors",
+   "note": "Cables in a buried conduit from the transformer to the building.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    2.44,
+    -1.996,
+    -0.4
+   ]
+  },
+  {
+   "id": "meter",
+   "label": "Meter",
+   "note": "It measures the energy the building takes, for the utility's bill.",
+   "concept": null,
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    1.8,
+    -0.6,
+    -1.612
+   ]
+  },
+  {
+   "id": "switchboard",
+   "label": "Main switchboard",
+   "note": "The service equipment. The main breaker here can cut the whole building off, and each feeder starts at a breaker in it.",
+   "concept": "aeco-00823",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.6,
+    -1.0,
+    -1.508
+   ]
+  },
+  {
+   "id": "feeders",
+   "label": "Feeders",
+   "note": "Conductors in conduit from the switchboard to the panelboard of each floor.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    -1.24,
+    0.52,
+    -1.52
+   ]
+  },
+  {
+   "id": "panelboards",
+   "label": "Panelboards",
+   "note": "A cabinet of circuit breakers on each floor. The branch circuits of the floor start here.",
+   "concept": "aeco-00824",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    -2.32,
+    0.56,
+    -1.628
+   ]
+  },
+  {
+   "id": "grounding-electrode",
+   "label": "Grounding electrode",
+   "note": "A rod driven into the earth and bonded to the switchboard. It ties the system to the ground.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    1.24,
+    -2.366,
+    -0.886
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

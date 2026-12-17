@@ -1,0 +1,118 @@
+{
+ "concept": "aeco-00643",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "control",
+   "notification",
+   "connection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "control-unit",
+   "label": "Control unit",
+   "note": "The centre of the system. An operator chooses a recorded message or speaks live, and picks who should hear it.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.04,
+    -1.308,
+    -1.77168
+   ]
+  },
+  {
+   "id": "indoor-loudspeakers",
+   "label": "Indoor loudspeakers",
+   "note": "Loudspeakers in the ceilings, loud and clear enough for spoken words to be understood.",
+   "concept": null,
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    -1.52,
+    0.948,
+    0.16
+   ]
+  },
+  {
+   "id": "message-signs",
+   "label": "Message signs",
+   "note": "Lit signs that show the message as text, with a flashing light for those who cannot hear it.",
+   "concept": null,
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    -2.28,
+    0.512,
+    -1.92
+   ]
+  },
+  {
+   "id": "cabling",
+   "label": "Cabling",
+   "note": "Loudspeaker circuits and a data line from the control unit to every device.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.292,
+    -0.348,
+    -0.552
+   ]
+  },
+  {
+   "id": "outdoor-loudspeaker-array",
+   "label": "Outdoor loudspeaker array",
+   "note": "A stack of horns on a pole. It carries a voice message across the whole site.",
+   "concept": null,
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "alert-gateway",
+   "label": "Phone and network alerts",
+   "note": "A link to the network. It sends the same message as text to phones, computers and email.",
+   "concept": null,
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    0.34,
+    -1.228,
+    -1.88
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

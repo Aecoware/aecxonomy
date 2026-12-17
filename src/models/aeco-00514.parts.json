@@ -1,0 +1,148 @@
+{
+ "concept": "aeco-00514",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "supply",
+   "control",
+   "collection",
+   "access",
+   "context",
+   "drainage"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  -0.05
+ ],
+ "parts": [
+  {
+   "id": "water-main",
+   "label": "Water main",
+   "note": "A pipe under pressure along the street. It brings treated water to every property.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "valves-and-hydrant",
+   "label": "Valve and hydrant",
+   "note": "A valve that closes one length of main for repair, and a hydrant where the fire service takes water.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -0.237392,
+    -0.34,
+    0.064
+   ]
+  },
+  {
+   "id": "water-services",
+   "label": "Water services",
+   "note": "A small pipe from the main to each house, with a meter.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    -0.44,
+    -0.5,
+    -0.66
+   ]
+  },
+  {
+   "id": "sewer-main",
+   "label": "Sewer main",
+   "note": "A larger pipe, deeper, that falls steadily. The waste flows along it by gravity to the treatment plant.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "manholes",
+   "label": "Manholes",
+   "note": "Chambers on the sewer at every junction and bend. Crews reach the pipe through them.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.04,
+    -1.264,
+    1.84
+   ]
+  },
+  {
+   "id": "sewer-laterals",
+   "label": "Sewer laterals",
+   "note": "The pipe from each house down to the sewer main.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.52,
+    -1.36,
+    0.0
+   ]
+  },
+  {
+   "id": "houses",
+   "label": "Houses",
+   "note": "The properties the network serves, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "storm-sewer",
+   "label": "Storm sewer",
+   "note": "A separate pipe for rain water, with an inlet at the curb. It runs to a stream, not to the treatment plant.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.8
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Street",
+   "note": "The street and the ground under it, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

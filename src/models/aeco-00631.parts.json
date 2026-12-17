@@ -1,0 +1,135 @@
+{
+ "concept": "aeco-00631",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "storage",
+   "control",
+   "conductor",
+   "distribution",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "generator",
+   "label": "Generator",
+   "note": "An engine that drives an alternator, in a weather housing outside. It starts by itself when the utility power fails.",
+   "concept": "aeco-00826",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "fuel-tank",
+   "label": "Fuel tank",
+   "note": "A tank in the base of the generator. It holds diesel fuel for a day or more of running.",
+   "concept": null,
+   "params": {
+    "role": "storage"
+   },
+   "move": [
+    1.0,
+    -0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "normal-supply",
+   "label": "Normal supply",
+   "note": "The main switchboard, fed by the utility. It carries all the loads while the utility is on.",
+   "concept": "aeco-00823",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.6,
+    -1.376,
+    -1.748
+   ]
+  },
+  {
+   "id": "transfer-switch",
+   "label": "Automatic transfer switch",
+   "note": "It watches the normal supply. When that fails, it starts the generator and moves the emergency loads over to it, and back again later.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -1.0,
+    -1.136,
+    -1.848
+   ]
+  },
+  {
+   "id": "feeders",
+   "label": "Feeders",
+   "note": "Conductors in conduit: from the switchboard and from the generator to the transfer switch, and on to the emergency panelboard.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.2,
+    -1.376,
+    -1.24
+   ]
+  },
+  {
+   "id": "emergency-panelboard",
+   "label": "Emergency panelboard",
+   "note": "The circuits of the loads that must not go dark start here.",
+   "concept": "aeco-00824",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    -2.28,
+    -0.936,
+    -1.868
+   ]
+  },
+  {
+   "id": "emergency-loads",
+   "label": "Emergency loads",
+   "note": "Exit signs, emergency lights and the fire pump. They keep working while the rest of the building is dark.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    -3.2,
+    0.116,
+    -1.44
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

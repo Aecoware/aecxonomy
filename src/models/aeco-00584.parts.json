@@ -1,0 +1,103 @@
+{
+ "concept": "aeco-00584",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "bearing",
+   "tie",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  1.5
+ ],
+ "parts": [
+  {
+   "id": "spread-footings",
+   "label": "Spread footings",
+   "note": "A pad of concrete under each column. It spreads the load of the column over enough soil to carry it.",
+   "concept": "aeco-01001",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    -2.0,
+    -0.24,
+    1.2
+   ]
+  },
+  {
+   "id": "grade-beam",
+   "label": "Grade beam",
+   "note": "A concrete beam at ground level between two footings. It ties them together and carries the wall above across the gap.",
+   "concept": "aeco-01004",
+   "params": {
+    "role": "tie"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "strip-footing",
+   "label": "Strip footing",
+   "note": "A long strip of concrete under a wall. It spreads the load of the wall along its whole length.",
+   "concept": "aeco-01002",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    -2.0,
+    -0.58,
+    -1.6
+   ]
+  },
+  {
+   "id": "mat-foundation",
+   "label": "Mat foundation",
+   "note": "One thick slab under several columns. It is used where the loads are heavy or the soil is weak, so the footings would touch anyway.",
+   "concept": "aeco-01003",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    2.6,
+    -0.44,
+    0.0
+   ]
+  },
+  {
+   "id": "structure-above",
+   "label": "Columns and wall",
+   "note": "What the foundations carry, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

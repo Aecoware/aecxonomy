@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00614",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "inlet",
+   "drain",
+   "enclosure",
+   "overflow",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "roof-drains",
+   "label": "Roof drains",
+   "note": "A bowl with a strainer dome at each low point of the roof. Rain water leaves the roof here.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "leaders",
+   "label": "Horizontal leaders",
+   "note": "Pipes under the roof that carry the water from the roof drains to the conductor.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    0.264691,
+    2.415997,
+    -1.102359
+   ]
+  },
+  {
+   "id": "conductor",
+   "label": "Conductor",
+   "note": "The vertical pipe inside the building that takes the rain water down.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    2.38,
+    -0.288056,
+    -1.742405
+   ]
+  },
+  {
+   "id": "storm-drain",
+   "label": "Building storm drain",
+   "note": "The buried pipe under the ground floor. It slopes out of the building to the storm sewer.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    0.6,
+    -0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "parapet",
+   "label": "Parapet",
+   "note": "The low wall around the roof. It holds the water on the roof until the drains take it.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "overflow-scupper",
+   "label": "Overflow scupper",
+   "note": "An opening through the parapet, a little above the roof. If a drain blocks, the water spills out here before it gets deep enough to overload the roof.",
+   "concept": null,
+   "params": {
+    "role": "overflow"
+   },
+   "move": [
+    1.2,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

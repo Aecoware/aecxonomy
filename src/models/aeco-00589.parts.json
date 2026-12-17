@@ -1,0 +1,148 @@
+{
+ "concept": "aeco-00589",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "floor",
+   "barrier",
+   "collection",
+   "exhaust",
+   "mover",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "slab",
+   "label": "Slab on grade",
+   "note": "The ground floor. Its cracks and joints are sealed so that gas cannot leak through.",
+   "concept": "aeco-00587",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "membrane",
+   "label": "Gas membrane",
+   "note": "A sheet under the slab, taped at every lap and round every pipe. It stops radon, methane or vapours from the soil.",
+   "concept": "aeco-00796",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "gravel-layer",
+   "label": "Gas-permeable layer",
+   "note": "Clean gravel under the membrane. Gas moves freely through it to the collection pipe.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "collection-pipe",
+   "label": "Collection pipe",
+   "note": "A perforated pipe laid in the gravel. The fan pulls the gas out of the gravel through it.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "vent-riser",
+   "label": "Vent riser",
+   "note": "A solid pipe from the collection pipe up through the building to above the roof.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "note": "A small fan on the riser, near the top. It keeps the space under the slab at a lower pressure than the rooms, so gas flows to the pipe and not into the building.",
+   "concept": null,
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "discharge",
+   "label": "Discharge",
+   "note": "The open end above the roof, away from windows. The gas thins out in the outside air.",
+   "concept": null,
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.0,
+    2.2,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil under the building, where the gas comes from, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

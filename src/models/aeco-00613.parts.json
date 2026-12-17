@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00613",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "seal",
+   "drain",
+   "vent",
+   "access",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -1.2
+ ],
+ "parts": [
+  {
+   "id": "fixtures",
+   "label": "Fixtures",
+   "note": "A water closet and a wash basin on each floor. Waste water enters the system here.",
+   "concept": "aeco-00615",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    -0.32,
+    -0.652054,
+    -1.962361
+   ]
+  },
+  {
+   "id": "traps",
+   "label": "Traps",
+   "note": "A bend under each fixture that stays full of water. The water seal keeps sewer gas out of the room.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.26,
+    -0.568054,
+    -1.962361
+   ]
+  },
+  {
+   "id": "branch-drains",
+   "label": "Branch drains",
+   "note": "Sloping pipes under each floor. They carry the waste of the fixtures to the stack.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    -1.101843,
+    -1.02,
+    -1.962361
+   ]
+  },
+  {
+   "id": "stack",
+   "label": "Soil stack",
+   "note": "The vertical pipe that collects the branch drains of every floor and drops the waste to the building drain.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    -2.24,
+    -1.608054,
+    -1.962361
+   ]
+  },
+  {
+   "id": "vent",
+   "label": "Stack vent",
+   "note": "The stack carried on up through the roof, open to the air. It lets air in behind the falling water, so the traps are not sucked dry.",
+   "concept": null,
+   "params": {
+    "role": "vent"
+   },
+   "move": [
+    -2.24,
+    1.491946,
+    -1.962361
+   ]
+  },
+  {
+   "id": "building-drain",
+   "label": "Building drain",
+   "note": "The lowest pipe, under the ground floor. It slopes out of the building to the sewer.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drain"
+   },
+   "move": [
+    -2.24,
+    -3.0,
+    0.188
+   ]
+  },
+  {
+   "id": "cleanout",
+   "label": "Cleanout",
+   "note": "A capped opening at grade, just outside the wall. A blocked drain is rodded through it.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    -2.24,
+    -2.644054,
+    1.957639
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

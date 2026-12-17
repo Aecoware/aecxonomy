@@ -1,0 +1,83 @@
+{
+ "concept": "aeco-00590",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "vertical",
+   "connection",
+   "horizontal"
+  ]
+ },
+ "parts": [
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "The vertical members. They carry the load of every level down to the foundation.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "vertical"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "base-plates",
+   "label": "Base plates",
+   "note": "A steel plate under each column. It spreads the load onto the concrete footing and is held by anchor rods.",
+   "concept": "aeco-01070",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "girders",
+   "label": "Girders",
+   "note": "The main horizontal members, from column to column. They collect the load of the beams.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "horizontal"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "beams",
+   "label": "Beams",
+   "note": "Smaller members that span between the girders and carry the floor.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "horizontal"
+   },
+   "move": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "id": "connections",
+   "label": "Connections",
+   "note": "Plates, angles and bolts where a beam meets a column or a girder. They pass the load from one member to the next.",
+   "concept": "aeco-01011",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  }
+ ]
+}

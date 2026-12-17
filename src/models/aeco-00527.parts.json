@@ -1,0 +1,105 @@
+{
+ "concept": "aeco-00527",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "base",
+   "enclosure",
+   "contents",
+   "connection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "label": "Floor of the level",
+   "note": "The floor people stand on. A level is named and measured from the top of this floor.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "base"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "enclosure",
+   "label": "Walls of the level",
+   "note": "The exterior walls of this level, from its floor to the floor above.",
+   "concept": "aeco-00595",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rooms",
+   "label": "Rooms on the level",
+   "note": "The spaces on this level: rooms, a corridor and the openings of the core. A level is a horizontal slice of the building and everything in it.",
+   "concept": "aeco-00531",
+   "params": {
+    "role": "contents"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "note": "The stair and elevator shaft. It passes through every level and joins them.",
+   "concept": "aeco-00550",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "level-below",
+   "label": "Level below",
+   "note": "The level under this one, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "level-above",
+   "label": "Level above",
+   "note": "The level over this one, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  }
+ ]
+}

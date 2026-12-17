@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00660",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "end support",
+   "earth retention",
+   "foundation",
+   "intermediate support",
+   "support",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "abutments",
+   "label": "Abutments",
+   "note": "The supports at the two ends. Each carries the end of the span and holds back the earth of the approach.",
+   "concept": "aeco-01032",
+   "params": {
+    "role": "end support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wing-walls",
+   "label": "Wing walls",
+   "note": "Walls that spread out from each abutment. They hold the sides of the approach embankment.",
+   "concept": null,
+   "params": {
+    "role": "earth retention"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "footings",
+   "label": "Footings",
+   "note": "Concrete pads under the abutments and the pier. They spread the load on the ground or on the piles.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "pier",
+   "label": "Pier",
+   "note": "The support in the middle: two columns and a cap beam across their tops, where the bearings sit.",
+   "concept": "aeco-01033",
+   "params": {
+    "role": "intermediate support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "piles",
+   "label": "Piles",
+   "note": "Driven under the pier footing, where the ground near the surface is too weak or the river could scour it away.",
+   "concept": "aeco-01005",
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -2.6,
+    0.0
+   ]
+  },
+  {
+   "id": "bearing-seats",
+   "label": "Bearing seats",
+   "note": "Level pads on top of the abutments and the pier cap. Each bearing of the superstructure sits on one.",
+   "concept": "aeco-01031",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "superstructure",
+   "label": "Superstructure",
+   "note": "The girders and the deck that the substructure carries, drawn as a ghost.",
+   "concept": "aeco-00659",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  }
+ ]
+}

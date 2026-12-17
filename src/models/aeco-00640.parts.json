@@ -1,0 +1,157 @@
+{
+ "concept": "aeco-00640",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "controlled opening",
+   "context",
+   "input",
+   "output",
+   "control",
+   "connection",
+   "management"
+  ]
+ },
+ "parts": [
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "The door that is controlled, in a wall across the room.",
+   "concept": "aeco-00603",
+   "params": {
+    "role": "controlled opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "The wall between the public side, at the front, and the secure side, behind.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "card-reader",
+   "label": "Card reader",
+   "note": "On the public side, beside the door. A person holds a card to it, and it sends the number of the card to the controller.",
+   "concept": "aeco-00837",
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "electrified-lock",
+   "label": "Electrified lock",
+   "note": "A lock that the controller releases for a few seconds when the card is accepted.",
+   "concept": "aeco-00838",
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "door-contact",
+   "label": "Door contact",
+   "note": "A magnetic switch at the top of the frame. It tells the controller whether the door is open, held open or forced.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "request-to-exit",
+   "label": "Request-to-exit sensor",
+   "note": "A motion sensor above the door on the secure side. It lets a person leave without a card and without setting off the alarm.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    0.5,
+    -0.5
+   ]
+  },
+  {
+   "id": "door-controller",
+   "label": "Door controller",
+   "note": "A cabinet above the ceiling or in a closet. It decides whether to release the lock and keeps a record of every use. Its power supply has a battery.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    2.08,
+    0.5,
+    -1.888
+   ]
+  },
+  {
+   "id": "cabling",
+   "label": "Cabling",
+   "note": "A cable from the controller to each device at the door.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    1.162,
+    0.432,
+    -1.188
+   ]
+  },
+  {
+   "id": "server",
+   "label": "Access control server",
+   "note": "The computer that holds the list of people and the doors each may use. It sends the list to every controller.",
+   "concept": null,
+   "params": {
+    "role": "management"
+   },
+   "move": [
+    -0.368163,
+    0.032,
+    -1.599084
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

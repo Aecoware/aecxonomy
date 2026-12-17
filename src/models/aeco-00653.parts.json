@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00653",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "planting",
+   "support",
+   "growing medium",
+   "cover",
+   "water supply",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "tree",
+   "label": "Tree",
+   "note": "The largest plant. It gives shade and scale, and it needs room below ground as well as above.",
+   "concept": null,
+   "params": {
+    "role": "planting"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stakes",
+   "label": "Stakes and ties",
+   "note": "Two posts and soft ties. They hold a new tree steady until its roots take hold, and are then taken away.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "planting-soil",
+   "label": "Planting soil",
+   "note": "Loose, fertile soil that fills the pit and the bed. Roots spread through it far more easily than through the compacted ground around.",
+   "concept": null,
+   "params": {
+    "role": "growing medium"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shrubs",
+   "label": "Shrubs",
+   "note": "Low woody plants, set close together so that they grow into one mass.",
+   "concept": null,
+   "params": {
+    "role": "planting"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "mulch",
+   "label": "Mulch",
+   "note": "A layer of bark over the soil of the bed. It keeps the soil moist and holds weeds down.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "lawn",
+   "label": "Lawn",
+   "note": "Mown grass on a thin layer of topsoil.",
+   "concept": null,
+   "params": {
+    "role": "planting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "irrigation",
+   "label": "Irrigation",
+   "note": "A buried pipe with spray heads that rise when the water is on.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "water supply"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

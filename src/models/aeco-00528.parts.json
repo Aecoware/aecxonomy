@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00528",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "floor",
+   "access",
+   "daylight",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.1
+ ],
+ "parts": [
+  {
+   "id": "basement-walls",
+   "label": "Basement walls",
+   "note": "Concrete walls that hold back the soil and carry the building above.",
+   "concept": "aeco-00586",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-slab",
+   "label": "Basement floor",
+   "note": "A slab on the ground, the lowest floor of the building.",
+   "concept": "aeco-00587",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "ground-floor",
+   "label": "Ground floor",
+   "note": "The floor at ground level. It is the ceiling of the basement.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    3.5,
+    0.0
+   ]
+  },
+  {
+   "id": "stair",
+   "label": "Stair",
+   "note": "The way down from the ground floor.",
+   "concept": "aeco-00594",
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "window-well",
+   "label": "Window well",
+   "note": "A small pit outside a basement window. It holds the soil back so that daylight reaches the window.",
+   "concept": null,
+   "params": {
+    "role": "daylight"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "equipment",
+   "label": "Equipment",
+   "note": "Basements often hold the plant of the building, here a boiler and a water heater, drawn as a ghost.",
+   "concept": "aeco-00547",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "concept": "aeco-00466",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "life safety",
+   "security",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "fire-alarm",
+   "label": "Fire alarm system",
+   "note": "A panel, smoke detectors under the ceilings and horn strobes. It finds a fire and tells people to leave.",
+   "concept": "aeco-00639",
+   "params": {
+    "role": "life safety"
+   },
+   "move": [
+    -0.604,
+    0.43,
+    -0.616
+   ]
+  },
+  {
+   "id": "access-control",
+   "label": "Access control system",
+   "note": "A card reader and an electrified lock at a door, and the controller that decides who may pass.",
+   "concept": "aeco-00640",
+   "params": {
+    "role": "security"
+   },
+   "move": [
+    -1.324,
+    -1.42,
+    -1.928
+   ]
+  },
+  {
+   "id": "video-surveillance",
+   "label": "Video surveillance system",
+   "note": "Cameras indoors and out, and a recorder that keeps their pictures.",
+   "concept": "aeco-00641",
+   "params": {
+    "role": "security"
+   },
+   "move": [
+    -0.708704,
+    0.84531,
+    -0.216
+   ]
+  },
+  {
+   "id": "intrusion-detection",
+   "label": "Intrusion detection system",
+   "note": "A keypad, a contact on the door and motion detectors. It raises an alarm when someone enters while the building is closed.",
+   "concept": "aeco-00642",
+   "params": {
+    "role": "security"
+   },
+   "move": [
+    -3.02,
+    -0.8,
+    -1.8
+   ]
+  },
+  {
+   "id": "mass-notification",
+   "label": "Mass notification system",
+   "note": "Loudspeakers and signs, indoors and out, for spoken instructions in any emergency.",
+   "concept": "aeco-00643",
+   "params": {
+    "role": "life safety"
+   },
+   "move": [
+    1.76,
+    0.06,
+    -0.8
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

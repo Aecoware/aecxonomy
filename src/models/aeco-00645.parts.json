@@ -1,0 +1,141 @@
+{
+ "concept": "aeco-00645",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "control",
+   "input",
+   "output",
+   "connection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "control-panel",
+   "label": "Relay and dimming panel",
+   "note": "It switches and dims each lighting zone, by the clock and by what the sensors report.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -2.56,
+    0.1,
+    -1.88
+   ]
+  },
+  {
+   "id": "occupancy-sensor",
+   "label": "Occupancy sensor",
+   "note": "On the ceiling. It turns the lights off some minutes after the last person has left.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    1.116,
+    -0.012
+   ]
+  },
+  {
+   "id": "daylight-sensor",
+   "label": "Daylight sensor",
+   "note": "Near the windows. It measures the daylight, and the panel dims the row of lights by the windows to match.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    1.92,
+    1.116,
+    1.508
+   ]
+  },
+  {
+   "id": "wall-station",
+   "label": "Wall station",
+   "note": "Buttons at the door. People choose a scene or raise and lower the light by hand.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    2.72,
+    -0.1,
+    -1.972
+   ]
+  },
+  {
+   "id": "window-zone",
+   "label": "Luminaires, window zone",
+   "note": "The row beside the windows. It is dimmed first when there is daylight.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "inner-zone",
+   "label": "Luminaires, inner zone",
+   "note": "The row away from the windows.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "control-wiring",
+   "label": "Power and control wiring",
+   "note": "A circuit from the panel to each zone, and a low-voltage cable to the sensors and the wall station.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    -0.004,
+    0.632,
+    -0.24
+   ]
+  },
+  {
+   "id": "windows",
+   "label": "Windows",
+   "note": "The windows in the front wall, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

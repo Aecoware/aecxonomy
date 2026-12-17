@@ -1,0 +1,149 @@
+{
+ "concept": "aeco-00622",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "mover",
+   "protection",
+   "supply",
+   "return",
+   "terminal",
+   "control"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "plant",
+   "label": "Heating or cooling plant",
+   "note": "The boiler or the chiller, drawn as a ghost. The loop takes its water from here and brings it back.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pumps",
+   "label": "Pumps",
+   "note": "Two pumps side by side. One runs and the other stands by.",
+   "concept": "aeco-00970",
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "air-separator",
+   "label": "Air separator",
+   "note": "A small vessel on the supply main. Air bubbles leave the water here and are let out at the top.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.48,
+    -0.7,
+    -1.84
+   ]
+  },
+  {
+   "id": "expansion-tank",
+   "label": "Expansion tank",
+   "note": "It takes up the change in volume of the water as it warms and cools.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.48,
+    -1.56,
+    -1.456
+   ]
+  },
+  {
+   "id": "supply-main",
+   "label": "Supply main and risers",
+   "note": "The pipes that take the water from the plant to every terminal unit.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    -0.466,
+    -0.014,
+    -1.56
+   ]
+  },
+  {
+   "id": "return-main",
+   "label": "Return main and risers",
+   "note": "The pipes that bring the water back from the terminal units to the plant.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "return"
+   },
+   "move": [
+    -0.346,
+    -0.02,
+    -1.36
+   ]
+  },
+  {
+   "id": "terminal-units",
+   "label": "Terminal units",
+   "note": "Coils or radiators in the rooms. They pass the heat between the water and the air.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    -1.16,
+    -0.58,
+    -1.36
+   ]
+  },
+  {
+   "id": "control-valves",
+   "label": "Control valves",
+   "note": "A valve on each terminal unit. It lets through only as much water as the room needs.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -0.92,
+    -0.08,
+    -1.468
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

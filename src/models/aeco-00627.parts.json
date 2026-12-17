@@ -1,0 +1,128 @@
+{
+ "concept": "aeco-00627",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "distribution",
+   "terminal",
+   "detection",
+   "control",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "agent-cylinders",
+   "label": "Agent cylinders",
+   "note": "They hold the agent, a gas that puts a fire out without water and leaves nothing behind.",
+   "concept": null,
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "discharge-piping",
+   "label": "Discharge piping",
+   "note": "Pipe from the cylinders to the nozzles. It is empty until the system releases.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.244,
+    0.644,
+    -0.304
+   ]
+  },
+  {
+   "id": "nozzles",
+   "label": "Nozzles",
+   "note": "They spread the agent through the whole room in about ten seconds.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    -0.72,
+    0.82,
+    0.2
+   ]
+  },
+  {
+   "id": "detectors",
+   "label": "Smoke detectors",
+   "note": "Two sets of detectors. The system releases only when both sets see smoke, so that one false alarm does not empty the cylinders.",
+   "concept": "aeco-00831",
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    0.08,
+    1.08,
+    0.24
+   ]
+  },
+  {
+   "id": "releasing-panel",
+   "label": "Releasing panel",
+   "note": "It takes the signals of the detectors, sounds the warning, counts down and then opens the cylinders.",
+   "concept": "aeco-00832",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    2.4,
+    0.1,
+    -1.528
+   ]
+  },
+  {
+   "id": "manual-stations",
+   "label": "Manual release and abort",
+   "note": "Two buttons at the door: one releases the agent at once, the other holds the countdown while it is pressed.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    2.752,
+    0.02,
+    0.76
+   ]
+  },
+  {
+   "id": "server-racks",
+   "label": "Server racks",
+   "note": "The equipment the system protects, drawn as a ghost. Water would ruin it.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "room",
+   "label": "Server room",
+   "note": "The closed room, drawn as a ghost. It must be tight, so the agent stays long enough to put the fire out.",
+   "concept": "aeco-00571",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

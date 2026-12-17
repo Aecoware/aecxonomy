@@ -1,0 +1,147 @@
+{
+ "concept": "aeco-00639",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "control",
+   "detection",
+   "notification",
+   "connection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "control-panel",
+   "label": "Fire alarm control panel",
+   "note": "The centre of the system. It watches every device, decides that there is a fire and starts the alarm.",
+   "concept": "aeco-00832",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    2.24,
+    -1.14,
+    -1.908
+   ]
+  },
+  {
+   "id": "smoke-detectors",
+   "label": "Smoke detectors",
+   "note": "Under the ceiling of each space. They sense smoke and tell the panel.",
+   "concept": "aeco-00831",
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    -0.32,
+    1.116,
+    0.0
+   ]
+  },
+  {
+   "id": "pull-stations",
+   "label": "Manual pull stations",
+   "note": "A red box at each exit. Anyone who sees a fire pulls the handle to raise the alarm.",
+   "concept": null,
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    -2.96,
+    -0.06,
+    -1.96
+   ]
+  },
+  {
+   "id": "notification-appliances",
+   "label": "Horn strobes",
+   "note": "A horn and a flashing light. They tell everyone, hearing or deaf, to leave.",
+   "concept": "aeco-00833",
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    -0.64,
+    0.62,
+    -1.92
+   ]
+  },
+  {
+   "id": "circuits",
+   "label": "Circuits",
+   "note": "One loop of cable for the detectors and pull stations, another for the horn strobes. The panel knows if a wire breaks.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    -0.28,
+    0.632,
+    -0.976
+   ]
+  },
+  {
+   "id": "sprinkler-monitor",
+   "label": "Sprinkler flow monitor",
+   "note": "A switch on the sprinkler riser. When water flows, a head has opened, and the panel raises the alarm.",
+   "concept": null,
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    2.793344,
+    -1.18,
+    -1.769985
+   ]
+  },
+  {
+   "id": "sprinkler-riser",
+   "label": "Sprinkler riser",
+   "note": "The riser of the sprinkler system, drawn as a ghost.",
+   "concept": "aeco-00624",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "annunciator",
+   "label": "Annunciator",
+   "note": "A small panel at the entrance. It shows the fire service where the alarm came from.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    3.152,
+    -1.18,
+    1.24
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

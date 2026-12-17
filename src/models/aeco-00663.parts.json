@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00663",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "running surface",
+   "connection",
+   "support",
+   "bed"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "rails",
+   "label": "Rails",
+   "note": "Two steel rails, 1,435 mm apart on standard gauge. They carry and guide the wheels.",
+   "concept": "aeco-01034",
+   "params": {
+    "role": "running surface"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fastenings",
+   "label": "Fastenings",
+   "note": "A clip and a pad at every tie. They hold the rail down and to gauge, and still let it flex.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "ties",
+   "label": "Ties",
+   "note": "Concrete or timber cross members. They hold the two rails at the right distance and spread the load into the ballast.",
+   "concept": "aeco-01035",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "ballast",
+   "label": "Ballast",
+   "note": "Crushed stone packed round the ties. It holds the track in place, drains water and can be re-packed to restore the level.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "bed"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "subballast",
+   "label": "Subballast",
+   "note": "A layer of finer, graded material. It keeps the ballast and the soil below from mixing and sheds water to the sides.",
+   "concept": null,
+   "params": {
+    "role": "bed"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "formation",
+   "label": "Formation",
+   "note": "The prepared ground the track is built on, shaped with a fall to each side.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -1.1,
+    0.0
+   ]
+  }
+ ]
+}

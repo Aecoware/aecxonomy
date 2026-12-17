@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00633",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "interception",
+   "conductor",
+   "electrode",
+   "protection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "air-terminals",
+   "label": "Air terminals",
+   "note": "Pointed rods along the edge of the roof. Lightning strikes them instead of the building.",
+   "concept": null,
+   "params": {
+    "role": "interception"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "roof-conductor",
+   "label": "Roof conductor",
+   "note": "A heavy cable round the roof that joins every air terminal, so the current has more than one way down.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "down-conductors",
+   "label": "Down conductors",
+   "note": "Cables down the outside of the building at the corners. They carry the current to the ground by the shortest path.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.532,
+    0.0
+   ]
+  },
+  {
+   "id": "ground-rods",
+   "label": "Ground rods",
+   "note": "Rods driven into the earth at the foot of each down conductor. The current spreads out into the ground here.",
+   "concept": null,
+   "params": {
+    "role": "electrode"
+   },
+   "move": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "ground-loop",
+   "label": "Ground loop",
+   "note": "A buried conductor that ties the ground rods together and to the electrical ground of the building.",
+   "concept": null,
+   "params": {
+    "role": "electrode"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "surge-protector",
+   "label": "Surge protective device",
+   "note": "A device at the electrical service. It sends the voltage spike of a strike to ground before it reaches the equipment.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    1.6,
+    -0.6,
+    -1.908
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

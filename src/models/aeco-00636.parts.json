@@ -1,0 +1,142 @@
+{
+ "concept": "aeco-00636",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "output",
+   "input",
+   "processing",
+   "control",
+   "connection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "display",
+   "label": "Display",
+   "note": "A large flat screen on the end wall. It shows the presentation and the people at the far end of a call.",
+   "concept": null,
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.0,
+    0.26,
+    -1.968
+   ]
+  },
+  {
+   "id": "camera",
+   "label": "Camera",
+   "note": "It sits above the display and sends a picture of the room to the far end.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    0.88,
+    -1.92
+   ]
+  },
+  {
+   "id": "loudspeakers",
+   "label": "Ceiling loudspeakers",
+   "note": "They spread the sound of the programme and of the far end evenly over the table.",
+   "concept": null,
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "microphones",
+   "label": "Ceiling microphones",
+   "note": "They pick up the voices at the table.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "equipment-rack",
+   "label": "Equipment rack",
+   "note": "The switcher, the audio processor, the amplifier and the codec. Every signal of the room passes through here.",
+   "concept": null,
+   "params": {
+    "role": "processing"
+   },
+   "move": [
+    2.56,
+    -0.5,
+    -1.508
+   ]
+  },
+  {
+   "id": "touch-panel",
+   "label": "Touch panel",
+   "note": "The control on the table. One press starts a call or sends a laptop to the display.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.72,
+    -0.46,
+    0.4
+   ]
+  },
+  {
+   "id": "cabling",
+   "label": "Cabling",
+   "note": "Signal cables above the ceiling, from the rack to the display, the loudspeakers and the microphones, and under the floor to the table.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.652,
+    0.692,
+    -0.584
+   ]
+  },
+  {
+   "id": "table",
+   "label": "Table",
+   "note": "The meeting table, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "concept": "aeco-00507",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "entrance",
+   "carriageway",
+   "escape",
+   "ventilation",
+   "lighting",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "lining",
+   "label": "Tunnel lining",
+   "note": "The concrete tube. It holds the ground up and keeps water out.",
+   "concept": "aeco-00662",
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "portal",
+   "label": "Portal",
+   "note": "The wall at the mouth of the tunnel. It holds back the slope above the opening.",
+   "concept": null,
+   "params": {
+    "role": "entrance"
+   },
+   "move": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roadway",
+   "label": "Roadway",
+   "note": "Two lanes on a slab in the bottom of the tube.",
+   "concept": "aeco-00661",
+   "params": {
+    "role": "carriageway"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "walkway",
+   "label": "Emergency walkway",
+   "note": "A raised walk along one side. People leave on foot along it if there is a fire.",
+   "concept": null,
+   "params": {
+    "role": "escape"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "jet-fans",
+   "label": "Jet fans",
+   "note": "Fans hung under the crown. They push air along the tunnel, to clear exhaust fumes and, in a fire, to drive the smoke one way.",
+   "concept": null,
+   "params": {
+    "role": "ventilation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lighting",
+   "label": "Tunnel lighting",
+   "note": "Rows of luminaires. They are brightest near the portal, so that eyes can adapt from daylight.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "lighting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-passage",
+   "label": "Cross passage",
+   "note": "A short passage with a fire door to the second tube. It is the way out when one tube fills with smoke.",
+   "concept": null,
+   "params": {
+    "role": "escape"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -2.0
+   ]
+  },
+  {
+   "id": "hill",
+   "label": "Hill",
+   "note": "The ground the tunnel passes through, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "concept": "aeco-00465",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "network",
+   "wireless",
+   "announcement",
+   "presentation",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "structured-cabling",
+   "label": "Structured cabling",
+   "note": "A rack on each floor, a backbone between them and a cable to every outlet. The other systems run over it.",
+   "concept": "aeco-00635",
+   "params": {
+    "role": "network"
+   },
+   "move": [
+    1.204,
+    -0.606,
+    -1.648
+   ]
+  },
+  {
+   "id": "distributed-antenna-system",
+   "label": "Distributed antenna system",
+   "note": "A donor antenna on the roof and small antennas under the ceilings, so that mobile phones work indoors.",
+   "concept": "aeco-00637",
+   "params": {
+    "role": "wireless"
+   },
+   "move": [
+    -2.88,
+    1.08,
+    -0.18
+   ]
+  },
+  {
+   "id": "public-address",
+   "label": "Public address system",
+   "note": "An amplifier and ceiling loudspeakers for calls and announcements.",
+   "concept": "aeco-00638",
+   "params": {
+    "role": "announcement"
+   },
+   "move": [
+    1.6,
+    -0.128,
+    -0.36
+   ]
+  },
+  {
+   "id": "audiovisual",
+   "label": "Audiovisual system",
+   "note": "A display, a camera and ceiling microphones in the meeting room upstairs.",
+   "concept": "aeco-00636",
+   "params": {
+    "role": "presentation"
+   },
+   "move": [
+    -1.4,
+    1.13,
+    -1.16
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

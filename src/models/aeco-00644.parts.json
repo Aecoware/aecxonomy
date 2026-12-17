@@ -1,0 +1,135 @@
+{
+ "concept": "aeco-00644",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "management",
+   "network",
+   "control",
+   "input",
+   "output",
+   "connection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "workstation",
+   "label": "Operator workstation",
+   "note": "The screen where the building operator sees every system, changes set points and reads the alarms.",
+   "concept": null,
+   "params": {
+    "role": "management"
+   },
+   "move": [
+    2.4,
+    -2.18,
+    -1.2
+   ]
+  },
+  {
+   "id": "network",
+   "label": "Network",
+   "note": "The cable that joins the workstation and all the controllers, so they share what they measure.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "network"
+   },
+   "move": [
+    0.854,
+    -0.2,
+    -1.6
+   ]
+  },
+  {
+   "id": "controllers",
+   "label": "Controllers",
+   "note": "Small computers near the equipment. Each one reads its sensors and drives its actuators by itself, even if the network is down.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.12,
+    0.42,
+    -1.828
+   ]
+  },
+  {
+   "id": "sensors",
+   "label": "Room sensors",
+   "note": "They measure the temperature, and often the humidity and carbon dioxide, of each room.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    -1.6,
+    -0.34,
+    -1.968
+   ]
+  },
+  {
+   "id": "actuators",
+   "label": "Actuators",
+   "note": "Motors on valves and dampers. They carry out what the controller decides.",
+   "concept": null,
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    -1.24,
+    0.88,
+    -1.24
+   ]
+  },
+  {
+   "id": "signal-wiring",
+   "label": "Signal wiring",
+   "note": "A pair of wires from a controller to each of its sensors and actuators.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    -0.792,
+    0.412,
+    -1.568
+   ]
+  },
+  {
+   "id": "equipment",
+   "label": "Controlled equipment",
+   "note": "The air handling unit and a variable air volume box on each floor, drawn as a ghost.",
+   "concept": "aeco-00817",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

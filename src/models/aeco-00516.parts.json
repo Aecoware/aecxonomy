@@ -1,0 +1,121 @@
+{
+ "concept": "aeco-00516",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "barrier",
+   "flood relief",
+   "outlet works",
+   "power",
+   "access",
+   "storage",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -1.0
+ ],
+ "parts": [
+  {
+   "id": "dam-body",
+   "label": "Dam body",
+   "note": "A mass of concrete, thick at the base. Its own weight holds back the water.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "spillway",
+   "label": "Spillway",
+   "note": "A lowered length of the crest with a smooth chute. Flood water passes over it, so the dam is never overtopped.",
+   "concept": null,
+   "params": {
+    "role": "flood relief"
+   },
+   "move": [
+    1.5,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "intake-and-outlet",
+   "label": "Intake tower and outlet",
+   "note": "A tower in the reservoir with gates, and a pipe through the dam. Water is drawn off here for supply or for power.",
+   "concept": null,
+   "params": {
+    "role": "outlet works"
+   },
+   "move": [
+    -1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "powerhouse",
+   "label": "Powerhouse",
+   "note": "A building at the foot of the dam. The water turns turbines in it and makes electricity.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    2.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "crest-road",
+   "label": "Crest road",
+   "note": "A road along the top of the dam, over the spillway on a bridge.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "reservoir",
+   "label": "Reservoir",
+   "note": "The lake the dam holds back.",
+   "concept": null,
+   "params": {
+    "role": "storage"
+   },
+   "move": [
+    -3.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "valley",
+   "label": "Valley floor",
+   "note": "The rock the dam stands on, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ]
+}

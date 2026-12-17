@@ -1,0 +1,132 @@
+{
+ "concept": "aeco-00458",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "barrier",
+   "opening",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.5
+ ],
+ "parts": [
+  {
+   "id": "exterior-walls",
+   "label": "Exterior walls",
+   "note": "The solid walls. They keep out weather, noise and intruders and hold the heat in.",
+   "concept": "aeco-00595",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "air-and-water-barrier",
+   "label": "Air and water barrier",
+   "note": "A continuous layer in the walls and under the roof covering. It stops rain and air leaks, and it must join up at every opening.",
+   "concept": "aeco-00601",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "curtain-wall",
+   "label": "Curtain wall",
+   "note": "A wall of glass in a light metal frame. It hangs on the structure and carries only its own weight and the wind.",
+   "concept": "aeco-00596",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.8
+   ]
+  },
+  {
+   "id": "exterior-door",
+   "label": "Exterior door",
+   "note": "The way in. It must seal like a wall when shut and stand up to constant use.",
+   "concept": "aeco-00598",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    2.6
+   ]
+  },
+  {
+   "id": "window",
+   "label": "Window",
+   "note": "An opening for light, view and air, closed by glass in a frame.",
+   "concept": "aeco-00597",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    1.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roof-covering",
+   "label": "Roof covering",
+   "note": "Insulation and a membrane on the roof deck. It sheds the rain and keeps the heat in.",
+   "concept": "aeco-00599",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "skylight",
+   "label": "Skylight",
+   "note": "A glazed opening in the roof. It brings daylight to the middle of the plan.",
+   "concept": "aeco-00600",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "id": "substructure",
+   "label": "Substructure",
+   "note": "The foundation the envelope stands on, drawn as a ghost.",
+   "concept": "aeco-00456",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  }
+ ]
+}

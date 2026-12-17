@@ -1,0 +1,148 @@
+{
+ "concept": "aeco-00623",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "mover",
+   "supply air",
+   "make-up air",
+   "barrier",
+   "control"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "stair-shaft",
+   "label": "Stair shaft",
+   "note": "The enclosed exit stair, drawn as a ghost. It must stay free of smoke while people leave.",
+   "concept": "aeco-00543",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pressurization-fan",
+   "label": "Stair pressurization fan",
+   "note": "A fan on the roof that blows outside air into the stair shaft. The higher pressure keeps smoke from coming in when a door opens.",
+   "concept": null,
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "pressurization-duct",
+   "label": "Pressurization duct",
+   "note": "A duct down the shaft with an outlet at each level, so the pressure is even from top to bottom.",
+   "concept": null,
+   "params": {
+    "role": "supply air"
+   },
+   "move": [
+    -1.94,
+    -0.02,
+    -1.572217
+   ]
+  },
+  {
+   "id": "smoke-exhaust-fan",
+   "label": "Smoke exhaust fan",
+   "note": "A fan at the top of the atrium. Hot smoke rises, collects under the roof and is drawn out here.",
+   "concept": null,
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "make-up-air",
+   "label": "Make-up air opening",
+   "note": "Doors or louvres at the bottom that open in a fire. Fresh air comes in low and pushes the smoke layer up.",
+   "concept": null,
+   "params": {
+    "role": "make-up air"
+   },
+   "move": [
+    2.8,
+    -2.02,
+    -1.972217
+   ]
+  },
+  {
+   "id": "smoke-dampers",
+   "label": "Smoke dampers",
+   "note": "Blades in a duct where it passes through a floor or a wall. They close on a signal so smoke cannot travel along the duct.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    -0.08,
+    -0.26,
+    -1.572217
+   ]
+  },
+  {
+   "id": "control-panel",
+   "label": "Firefighters' smoke control panel",
+   "note": "A panel at the entrance. It shows what each fan and damper is doing and lets the fire service run them by hand.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.76,
+    -1.58,
+    -1.900217
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "atrium",
+   "label": "Atrium",
+   "note": "An open space through both floors. Smoke from a fire on any level can fill it.",
+   "concept": "aeco-00546",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

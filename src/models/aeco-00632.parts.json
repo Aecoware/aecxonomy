@@ -1,0 +1,169 @@
+{
+ "concept": "aeco-00632",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "electrode",
+   "conductor",
+   "connection",
+   "context",
+   "bonded metal"
+  ]
+ },
+ "parts": [
+  {
+   "id": "ground-ring",
+   "label": "Ground ring",
+   "note": "A bare copper conductor buried all round the building. It gives the system a wide contact with the earth.",
+   "concept": null,
+   "params": {
+    "role": "electrode"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground-rods",
+   "label": "Ground rods",
+   "note": "Copper-clad steel rods driven deep into the earth at the corners, joined to the ring.",
+   "concept": null,
+   "params": {
+    "role": "electrode"
+   },
+   "move": [
+    0.0,
+    -2.2,
+    0.0
+   ]
+  },
+  {
+   "id": "grounding-electrode-conductor",
+   "label": "Grounding electrode conductor",
+   "note": "The one conductor that joins the ground bar at the service to the ring in the earth.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    2.08,
+    -1.26,
+    -2.16
+   ]
+  },
+  {
+   "id": "ground-bar",
+   "label": "Main ground bar",
+   "note": "A copper bar at the service equipment. Every grounding and bonding conductor of the building meets here.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    2.08,
+    -0.7,
+    -1.96
+   ]
+  },
+  {
+   "id": "service-equipment",
+   "label": "Service equipment",
+   "note": "The main switchboard, drawn as a ghost. Its neutral is tied to the ground bar by the main bonding jumper.",
+   "concept": "aeco-00823",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bonding-jumpers",
+   "label": "Bonding jumpers",
+   "note": "Conductors from the ground bar to the switchboard, the steel frame and the metal water pipe. They hold all the metal a person can touch at the same voltage.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.399689,
+    0.6,
+    -1.888311
+   ]
+  },
+  {
+   "id": "steel-frame",
+   "label": "Steel frame",
+   "note": "A column and beam of the building frame, bonded to the ground bar.",
+   "concept": "aeco-00590",
+   "params": {
+    "role": "bonded metal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "water-pipe",
+   "label": "Metal water pipe",
+   "note": "The water service, bonded so that it cannot become live.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "bonded metal"
+   },
+   "move": [
+    -1.2,
+    -0.672,
+    0.528
+   ]
+  },
+  {
+   "id": "equipment-ground",
+   "label": "Equipment grounding",
+   "note": "A panelboard upstairs with its grounding conductor. A fault to its metal case flows back to the source and trips the breaker.",
+   "concept": "aeco-00824",
+   "params": {
+    "role": "bonded metal"
+   },
+   "move": [
+    -2.08,
+    2.48,
+    -1.868
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

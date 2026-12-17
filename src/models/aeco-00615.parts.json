@@ -1,0 +1,125 @@
+{
+ "concept": "aeco-00615",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "fixture",
+   "connection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "water-closet",
+   "label": "Water closet",
+   "note": "A bowl that is flushed with water, with a trap inside it.",
+   "concept": "aeco-00810",
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    -1.76,
+    -0.672,
+    -1.16
+   ]
+  },
+  {
+   "id": "urinal",
+   "label": "Urinal",
+   "note": "A wall-hung bowl with a flush valve above it.",
+   "concept": null,
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    -0.8,
+    -0.24,
+    -1.48
+   ]
+  },
+  {
+   "id": "wash-basins",
+   "label": "Wash basins",
+   "note": "Two basins set in a counter, each with a faucet.",
+   "concept": "aeco-00811",
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    0.96,
+    -0.26,
+    -1.36
+   ]
+  },
+  {
+   "id": "service-sink",
+   "label": "Service sink",
+   "note": "A deep floor-level sink for filling and emptying mop buckets.",
+   "concept": null,
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    1.94,
+    -0.648,
+    0.8
+   ]
+  },
+  {
+   "id": "floor-drain",
+   "label": "Floor drain",
+   "note": "A grate in the floor at the low point. It takes water spilled on the floor.",
+   "concept": null,
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    -0.24,
+    -1.008,
+    0.16
+   ]
+  },
+  {
+   "id": "supply-stops",
+   "label": "Supply stops",
+   "note": "A small valve on the water pipe at each fixture. It shuts off that fixture alone for repair.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    -0.24,
+    -0.32,
+    -1.552
+   ]
+  },
+  {
+   "id": "waste-outlets",
+   "label": "Waste outlets and traps",
+   "note": "The pipe that leaves each fixture, with a trap that holds a water seal against sewer gas.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.28,
+    -0.618,
+    -1.462
+   ]
+  },
+  {
+   "id": "room",
+   "label": "Restroom",
+   "note": "The room, drawn as a ghost: a floor and two walls.",
+   "concept": "aeco-00553",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

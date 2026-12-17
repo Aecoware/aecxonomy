@@ -1,0 +1,133 @@
+{
+ "concept": "aeco-00464",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "distribution",
+   "utilization",
+   "source",
+   "protection",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "service-and-distribution",
+   "label": "Electrical service and distribution",
+   "note": "The utility transformer, the main switchboard and the feeders to a panelboard on each floor.",
+   "concept": "aeco-00628",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    1.1,
+    -0.115156,
+    -0.1
+   ]
+  },
+  {
+   "id": "branch-power",
+   "label": "Branch power",
+   "note": "Circuits from the panelboards to the receptacles.",
+   "concept": "aeco-00629",
+   "params": {
+    "role": "utilization"
+   },
+   "move": [
+    -2.792,
+    0.004844,
+    -1.888
+   ]
+  },
+  {
+   "id": "lighting",
+   "label": "Lighting system",
+   "note": "Circuits from the panelboards to the luminaires under each ceiling.",
+   "concept": "aeco-00630",
+   "params": {
+    "role": "utilization"
+   },
+   "move": [
+    -1.42,
+    1.324844,
+    -0.592
+   ]
+  },
+  {
+   "id": "emergency-power",
+   "label": "Emergency power system",
+   "note": "A generator outside and a transfer switch. They feed the loads that must keep running when the utility fails.",
+   "concept": "aeco-00631",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    3.0,
+    -1.167156,
+    -1.26
+   ]
+  },
+  {
+   "id": "grounding",
+   "label": "Grounding and bonding",
+   "note": "A conductor from the switchboard to a rod in the earth.",
+   "concept": "aeco-00632",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    1.38,
+    -2.593156,
+    -1.28
+   ]
+  },
+  {
+   "id": "lightning-protection",
+   "label": "Lightning protection system",
+   "note": "Air terminals on the roof, a down conductor and a ground rod.",
+   "concept": "aeco-00633",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    -0.98,
+    -0.007156,
+    -1.98
+   ]
+  },
+  {
+   "id": "photovoltaic",
+   "label": "Photovoltaic system",
+   "note": "Modules on the roof and an inverter that feeds their power into the switchboard.",
+   "concept": "aeco-00634",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    -0.78,
+    1.6,
+    -0.216422
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

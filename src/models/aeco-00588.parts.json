@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00588",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "substrate",
+   "seal",
+   "barrier",
+   "drainage",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "structure",
+   "label": "Basement wall, footing and slab",
+   "note": "The concrete that must be kept dry. Concrete alone lets water through at joints and cracks.",
+   "concept": "aeco-00586",
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "waterstop",
+   "label": "Waterstop",
+   "note": "A strip cast into the joint between the footing and the wall. It blocks the path of water through the joint.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "membrane",
+   "label": "Waterproofing membrane",
+   "note": "A continuous sheet or coating on the outside face of the wall, carried down over the footing. This is the layer that stops the water.",
+   "concept": "aeco-00795",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "id": "drainage-board",
+   "label": "Drainage and protection board",
+   "note": "A dimpled sheet over the membrane. It protects the membrane from the backfill and lets water run down to the drain.",
+   "concept": null,
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "id": "footing-drain",
+   "label": "Footing drain",
+   "note": "A perforated pipe in a bed of gravel beside the footing. It collects the water and leads it away, so no pressure builds up against the wall.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    2.2
+   ]
+  },
+  {
+   "id": "vapor-retarder",
+   "label": "Under-slab vapor retarder",
+   "note": "A sheet under the floor slab. It keeps ground moisture from rising through the slab.",
+   "concept": "aeco-00796",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "backfill",
+   "label": "Backfill",
+   "note": "The soil against the wall, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

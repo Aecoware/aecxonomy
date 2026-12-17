@@ -1,0 +1,157 @@
+{
+ "concept": "aeco-00521",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "termination",
+   "conductor",
+   "switching",
+   "conversion",
+   "control",
+   "protection",
+   "boundary"
+  ]
+ },
+ "parts": [
+  {
+   "id": "gantry",
+   "label": "Line gantry",
+   "note": "A steel frame where the incoming line ends. The conductors drop from it to the equipment.",
+   "concept": null,
+   "params": {
+    "role": "termination"
+   },
+   "move": [
+    -1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "conductors",
+   "label": "Conductors",
+   "note": "Three bare conductors, one for each phase, from the line through each piece of equipment in turn.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "disconnect-switch",
+   "label": "Disconnect switch",
+   "note": "Blades in the open air. They are opened, with no current flowing, to show plainly that a section is dead before work starts.",
+   "concept": null,
+   "params": {
+    "role": "switching"
+   },
+   "move": [
+    -3.2,
+    -1.02,
+    0.0
+   ]
+  },
+  {
+   "id": "circuit-breaker",
+   "label": "Circuit breaker",
+   "note": "It interrupts the current, even the huge current of a fault, in a few hundredths of a second.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "switching"
+   },
+   "move": [
+    -1.6,
+    -1.14,
+    0.0
+   ]
+  },
+  {
+   "id": "busbar",
+   "label": "Busbar",
+   "note": "Rigid conductors on insulators. The incoming line, the transformer and the feeders all join here.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "power-transformer",
+   "label": "Power transformer",
+   "note": "The heart of the substation. It changes the voltage between the level of the line and the level of the feeders.",
+   "concept": "aeco-00825",
+   "params": {
+    "role": "conversion"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "feeders",
+   "label": "Outgoing feeders",
+   "note": "Cables at the lower voltage. They leave below ground for the town or the plant the substation serves.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "control-building",
+   "label": "Control building",
+   "note": "It houses the relays that watch for faults, the batteries and the link to the control centre.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "ground-grid",
+   "label": "Ground grid",
+   "note": "A mesh of bare copper buried under the whole yard. In a fault it keeps the ground under a person's feet at one voltage.",
+   "concept": "aeco-00632",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "fence",
+   "label": "Fence",
+   "note": "It keeps everyone but trained staff away from the live parts.",
+   "concept": "aeco-00658",
+   "params": {
+    "role": "boundary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

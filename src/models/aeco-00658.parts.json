@@ -1,0 +1,129 @@
+{
+ "concept": "aeco-00658",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "foundation",
+   "frame",
+   "infill",
+   "opening",
+   "drive",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "Steel posts at regular spacing. They carry the fence and take the wind on it.",
+   "concept": "aeco-01028",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "footings",
+   "label": "Post footings",
+   "note": "A plug of concrete in the ground round the foot of each post.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rails",
+   "label": "Rails",
+   "note": "Horizontal members between the posts, at the top and the bottom. The mesh is tied to them.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "mesh",
+   "label": "Mesh",
+   "note": "Woven wire fabric stretched between the posts. It stops people and lets wind and view through.",
+   "concept": "aeco-01028",
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "vehicle-gate",
+   "label": "Sliding vehicle gate",
+   "note": "A gate leaf that rolls sideways along the fence to open the drive.",
+   "concept": "aeco-01029",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "gate-operator",
+   "label": "Gate operator",
+   "note": "A motor in a cabinet beside the gate. It opens the gate on a signal from a card reader or a remote.",
+   "concept": null,
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "id": "pedestrian-gate",
+   "label": "Pedestrian gate",
+   "note": "A hinged gate for people on foot, with a latch or a lock.",
+   "concept": "aeco-01029",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Site",
+   "note": "The ground of the site, drawn as a ghost so that the footings show.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
