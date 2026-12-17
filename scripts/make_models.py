@@ -132,7 +132,9 @@ class Shape:
         self.faces = []
 
     def poly(self, mat, pts):
-        self.faces.append((mat, [tuple(float(c) for c in p) for p in pts]))
+        # Coordinates are kept to the micrometre. Sines and cosines differ in their last digits from one libm to the
+        # next, and the files must come out the same on every platform, so no such noise may reach them.
+        self.faces.append((mat, [tuple(round(float(c), 6) + 0.0 for c in p) for p in pts]))
 
     def box(self, mat, x0, x1, y0, y1, z0, z1):
         self.extrude(mat, [(y0, z0), (y1, z0), (y1, z1), (y0, z1)], "x", x0, x1)
@@ -801,7 +803,7 @@ MODELS = [
 def glb(shape, name, copyright):
     prims = {}
     for mat, pts in shape.faces:
-        normal = newell(pts)
+        normal = tuple(round(c, 6) + 0.0 for c in newell(pts))
         if normal == (0.0, 0.0, 0.0):
             continue
         P, N, I = prims.setdefault(mat, ([], [], []))
@@ -856,7 +858,7 @@ def svg(shape, label, w=600, h=400):
         x, y, z = p
         x, z = x * math.cos(ay) + z * math.sin(ay), -x * math.sin(ay) + z * math.cos(ay)
         y, z = y * math.cos(ax) - z * math.sin(ax), y * math.sin(ax) + z * math.cos(ax)
-        return x, y, z
+        return round(x, 6), round(y, 6), round(z, 6)
 
     vis = []
     for mat, pts in shape.faces:
