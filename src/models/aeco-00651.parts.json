@@ -1,0 +1,142 @@
+{
+ "concept": "aeco-00651",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "bridge",
+   "hydraulics",
+   "impact protection",
+   "weather seal",
+   "safety"
+  ]
+ },
+ "parts": [
+  {
+   "id": "dock",
+   "label": "Dock platform",
+   "note": "The floor of the building, about 1.2 m above the yard, the height of a truck bed.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall and door opening",
+   "note": "The outside wall with the dock door.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    -0.2,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "leveler-deck",
+   "label": "Dock leveler",
+   "note": "A hinged steel plate in a pit in the floor. It tilts up or down to bridge the difference in height between the dock and the truck bed.",
+   "concept": null,
+   "params": {
+    "role": "bridge"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "lip",
+   "label": "Lip",
+   "note": "A hinged flap at the front edge. It swings out and rests on the truck bed.",
+   "concept": null,
+   "params": {
+    "role": "bridge"
+   },
+   "move": [
+    0.4,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "lift-cylinder",
+   "label": "Lift cylinder",
+   "note": "A hydraulic cylinder in the pit that raises the plate.",
+   "concept": null,
+   "params": {
+    "role": "hydraulics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bumpers",
+   "label": "Bumpers",
+   "note": "Thick rubber blocks on the dock face. The truck backs up against them.",
+   "concept": null,
+   "params": {
+    "role": "impact protection"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "dock-seal",
+   "label": "Dock seal",
+   "note": "Foam pads round the door. The back of the truck presses into them and closes the gap, which keeps weather out and heat in.",
+   "concept": null,
+   "params": {
+    "role": "weather seal"
+   },
+   "move": [
+    0.6,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "restraint",
+   "label": "Vehicle restraint",
+   "note": "A hook on the dock face that holds the rear bar of the truck, so that it cannot drive off while it is being loaded.",
+   "concept": null,
+   "params": {
+    "role": "safety"
+   },
+   "move": [
+    0.5,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "yard",
+   "label": "Yard",
+   "note": "The pavement where the truck stands.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  }
+ ]
+}

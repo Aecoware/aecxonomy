@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00796",
+ "engine": "kit",
+ "params": {
+  "order": [
+   "1",
+   "2"
+  ],
+  "thickness_mm": [
+   "150.0",
+   "100.0",
+   "0.4"
+  ],
+  "role": [
+   "context",
+   "vapor control",
+   "joint",
+   "penetration"
+  ]
+ },
+ "parts": [
+  {
+   "id": "subgrade",
+   "label": "Subgrade",
+   "note": "The compacted ground.",
+   "concept": null,
+   "params": {
+    "order": "1",
+    "thickness_mm": "150.0",
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Granular base",
+   "note": "A layer of clean crushed stone. It breaks the rise of water from the ground.",
+   "concept": "aeco-00785",
+   "params": {
+    "order": "2",
+    "thickness_mm": "100.0",
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "sheet-1",
+   "label": "Vapor retarder sheet",
+   "note": "A tough plastic sheet under the slab. Liquid water does not get through it, and water vapour only very slowly. It keeps the moisture of the ground out of the slab and the flooring on it.",
+   "concept": null,
+   "params": {
+    "role": "vapor control",
+    "thickness_mm": "0.4"
+   },
+   "move": [
+    0.0,
+    0.3,
+    -0.2
+   ]
+  },
+  {
+   "id": "sheet-2",
+   "label": "Next sheet",
+   "note": "It overlaps the first by 150 mm.",
+   "concept": null,
+   "params": {
+    "role": "vapor control",
+    "thickness_mm": "0.4"
+   },
+   "move": [
+    0.0,
+    0.42,
+    0.2
+   ]
+  },
+  {
+   "id": "tape",
+   "label": "Seam tape",
+   "note": "Tape along the lap, which makes the layer continuous.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.54,
+    0.0
+   ]
+  },
+  {
+   "id": "pipe-boot",
+   "label": "Pipe and boot",
+   "note": "Where a pipe comes through, a collar of the same sheet is taped round it. A hole left open would undo the whole layer.",
+   "concept": null,
+   "params": {
+    "role": "penetration"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.3
+   ]
+  },
+  {
+   "id": "slab",
+   "label": "Slab on grade",
+   "note": "The concrete floor placed on top.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "concept": "aeco-00586",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "wall",
+   "barrier",
+   "drainage",
+   "retained soil",
+   "floor"
+  ],
+  "side": [
+   "exterior",
+   "interior"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  1,
+  0.75
+ ],
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "The strip footing under the wall.",
+   "concept": "aeco-01002",
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "A concrete wall, 300 mm thick. Soil pushes on it from outside; the floors at its top and bottom hold it in place.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "waterproofing",
+   "label": "Waterproofing",
+   "note": "A membrane on the outside face. It keeps ground water out of the wall.",
+   "concept": "aeco-00795",
+   "params": {
+    "role": "barrier",
+    "side": "exterior"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drain",
+   "label": "Footing drain",
+   "note": "A perforated pipe beside the footing. It leads water away, so that no water pressure builds up against the wall.",
+   "concept": null,
+   "params": {
+    "role": "drainage",
+    "side": "exterior"
+   },
+   "move": [
+    0.9,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "backfill",
+   "label": "Backfill",
+   "note": "The soil placed back against the wall. Only half of it is drawn.",
+   "concept": null,
+   "params": {
+    "role": "retained soil",
+    "side": "exterior"
+   },
+   "move": [
+    1.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "basement-slab",
+   "label": "Basement slab",
+   "note": "The floor of the basement. It props the foot of the wall.",
+   "concept": "aeco-00587",
+   "params": {
+    "role": "floor",
+    "side": "interior"
+   },
+   "move": [
+    -0.8,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-slab",
+   "label": "Floor slab",
+   "note": "The ground floor. It props the top of the wall.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "floor",
+    "side": "interior"
+   },
+   "move": [
+    -0.6,
+    0.8,
+    0.0
+   ]
+  }
+ ]
+}

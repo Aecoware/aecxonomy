@@ -1,0 +1,60 @@
+{
+ "concept": "aeco-01003",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "load"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "mat",
+   "label": "Mat",
+   "note": "One thick slab of reinforced concrete under the whole building, here 800 mm. It spreads every column and wall load over the soil.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "The feet of the columns. All of them stand on the same mat.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "core-wall",
+   "label": "Wall",
+   "note": "A wall that also bears on the mat.",
+   "concept": "aeco-01010",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  }
+ ]
+}

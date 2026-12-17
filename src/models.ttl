@@ -534,6 +534,21 @@ aeco:model-00585 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00586 schema:subjectOf aeco:model-00586 .
+
+aeco:model-00586 a schema:3DModel ;
+    schema:about aeco:aeco-00586 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00586.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00586.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00586.parts.json> ;
+    schema:caption "A basement wall, cut to show what is on each side."@en ;
+    schema:description "A concrete wall on a footing, with waterproofing, a drain and backfill outside and the basement slab and ground floor inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00587 schema:subjectOf aeco:model-00587 .
 
 aeco:model-00587 a schema:3DModel ;
@@ -714,6 +729,21 @@ aeco:model-00598 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00599 schema:subjectOf aeco:model-00599 .
+
+aeco:model-00599 a schema:3DModel ;
+    schema:about aeco:aeco-00599 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00599.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00599.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00599.parts.json> ;
+    schema:caption "The layers of a flat roof covering, stepped back."@en ;
+    schema:description "On the roof deck: a vapor retarder, insulation, a cover board and the membrane, with a parapet and its metal coping at the edge."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00600 schema:subjectOf aeco:model-00600 .
 
 aeco:model-00600 a schema:3DModel ;
@@ -759,6 +789,81 @@ aeco:model-00602 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00603 schema:subjectOf aeco:model-00603 .
+
+aeco:model-00603 a schema:3DModel ;
+    schema:about aeco:aeco-00603 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00603.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00603.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00603.parts.json> ;
+    schema:caption "An interior door in a partition."@en ;
+    schema:description "A wood leaf in a frame, with three hinges, a lever lockset and a closer, in a piece of partition."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00604 schema:subjectOf aeco:model-00604 .
+
+aeco:model-00604 a schema:3DModel ;
+    schema:about aeco:aeco-00604 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00604.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00604.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00604.parts.json> ;
+    schema:caption "A suspended ceiling under a floor slab."@en ;
+    schema:description "A grid of T bars hung on wires from the slab above, with lay-in tiles. Three tiles are left out to show the grid."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00605 schema:subjectOf aeco:model-00605 .
+
+aeco:model-00605 a schema:3DModel ;
+    schema:about aeco:aeco-00605 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00605.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00605.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00605.parts.json> ;
+    schema:caption "A tiled floor finish, in layers."@en ;
+    schema:description "A slab, an underlayment, adhesive, ceramic tiles with grout, and a base along the wall, each layer cut back to show the one under it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00606 schema:subjectOf aeco:model-00606 .
+
+aeco:model-00606 a schema:3DModel ;
+    schema:about aeco:aeco-00606 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00606.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00606.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00606.parts.json> ;
+    schema:caption "Two wall finishes on one wall: paint above, tile below."@en ;
+    schema:description "Gypsum board on framing with primer and paint on the upper half, and adhesive, tiles and a trim on the lower half."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00607 schema:subjectOf aeco:model-00607 .
+
+aeco:model-00607 a schema:3DModel ;
+    schema:about aeco:aeco-00607 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00607.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00607.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00607.parts.json> ;
+    schema:caption "A glass partition with a glass door."@en ;
+    schema:description "Frameless glass panels between a floor track and a head track, with a glass door, a transom over it and pull handles."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00609 schema:subjectOf aeco:model-00609 .
 
 aeco:model-00609 a schema:3DModel ;
@@ -769,6 +874,21 @@ aeco:model-00609 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00609.parts.json> ;
     schema:caption "A traction elevator in its hoistway, as a schematic."@en ;
     schema:description "A car and a counterweight on guide rails, joined by hoist ropes over the sheave of a traction machine at the top, with landing doors on three floors, buffers in the pit and a controller."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00611 schema:subjectOf aeco:model-00611 .
+
+aeco:model-00611 a schema:3DModel ;
+    schema:about aeco:aeco-00611 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00611.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00611.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00611.parts.json> ;
+    schema:caption "A platform lift between two levels."@en ;
+    schema:description "An open deck with side guards and a safety edge rises along a drive tower, between a gate at the lower floor and a gate at the upper one."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1299,6 +1419,51 @@ aeco:model-00646 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00647 schema:subjectOf aeco:model-00647 .
+
+aeco:model-00647 a schema:3DModel ;
+    schema:about aeco:aeco-00647 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00647.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00647.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00647.parts.json> ;
+    schema:caption "A base cabinet with a countertop, and a wall cabinet."@en ;
+    schema:description "A carcass on a toe kick with a divider and shelf, two doors and three drawers, a countertop with a backsplash, and a wall cabinet above."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00650 schema:subjectOf aeco:model-00650 .
+
+aeco:model-00650 a schema:3DModel ;
+    schema:about aeco:aeco-00650 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00650.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00650.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00650.parts.json> ;
+    schema:caption "A row of four fixed seats."@en ;
+    schema:description "Standards bolted to a stepped floor carry tip-up seats, backs and armrests; one seat is shown tipped up."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00651 schema:subjectOf aeco:model-00651 .
+
+aeco:model-00651 a schema:3DModel ;
+    schema:about aeco:aeco-00651 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00651.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00651.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00651.parts.json> ;
+    schema:caption "The equipment of one loading dock position."@en ;
+    schema:description "A dock leveler with its lip and lift cylinder in a pit, two bumpers, a dock seal round the door and a vehicle restraint."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00652 schema:subjectOf aeco:model-00652 .
 
 aeco:model-00652 a schema:3DModel ;
@@ -1382,8 +1547,8 @@ aeco:model-00657 a schema:3DModel ;
     schema:encodingFormat "model/gltf-binary" ;
     schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00657.svg> ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00657.parts.json> ;
-    schema:caption "Site lighting for a parking lot and a walk, as a schematic."@en ;
-    schema:description "Pole-mounted luminaires on concrete bases, low bollard lights along a walk, the buried conduit that feeds them, and a lighting controller with a photocell on the building."@en ;
+    schema:caption "A pole light with its foundation."@en ;
+    schema:description "A concrete foundation with anchor bolts and a buried conduit, a tapered pole, an arm and a luminaire. Cut it in half to see the foundation in the ground."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1434,6 +1599,36 @@ aeco:model-00660 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00661 schema:subjectOf aeco:model-00661 .
+
+aeco:model-00661 a schema:3DModel ;
+    schema:about aeco:aeco-00661 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00661.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00661.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00661.parts.json> ;
+    schema:caption "The layers of a road pavement, stepped back."@en ;
+    schema:description "From the bottom: subgrade, subbase, base course, binder course and surface course, with a lane marking on top."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00662 schema:subjectOf aeco:model-00662 .
+
+aeco:model-00662 a schema:3DModel ;
+    schema:about aeco:aeco-00662 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00662.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00662.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00662.parts.json> ;
+    schema:caption "Three rings of a segmental tunnel lining."@en ;
+    schema:description "Precast concrete segments that make rings 6 m across, each locked by a key segment, with a roadway slab inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00663 schema:subjectOf aeco:model-00663 .
 
 aeco:model-00663 a schema:3DModel ;
@@ -1474,6 +1669,51 @@ aeco:model-00665 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00665.parts.json> ;
     schema:caption "A concrete traffic barrier, 3 m of it."@en ;
     schema:description "The New Jersey profile: 810 mm high, with a lower slope that lifts a wheel and a steeper upper face."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00783 schema:subjectOf aeco:model-00783 .
+
+aeco:model-00783 a schema:3DModel ;
+    schema:about aeco:aeco-00783 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00783.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00783.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00783.parts.json> ;
+    schema:caption "One cubic metre of concrete, and what it is made of."@en ;
+    schema:description "Coarse aggregate, fine aggregate, water, cement and air, stacked by their share of the volume, with admixtures, beside a cube of the fresh mix."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00784 schema:subjectOf aeco:model-00784 .
+
+aeco:model-00784 a schema:3DModel ;
+    schema:about aeco:aeco-00784 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00784.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00784.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00784.parts.json> ;
+    schema:caption "Reinforcing bars tied into a cage."@en ;
+    schema:description "Four deformed bars of 25 mm with ribs, and four stirrups of 10 mm bent around them, as in a beam before the concrete is placed."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00785 schema:subjectOf aeco:model-00785 .
+
+aeco:model-00785 a schema:3DModel ;
+    schema:about aeco:aeco-00785 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00785.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00785.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00785.parts.json> ;
+    schema:caption "Sand, gravel and crushed stone."@en ;
+    schema:description "Three piles: sand, rounded gravel and angular crushed stone, with a few stones larger than life and a stack of test sieves."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1524,6 +1764,321 @@ aeco:model-00788 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00789 schema:subjectOf aeco:model-00789 .
+
+aeco:model-00789 a schema:3DModel ;
+    schema:about aeco:aeco-00789 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00789.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00789.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00789.parts.json> ;
+    schema:caption "A sheet of gypsum board, 1.2 by 2.4 m."@en ;
+    schema:description "A gypsum core between a face paper and a back paper, with tapered long edges. Pull it apart to see the layers."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00790 schema:subjectOf aeco:model-00790 .
+
+aeco:model-00790 a schema:3DModel ;
+    schema:about aeco:aeco-00790 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00790.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00790.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00790.parts.json> ;
+    schema:caption "A plywood sheathing panel, its plies stepped back."@en ;
+    schema:description "Five plies of veneer, 18 mm in all, with the grain of each at a right angle to the next."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00791 schema:subjectOf aeco:model-00791 .
+
+aeco:model-00791 a schema:3DModel ;
+    schema:about aeco:aeco-00791 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00791.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00791.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00791.parts.json> ;
+    schema:caption "Two rigid insulation boards with lapped edges."@en ;
+    schema:description "Foam boards of 100 mm with a facer on each side and stepped edges that lap over each other. Cut it in half to see the edge."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00792 schema:subjectOf aeco:model-00792 .
+
+aeco:model-00792 a schema:3DModel ;
+    schema:about aeco:aeco-00792 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00792.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00792.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00792.parts.json> ;
+    schema:caption "Cement board on studs, as a base for tile."@en ;
+    schema:description "A cement core with a glass mesh in each face, screwed to studs, with joint tape and some tiles on it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00793 schema:subjectOf aeco:model-00793 .
+
+aeco:model-00793 a schema:3DModel ;
+    schema:about aeco:aeco-00793 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00793.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00793.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00793.parts.json> ;
+    schema:caption "Two insulated metal panels at their joint."@en ;
+    schema:description "Each panel is a foam core between two steel sheets. The tongue of one fits the groove of the next. Cut it in half to see the joint."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00794 schema:subjectOf aeco:model-00794 .
+
+aeco:model-00794 a schema:3DModel ;
+    schema:about aeco:aeco-00794 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00794.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00794.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00794.parts.json> ;
+    schema:caption "Two sheets of a single-ply roofing membrane and their seam."@en ;
+    schema:description "A deck and insulation, a membrane sheet fixed with fasteners and plates along its edge, and the next sheet lapped over them and welded."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00795 schema:subjectOf aeco:model-00795 .
+
+aeco:model-00795 a schema:3DModel ;
+    schema:about aeco:aeco-00795 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00795.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00795.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00795.parts.json> ;
+    schema:caption "A sheet waterproofing membrane on a foundation wall."@en ;
+    schema:description "A foundation wall on its footing with primer, a fillet, two lapped membrane sheets, a drainage and protection board and a footing drain."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00796 schema:subjectOf aeco:model-00796 .
+
+aeco:model-00796 a schema:3DModel ;
+    schema:about aeco:aeco-00796 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00796.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00796.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00796.parts.json> ;
+    schema:caption "A vapor retarder under a slab on grade."@en ;
+    schema:description "Subgrade and a granular base, two lapped and taped sheets with a boot round a pipe, and the slab on top."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00797 schema:subjectOf aeco:model-00797 .
+
+aeco:model-00797 a schema:3DModel ;
+    schema:about aeco:aeco-00797 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00797.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00797.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00797.parts.json> ;
+    schema:caption "A sheet air barrier on a framed wall with a window opening."@en ;
+    schema:description "Sheathing on framing, a lower and an upper sheet lapped like shingles, seam tape, flashing tape at the opening and cap fasteners."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00798 schema:subjectOf aeco:model-00798 .
+
+aeco:model-00798 a schema:3DModel ;
+    schema:about aeco:aeco-00798 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00798.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00798.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00798.parts.json> ;
+    schema:caption "A sealant joint between two panels."@en ;
+    schema:description "Two panels with a 20 mm joint, primer on its faces, a backer rod and an hourglass-shaped sealant bead. Cut it to see the section."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00799 schema:subjectOf aeco:model-00799 .
+
+aeco:model-00799 a schema:3DModel ;
+    schema:about aeco:aeco-00799 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00799.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00799.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00799.parts.json> ;
+    schema:caption "A flush door leaf, taken apart."@en ;
+    schema:description "Stiles, rails and a lock block around a solid core, with a face skin on each side."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00800 schema:subjectOf aeco:model-00800 .
+
+aeco:model-00800 a schema:3DModel ;
+    schema:about aeco:aeco-00800 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00800.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00800.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00800.parts.json> ;
+    schema:caption "A steel door frame."@en ;
+    schema:description "Two jambs and a head with a stop for the leaf, three hinges, a strike plate and anchors into the wall. Cut it in half to see the section of the jambs."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00801 schema:subjectOf aeco:model-00801 .
+
+aeco:model-00801 a schema:3DModel ;
+    schema:about aeco:aeco-00801 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00801.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00801.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00801.parts.json> ;
+    schema:caption "A double-hung window unit."@en ;
+    schema:description "A frame with a sloping sill and a nailing fin, and two glazed sashes that slide past each other, with a lock where they meet."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00802 schema:subjectOf aeco:model-00802 .
+
+aeco:model-00802 a schema:3DModel ;
+    schema:about aeco:aeco-00802 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00802.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00802.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00802.parts.json> ;
+    schema:caption "An insulating glass unit, 1.2 by 1.0 m."@en ;
+    schema:description "Two panes held 16 mm apart by a spacer and sealed at the edge. Pull it apart, or cut it in half, to see the edge."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00803 schema:subjectOf aeco:model-00803 .
+
+aeco:model-00803 a schema:3DModel ;
+    schema:about aeco:aeco-00803 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00803.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00803.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00803.parts.json> ;
+    schema:caption "A lever lockset in a door."@en ;
+    schema:description "A lock body in the door with a latch bolt and faceplate, an outside lever with a key cylinder, an inside lever, and a strike plate."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00804 schema:subjectOf aeco:model-00804 .
+
+aeco:model-00804 a schema:3DModel ;
+    schema:about aeco:aeco-00804 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00804.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00804.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00804.parts.json> ;
+    schema:caption "A touch-pad exit device on a door."@en ;
+    schema:description "A housing across the door with a push pad, a linkage, a latch bolt and an end cap, and a strike on the frame."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00805 schema:subjectOf aeco:model-00805 .
+
+aeco:model-00805 a schema:3DModel ;
+    schema:about aeco:aeco-00805 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00805.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00805.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00805.parts.json> ;
+    schema:caption "A ceiling tile in its grid."@en ;
+    schema:description "A 600 mm mineral fiber tile with a rebated edge, resting on main runners and cross tees."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00806 schema:subjectOf aeco:model-00806 .
+
+aeco:model-00806 a schema:3DModel ;
+    schema:about aeco:aeco-00806 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00806.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00806.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00806.parts.json> ;
+    schema:caption "A ceramic tile, 300 mm square, on its bed."@en ;
+    schema:description "A fired body with a glaze on its face and a pattern on its back, on an adhesive bed beside a second tile and a grout joint. Cut it to see the layers."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00807 schema:subjectOf aeco:model-00807 .
+
+aeco:model-00807 a schema:3DModel ;
+    schema:about aeco:aeco-00807 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00807.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00807.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00807.parts.json> ;
+    schema:caption "A carpet tile, in layers."@en ;
+    schema:description "A backing with a glass fleece, a precoat, a primary backing and a loop pile, each layer cut back to show the one under it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00808 schema:subjectOf aeco:model-00808 .
+
+aeco:model-00808 a schema:3DModel ;
+    schema:about aeco:aeco-00808 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00808.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00808.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00808.parts.json> ;
+    schema:caption "A vinyl floor plank, in layers."@en ;
+    schema:description "A backing, a core, a print layer and a wear layer, each cut back to show the one under it, on adhesive on a subfloor. The thicknesses are drawn larger than life."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00809 schema:subjectOf aeco:model-00809 .
+
+aeco:model-00809 a schema:3DModel ;
+    schema:about aeco:aeco-00809 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00809.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00809.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00809.parts.json> ;
+    schema:caption "Paint in the can and on the wall."@en ;
+    schema:description "A can of liquid paint and a roller, and a wall with primer, a first coat and a finish coat, each cut back to show the one under it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00810 schema:subjectOf aeco:model-00810 .
 
 aeco:model-00810 a schema:3DModel ;
@@ -1539,6 +2094,36 @@ aeco:model-00810 a schema:3DModel ;
     dct:source "Made for the taxonomy in Blender 5.3.1 by scripts/blender/water_closet.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00811 schema:subjectOf aeco:model-00811 .
+
+aeco:model-00811 a schema:3DModel ;
+    schema:about aeco:aeco-00811 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00811.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00811.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00811.parts.json> ;
+    schema:caption "A wall-hung wash basin."@en ;
+    schema:description "A china bowl with an overflow, a faucet, a drain and a trap with its water seal, two supply pipes with stops, and a wall hanger. Cut it in half to see the trap."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00812 schema:subjectOf aeco:model-00812 .
+
+aeco:model-00812 a schema:3DModel ;
+    schema:about aeco:aeco-00812 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00812.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00812.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00812.parts.json> ;
+    schema:caption "An electric storage water heater."@en ;
+    schema:description "A glass-lined tank in an insulated jacket with two heating elements, cold inlet, hot outlet and a relief valve. Cut it in half to see inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00813 schema:subjectOf aeco:model-00813 .
 
 aeco:model-00813 a schema:3DModel ;
@@ -1549,6 +2134,51 @@ aeco:model-00813 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00813.parts.json> ;
     schema:caption "Steel pipe with a flange, an elbow and a tee."@en ;
     schema:description "A 100 mm pipe run with a flange at its end. It turns up through an elbow and splits at a tee. The fittings are thicker than the pipe."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00814 schema:subjectOf aeco:model-00814 .
+
+aeco:model-00814 a schema:3DModel ;
+    schema:about aeco:aeco-00814 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00814.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00814.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00814.parts.json> ;
+    schema:caption "A flanged gate valve with a handwheel."@en ;
+    schema:description "A body with two flanges, a gate that a stem raises and lowers, a bonnet and a handwheel. Cut it in half to see the gate in the bore."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00815 schema:subjectOf aeco:model-00815 .
+
+aeco:model-00815 a schema:3DModel ;
+    schema:about aeco:aeco-00815 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00815.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00815.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00815.parts.json> ;
+    schema:caption "A water-cooled chiller."@en ;
+    schema:description "Two shell-and-tube vessels, the evaporator and the condenser, with a compressor above them and a control panel."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00816 schema:subjectOf aeco:model-00816 .
+
+aeco:model-00816 a schema:3DModel ;
+    schema:about aeco:aeco-00816 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00816.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00816.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00816.parts.json> ;
+    schema:caption "A gas-fired hot water boiler."@en ;
+    schema:description "A burner fires into a combustion chamber; the hot gases pass a bank of water tubes and leave by the flue. Cut it in half to see inside."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1584,6 +2214,51 @@ aeco:model-00818 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00819 schema:subjectOf aeco:model-00819 .
+
+aeco:model-00819 a schema:3DModel ;
+    schema:about aeco:aeco-00819 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00819.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00819.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00819.parts.json> ;
+    schema:caption "A fan coil unit that stands under a window."@en ;
+    schema:description "A casing with a filter, a fan, a coil over a drain pan and a grille on top. Cut it in half to see the path of the air."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00820 schema:subjectOf aeco:model-00820 .
+
+aeco:model-00820 a schema:3DModel ;
+    schema:about aeco:aeco-00820 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00820.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00820.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00820.parts.json> ;
+    schema:caption "A variable air volume box with a reheat coil."@en ;
+    schema:description "A round inlet with a damper and its actuator, an insulated casing, a reheat coil and the outlet. Cut it in half to see the damper."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00821 schema:subjectOf aeco:model-00821 .
+
+aeco:model-00821 a schema:3DModel ;
+    schema:about aeco:aeco-00821 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00821.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00821.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00821.parts.json> ;
+    schema:caption "The outdoor unit of an air-source heat pump."@en ;
+    schema:description "A cabinet with an outdoor coil, a fan behind a guard, a compressor, a reversing valve and two refrigerant lines, on a pad."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00822 schema:subjectOf aeco:model-00822 .
 
 aeco:model-00822 a schema:3DModel ;
@@ -1594,6 +2269,306 @@ aeco:model-00822 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00822.parts.json> ;
     schema:caption "A cooling tower with its fan stack."@en ;
     schema:description "A basin, a casing with air-intake louvres and a fan stack on top that draws air up through the fill. Cut it in half to see the fill and the water pipe inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00823 schema:subjectOf aeco:model-00823 .
+
+aeco:model-00823 a schema:3DModel ;
+    schema:about aeco:aeco-00823 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00823.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00823.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00823.parts.json> ;
+    schema:caption "A switchboard in three sections, without its doors."@en ;
+    schema:description "A main section with the main breaker and meters, and two distribution sections of feeder breakers, joined by bus bars along the top."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00824 schema:subjectOf aeco:model-00824 .
+
+aeco:model-00824 a schema:3DModel ;
+    schema:about aeco:aeco-00824 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00824.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00824.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00824.parts.json> ;
+    schema:caption "A panelboard with 24 branch breakers."@en ;
+    schema:description "An enclosure with bus bars, a main breaker, two columns of branch breakers, neutral and ground bars, a dead front and a door."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00825 schema:subjectOf aeco:model-00825 .
+
+aeco:model-00825 a schema:3DModel ;
+    schema:about aeco:aeco-00825 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00825.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00825.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00825.parts.json> ;
+    schema:caption "A dry-type three-phase transformer."@en ;
+    schema:description "A steel core with three legs, each with a secondary winding inside a primary winding, in a ventilated enclosure. Cut it in half to see the coils."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00826 schema:subjectOf aeco:model-00826 .
+
+aeco:model-00826 a schema:3DModel ;
+    schema:about aeco:aeco-00826 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00826.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00826.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00826.parts.json> ;
+    schema:caption "A diesel standby generator set."@en ;
+    schema:description "An engine and an alternator on a base with a fuel tank, with a radiator, an exhaust silencer, a control panel and a starting battery."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00827 schema:subjectOf aeco:model-00827 .
+
+aeco:model-00827 a schema:3DModel ;
+    schema:about aeco:aeco-00827 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00827.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00827.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00827.parts.json> ;
+    schema:caption "A recessed LED luminaire, 600 mm square."@en ;
+    schema:description "A housing with LED boards, a diffuser, a frame and a driver on the back. Cut it in half to see the layers."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00828 schema:subjectOf aeco:model-00828 .
+
+aeco:model-00828 a schema:3DModel ;
+    schema:about aeco:aeco-00828 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00828.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00828.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00828.parts.json> ;
+    schema:caption "A power cable with its layers stripped back."@en ;
+    schema:description "Three insulated copper conductors and a bare ground wire in one jacket."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00829 schema:subjectOf aeco:model-00829 .
+
+aeco:model-00829 a schema:3DModel ;
+    schema:about aeco:aeco-00829 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00829.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00829.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00829.parts.json> ;
+    schema:caption "A pendent sprinkler head on its pipe."@en ;
+    schema:description "A body with an orifice, closed by a cap that a glass bulb holds in place, with two frame arms and a deflector below."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00830 schema:subjectOf aeco:model-00830 .
+
+aeco:model-00830 a schema:3DModel ;
+    schema:about aeco:aeco-00830 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00830.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00830.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00830.parts.json> ;
+    schema:caption "A dry chemical fire extinguisher."@en ;
+    schema:description "A cylinder of powder with a siphon tube, a valve with two levers, a safety pin, a pressure gauge and a hose. Cut it in half to see inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00831 schema:subjectOf aeco:model-00831 .
+
+aeco:model-00831 a schema:3DModel ;
+    schema:about aeco:aeco-00831 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00831.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00831.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00831.parts.json> ;
+    schema:caption "A photoelectric smoke detector."@en ;
+    schema:description "A base, a slotted cover, a dark sensing chamber with a light source and a photo sensor, and a circuit board. Cut it in half to see the chamber."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00832 schema:subjectOf aeco:model-00832 .
+
+aeco:model-00832 a schema:3DModel ;
+    schema:about aeco:aeco-00832 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00832.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00832.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00832.parts.json> ;
+    schema:caption "A fire alarm control panel."@en ;
+    schema:description "A wall cabinet with a main board, terminals for detector and notification circuits, a power supply, two standby batteries and a door with a display."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00833 schema:subjectOf aeco:model-00833 .
+
+aeco:model-00833 a schema:3DModel ;
+    schema:about aeco:aeco-00833 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00833.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00833.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00833.parts.json> ;
+    schema:caption "A wall-mounted horn strobe."@en ;
+    schema:description "A housing with a strobe behind a clear lens and a horn behind slots, on a back box."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00834 schema:subjectOf aeco:model-00834 .
+
+aeco:model-00834 a schema:3DModel ;
+    schema:about aeco:aeco-00834 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00834.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00834.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00834.parts.json> ;
+    schema:caption "A 24-port network switch for a rack."@en ;
+    schema:description "A flat chassis with 24 ports and four uplink ports on the front, a main board, a power supply and fans inside, and rack ears."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00835 schema:subjectOf aeco:model-00835 .
+
+aeco:model-00835 a schema:3DModel ;
+    schema:about aeco:aeco-00835 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00835.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00835.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00835.parts.json> ;
+    schema:caption "A ceiling-mounted wireless access point."@en ;
+    schema:description "A round unit with a plastic cover, a circuit board with four antennas, a metal back plate with one data port, on a mounting bracket."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00836 schema:subjectOf aeco:model-00836 .
+
+aeco:model-00836 a schema:3DModel ;
+    schema:about aeco:aeco-00836 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00836.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00836.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00836.parts.json> ;
+    schema:caption "A dome IP camera."@en ;
+    schema:description "A base with a clear dome, and inside it a lens on a gimbal, an image sensor and two infrared lights. Cut it in half to see inside."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00837 schema:subjectOf aeco:model-00837 .
+
+aeco:model-00837 a schema:3DModel ;
+    schema:about aeco:aeco-00837 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00837.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00837.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00837.parts.json> ;
+    schema:caption "A card reader beside a door."@en ;
+    schema:description "A cover with a status light, an antenna coil and a circuit board, on a mounting plate over a back box."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00838 schema:subjectOf aeco:model-00838 .
+
+aeco:model-00838 a schema:3DModel ;
+    schema:about aeco:aeco-00838 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00838.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00838.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00838.parts.json> ;
+    schema:caption "An electric strike in a door frame."@en ;
+    schema:description "A strike body in the jamb with a keeper that a solenoid releases, a faceplate, and the latch bolt of the door in it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00839 schema:subjectOf aeco:model-00839 .
+
+aeco:model-00839 a schema:3DModel ;
+    schema:about aeco:aeco-00839 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00839.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00839.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00839.parts.json> ;
+    schema:caption "A modular unit: one room, built in a factory."@en ;
+    schema:description "A steel frame with corner fittings, a floor and a ceiling cassette, wall panels with a window, a partition, the fit-out and the service connections. Cut it to look in from above."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00840 schema:subjectOf aeco:model-00840 .
+
+aeco:model-00840 a schema:3DModel ;
+    schema:about aeco:aeco-00840 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00840.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00840.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00840.parts.json> ;
+    schema:caption "A prefabricated wall panel with its window."@en ;
+    schema:description "A wood frame with insulation, sheathing and a window fitted in the factory, and two lifting loops on top."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00841 schema:subjectOf aeco:model-00841 .
+
+aeco:model-00841 a schema:3DModel ;
+    schema:about aeco:aeco-00841 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00841.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00841.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00841.parts.json> ;
+    schema:caption "A prefabricated MEP rack for a corridor."@en ;
+    schema:description "A steel frame on hanger rods carries a duct and conduits on its lower tier and pipes and a cable tray on its upper tier."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00842 schema:subjectOf aeco:model-00842 .
+
+aeco:model-00842 a schema:3DModel ;
+    schema:about aeco:aeco-00842 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00842.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00842.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00842.parts.json> ;
+    schema:caption "A bathroom pod."@en ;
+    schema:description "A floor tray, wall panels, a ceiling and a door enclose a water closet, a wash basin and a shower; the service connections are on the outside. Cut it to look in from above."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1614,6 +2589,111 @@ aeco:model-00843 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-00844 schema:subjectOf aeco:model-00844 .
+
+aeco:model-00844 a schema:3DModel ;
+    schema:about aeco:aeco-00844 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00844.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00844.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00844.parts.json> ;
+    schema:caption "An all-terrain mobile crane set up for a lift."@en ;
+    schema:description "A carrier on four axles with its outriggers out, and a superstructure with a cab, a counterweight and a telescopic boom with a hook block."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00845 schema:subjectOf aeco:model-00845 .
+
+aeco:model-00845 a schema:3DModel ;
+    schema:about aeco:aeco-00845 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00845.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00845.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00845.parts.json> ;
+    schema:caption "A construction hoist on its mast."@en ;
+    schema:description "A car with its drive unit climbs a lattice mast that is tied to the building, from a base enclosure on the ground."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00846 schema:subjectOf aeco:model-00846 .
+
+aeco:model-00846 a schema:3DModel ;
+    schema:about aeco:aeco-00846 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00846.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00846.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00846.parts.json> ;
+    schema:caption "A telehandler with its boom raised."@en ;
+    schema:description "A chassis on four wheels with a side cab, a telescopic boom with a lift cylinder, a carriage with forks, and two stabilizers."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00847 schema:subjectOf aeco:model-00847 .
+
+aeco:model-00847 a schema:3DModel ;
+    schema:about aeco:aeco-00847 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00847.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00847.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00847.parts.json> ;
+    schema:caption "A crawler excavator."@en ;
+    schema:description "Tracks and an undercarriage carry a house with a cab and a counterweight; a boom, a stick and a bucket are moved by hydraulic cylinders."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00848 schema:subjectOf aeco:model-00848 .
+
+aeco:model-00848 a schema:3DModel ;
+    schema:about aeco:aeco-00848 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00848.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00848.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00848.parts.json> ;
+    schema:caption "A wheel loader."@en ;
+    schema:description "A front and a rear frame joined by an articulation joint, on four wheels, with a cab, two lift arms and a bucket."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00849 schema:subjectOf aeco:model-00849 .
+
+aeco:model-00849 a schema:3DModel ;
+    schema:about aeco:aeco-00849 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00849.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00849.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00849.parts.json> ;
+    schema:caption "A crawler bulldozer."@en ;
+    schema:description "A body on two tracks with a cab, a curved blade on push arms with lift cylinders, and a ripper at the back."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00850 schema:subjectOf aeco:model-00850 .
+
+aeco:model-00850 a schema:3DModel ;
+    schema:about aeco:aeco-00850 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00850.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00850.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00850.parts.json> ;
+    schema:caption "A single-drum vibratory roller on a layer of fill."@en ;
+    schema:description "A steel drum in a frame at the front, an articulation joint, and a rear frame with the engine, two wheels and the operator station."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-00851 schema:subjectOf aeco:model-00851 .
 
 aeco:model-00851 a schema:3DModel ;
@@ -1624,6 +2704,36 @@ aeco:model-00851 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00851.parts.json> ;
     schema:caption "Two bays of tube scaffolding, two lifts high."@en ;
     schema:description "Standards, ledgers and transoms of steel tube on base plates, a diagonal brace on each bay, boards on the top lift and a guardrail above it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00852 schema:subjectOf aeco:model-00852 .
+
+aeco:model-00852 a schema:3DModel ;
+    schema:about aeco:aeco-00852 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00852.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00852.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00852.parts.json> ;
+    schema:caption "A scissor lift, raised."@en ;
+    schema:description "A chassis on four wheels, a stack of scissor arms with a lift cylinder, and a platform with guardrails and controls."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00853 schema:subjectOf aeco:model-00853 .
+
+aeco:model-00853 a schema:3DModel ;
+    schema:about aeco:aeco-00853 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00853.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00853.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00853.parts.json> ;
+    schema:caption "A mast climbing work platform on a wall."@en ;
+    schema:description "A long deck with guardrails and a drive unit climbs a lattice mast that is tied to the wall."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1654,6 +2764,216 @@ aeco:model-00855 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00855.parts.json> ;
     schema:caption "Wall formwork, with the wall poured inside it."@en ;
     schema:description "Two faces of plywood on vertical studs and steel walers, held apart by ties, with the fresh concrete wall between them."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00856 schema:subjectOf aeco:model-00856 .
+
+aeco:model-00856 a schema:3DModel ;
+    schema:about aeco:aeco-00856 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00856.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00856.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00856.parts.json> ;
+    schema:caption "Shoring under a fresh slab."@en ;
+    schema:description "Adjustable steel posts on base plates carry stringers in fork heads; joists and a form panel on top carry the fresh concrete."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00857 schema:subjectOf aeco:model-00857 .
+
+aeco:model-00857 a schema:3DModel ;
+    schema:about aeco:aeco-00857 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00857.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00857.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00857.parts.json> ;
+    schema:caption "A trench box in a trench."@en ;
+    schema:description "Two steel side panels held apart by four spreaders, with lifting lugs and cutting edges, around a pipe being laid."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00858 schema:subjectOf aeco:model-00858 .
+
+aeco:model-00858 a schema:3DModel ;
+    schema:about aeco:aeco-00858 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00858.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00858.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00858.parts.json> ;
+    schema:caption "A mobile site office."@en ;
+    schema:description "A steel chassis on supports with a floor, panel walls, a roof, a door with steps, two windows and desks inside. Cut it to look in from above."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00859 schema:subjectOf aeco:model-00859 .
+
+aeco:model-00859 a schema:3DModel ;
+    schema:about aeco:aeco-00859 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00859.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00859.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00859.parts.json> ;
+    schema:caption "Five common pieces of personal protective equipment."@en ;
+    schema:description "A hard hat, safety glasses, a high-visibility vest, gloves and safety boots, laid out side by side."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00860 schema:subjectOf aeco:model-00860 .
+
+aeco:model-00860 a schema:3DModel ;
+    schema:about aeco:aeco-00860 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00860.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00860.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00860.parts.json> ;
+    schema:caption "A personal fall arrest system."@en ;
+    schema:description "An anchor on a beam, a lanyard with an energy absorber and connectors, and a full body harness with a D-ring at the back."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00861 schema:subjectOf aeco:model-00861 .
+
+aeco:model-00861 a schema:3DModel ;
+    schema:about aeco:aeco-00861 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00861.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00861.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00861.parts.json> ;
+    schema:caption "Temporary edge protection at a slab edge."@en ;
+    schema:description "Posts in clamps on the edge of a slab carry a top rail, a mid rail and a toe board."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00862 schema:subjectOf aeco:model-00862 .
+
+aeco:model-00862 a schema:3DModel ;
+    schema:about aeco:aeco-00862 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00862.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00862.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00862.parts.json> ;
+    schema:caption "A portable four-gas monitor."@en ;
+    schema:description "A case with four sensors, a circuit board and battery, a front cover with a display, alarm lights and a clip."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00863 schema:subjectOf aeco:model-00863 .
+
+aeco:model-00863 a schema:3DModel ;
+    schema:about aeco:aeco-00863 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00863.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00863.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00863.parts.json> ;
+    schema:caption "A total station on a tripod, with its prism."@en ;
+    schema:description "A tripod and a levelling base carry a body that turns, with a telescope that tilts, a display and a handle; a prism on a pole is the target."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00864 schema:subjectOf aeco:model-00864 .
+
+aeco:model-00864 a schema:3DModel ;
+    schema:about aeco:aeco-00864 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00864.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00864.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00864.parts.json> ;
+    schema:caption "A laser scanner on a tripod, in front of a wall."@en ;
+    schema:description "A body on a rotating base with a spinning mirror in its gap and a touch screen, and some of the points it measures on a wall."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00865 schema:subjectOf aeco:model-00865 .
+
+aeco:model-00865 a schema:3DModel ;
+    schema:about aeco:aeco-00865 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00865.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00865.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00865.parts.json> ;
+    schema:caption "A GNSS rover: a receiver on a pole."@en ;
+    schema:description "A receiver with its antenna on top of a 2 m pole, and a controller on a bracket."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00866 schema:subjectOf aeco:model-00866 .
+
+aeco:model-00866 a schema:3DModel ;
+    schema:about aeco:aeco-00866 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00866.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00866.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00866.parts.json> ;
+    schema:caption "A quadcopter drone with a camera."@en ;
+    schema:description "A body with four arms, each with a motor and a propeller, landing gear, a battery, and a camera on a gimbal."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00970 schema:subjectOf aeco:model-00970 .
+
+aeco:model-00970 a schema:3DModel ;
+    schema:about aeco:aeco-00970 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00970.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00970.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00970.parts.json> ;
+    schema:caption "An end-suction centrifugal pump with its motor."@en ;
+    schema:description "A volute casing with an impeller inside, a suction inlet, a discharge on top, and a motor coupled to the shaft, on one base frame."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00971 schema:subjectOf aeco:model-00971 .
+
+aeco:model-00971 a schema:3DModel ;
+    schema:about aeco:aeco-00971 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00971.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00971.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00971.parts.json> ;
+    schema:caption "A square ceiling diffuser, 600 mm."@en ;
+    schema:description "A round neck, a back pan, three nested cones and a frame that lies in the ceiling grid. Cut it in half to see the cones."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00972 schema:subjectOf aeco:model-00972 .
+
+aeco:model-00972 a schema:3DModel ;
+    schema:about aeco:aeco-00972 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00972.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00972.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00972.parts.json> ;
+    schema:caption "An uninterruptible power supply, its door open."@en ;
+    schema:description "A cabinet with a rectifier, an inverter, a bypass switch and three shelves of batteries."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1704,6 +3024,36 @@ aeco:model-01002 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-01003 schema:subjectOf aeco:model-01003 .
+
+aeco:model-01003 a schema:3DModel ;
+    schema:about aeco:aeco-01003 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01003.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01003.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01003.parts.json> ;
+    schema:caption "A mat foundation under six columns and a wall."@en ;
+    schema:description "One thick slab of concrete, 8 by 6 m, that carries every column and wall of the building."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01004 schema:subjectOf aeco:model-01004 .
+
+aeco:model-01004 a schema:3DModel ;
+    schema:about aeco:aeco-01004 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01004.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01004.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01004.parts.json> ;
+    schema:caption "A grade beam between two pile caps, carrying a wall."@en ;
+    schema:description "A concrete beam at ground level that spans from one pile cap to the next, with a masonry wall on it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-01005 schema:subjectOf aeco:model-01005 .
 
 aeco:model-01005 a schema:3DModel ;
@@ -1714,6 +3064,21 @@ aeco:model-01005 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01005.parts.json> ;
     schema:caption "A concrete pile, 6 m long, with a steel driving shoe."@en ;
     schema:description "A round pile 450 mm across. The upper half metre is what shows above the cut-off level; the shoe at the tip helps it through hard ground."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01006 schema:subjectOf aeco:model-01006 .
+
+aeco:model-01006 a schema:3DModel ;
+    schema:about aeco:aeco-01006 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01006.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01006.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01006.parts.json> ;
+    schema:caption "A drilled shaft, 1.2 m across, with its reinforcing cage."@en ;
+    schema:description "A concrete shaft cast in a bored hole, socketed into rock, with a column on top. Pull it apart to see the cage of bars."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1779,6 +3144,21 @@ aeco:model-01010 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-01011 schema:subjectOf aeco:model-01011 .
+
+aeco:model-01011 a schema:3DModel ;
+    schema:about aeco:aeco-01011 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01011.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01011.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01011.parts.json> ;
+    schema:caption "A bolted beam-to-column connection."@en ;
+    schema:description "A shear plate welded to the column flange, with the beam web bolted to it by three bolts."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-01012 schema:subjectOf aeco:model-01012 .
 
 aeco:model-01012 a schema:3DModel ;
@@ -1819,6 +3199,36 @@ aeco:model-01014 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01014.parts.json> ;
     schema:caption "A timber roof truss, 6 m span."@en ;
     schema:description "A Howe truss: a bottom chord, two sloping top chords, a king post, two verticals and two diagonals, all 2x6 lumber."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01015 schema:subjectOf aeco:model-01015 .
+
+aeco:model-01015 a schema:3DModel ;
+    schema:about aeco:aeco-01015 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01015.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01015.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01015.parts.json> ;
+    schema:caption "Four pairs of rafters with a ridge board."@en ;
+    schema:description "Timber rafters at 600 mm centres from the wall plates to the ridge board, with a ceiling joist tying each pair."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01016 schema:subjectOf aeco:model-01016 .
+
+aeco:model-01016 a schema:3DModel ;
+    schema:about aeco:aeco-01016 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01016.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01016.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01016.parts.json> ;
+    schema:caption "Purlins across two roof frames."@en ;
+    schema:description "Five light steel C purlins on two sloping steel rafters, with profiled sheeting on half of the roof."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1899,6 +3309,66 @@ aeco:model-01021 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-01022 schema:subjectOf aeco:model-01022 .
+
+aeco:model-01022 a schema:3DModel ;
+    schema:about aeco:aeco-01022 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01022.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01022.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01022.parts.json> ;
+    schema:caption "A curtain wall mullion with glass on both sides, 1.2 m of it."@en ;
+    schema:description "A hollow aluminium mullion with gaskets, two edges of glass, a pressure plate and a cover cap. Cut it in half to see the section."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01023 schema:subjectOf aeco:model-01023 .
+
+aeco:model-01023 a schema:3DModel ;
+    schema:about aeco:aeco-01023 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01023.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01023.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01023.parts.json> ;
+    schema:caption "Two curtain wall panels: vision glass above, a spandrel below."@en ;
+    schema:description "A clear insulating glass unit, and under it a spandrel of opaque glass, insulation and a metal back pan."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01024 schema:subjectOf aeco:model-01024 .
+
+aeco:model-01024 a schema:3DModel ;
+    schema:about aeco:aeco-01024 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01024.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01024.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01024.parts.json> ;
+    schema:caption "An escalator between two floors."@en ;
+    schema:description "A truss between two landings carries steps on a chain, landing plates, glass balustrades with moving handrails, skirt panels and a drive machine at the top."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01025 schema:subjectOf aeco:model-01025 .
+
+aeco:model-01025 a schema:3DModel ;
+    schema:about aeco:aeco-01025 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01025.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01025.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01025.parts.json> ;
+    schema:caption "A level moving walk."@en ;
+    schema:description "A truss carries pallets on a chain, landing plates, glass balustrades with moving handrails, skirt panels and a drive machine at one end."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-01026 schema:subjectOf aeco:model-01026 .
 
 aeco:model-01026 a schema:3DModel ;
@@ -1909,6 +3379,21 @@ aeco:model-01026 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01026.parts.json> ;
     schema:caption "A curb and gutter between a road and a sidewalk."@en ;
     schema:description "The curb face is 150 mm. The gutter pan slopes to it from the asphalt pavement; the sidewalk slab sits behind."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01027 schema:subjectOf aeco:model-01027 .
+
+aeco:model-01027 a schema:3DModel ;
+    schema:about aeco:aeco-01027 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01027.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01027.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01027.parts.json> ;
+    schema:caption "A concrete sidewalk beside a road."@en ;
+    schema:description "Three concrete slabs with joints between them, on a gravel base, with the curb and the edge of the road."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -1954,6 +3439,21 @@ aeco:model-01030 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01030.parts.json> ;
     schema:caption "A steel plate girder, 12 m long and 1.5 m deep."@en ;
     schema:description "A built-up I-section with transverse stiffeners every 2 m and bearing stiffeners at the ends."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01031 schema:subjectOf aeco:model-01031 .
+
+aeco:model-01031 a schema:3DModel ;
+    schema:about aeco:aeco-01031 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01031.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01031.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01031.parts.json> ;
+    schema:caption "An elastomeric bridge bearing under a girder."@en ;
+    schema:description "Layers of rubber with steel shims between them, between a masonry plate on the pier and a sole plate under the girder."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -2019,6 +3519,111 @@ aeco:model-01035 a schema:3DModel ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
+aeco:aeco-01055 schema:subjectOf aeco:model-01055 .
+
+aeco:model-01055 a schema:3DModel ;
+    schema:about aeco:aeco-01055 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01055.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01055.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01055.parts.json> ;
+    schema:caption "A movement joint between two floor slabs."@en ;
+    schema:description "A 40 mm gap between two slabs with a filler, a sealant and a cover plate over half its length. Cut it in half to see the section."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01062 schema:subjectOf aeco:model-01062 .
+
+aeco:model-01062 a schema:3DModel ;
+    schema:about aeco:aeco-01062 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01062.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01062.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01062.parts.json> ;
+    schema:caption "A bridge deck on three girders."@en ;
+    schema:description "A concrete deck slab with a haunch over each steel girder, an asphalt wearing surface and a barrier at each edge."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01063 schema:subjectOf aeco:model-01063 .
+
+aeco:model-01063 a schema:3DModel ;
+    schema:about aeco:aeco-01063 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01063.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01063.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01063.parts.json> ;
+    schema:caption "A helical pile with three helix plates."@en ;
+    schema:description "A steel tube, 3 m long, with three screw-shaped plates that grow in size towards the top, and a plate on its head."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01065 schema:subjectOf aeco:model-01065 .
+
+aeco:model-01065 a schema:3DModel ;
+    schema:about aeco:aeco-01065 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01065.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01065.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01065.parts.json> ;
+    schema:caption "A run of steel conduit with a bend, into a box."@en ;
+    schema:description "A thin-walled steel tube with a coupling, two straps and a 90 degree bend, ending in a junction box, with three wires in it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01066 schema:subjectOf aeco:model-01066 .
+
+aeco:model-01066 a schema:3DModel ;
+    schema:about aeco:aeco-01066 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01066.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01066.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01066.parts.json> ;
+    schema:caption "A duplex receptacle with its box and cover plate."@en ;
+    schema:description "A receptacle with two outlets on a mounting strap, terminal screws at its sides, a device box behind and a cover plate in front."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01067 schema:subjectOf aeco:model-01067 .
+
+aeco:model-01067 a schema:3DModel ;
+    schema:about aeco:aeco-01067 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01067.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01067.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01067.parts.json> ;
+    schema:caption "A three-phase induction motor."@en ;
+    schema:description "A finned frame with the stator in it, a rotor on a shaft, a fan under a cover and a terminal box. Cut it in half to see the rotor inside the stator."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01068 schema:subjectOf aeco:model-01068 .
+
+aeco:model-01068 a schema:3DModel ;
+    schema:about aeco:aeco-01068 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01068.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01068.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01068.parts.json> ;
+    schema:caption "A miniature circuit breaker, 18 mm wide."@en ;
+    schema:description "A case with a handle, contacts, a bimetal strip, a magnetic coil, an arc chute and two terminals. Cut it in half to see the mechanism."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
 aeco:aeco-01069 schema:subjectOf aeco:model-01069 .
 
 aeco:model-01069 a schema:3DModel ;
@@ -2044,6 +3649,21 @@ aeco:model-01070 a schema:3DModel ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01070.parts.json> ;
     schema:caption "An anchor rod cast into concrete, cut in half."@en ;
     schema:description "A rod with a nut and plate at the bottom, embedded 500 mm, through a grout pad and a base plate to a nut on top. The concrete is cut away to show it."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-01071 schema:subjectOf aeco:model-01071 .
+
+aeco:model-01071 a schema:3DModel ;
+    schema:about aeco:aeco-01071 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01071.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01071.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-01071.parts.json> ;
+    schema:caption "A wedge anchor in concrete, cut in half."@en ;
+    schema:description "A stud with a cone at its end and an expansion sleeve, set in a drilled hole, holding a steel plate with a washer and nut. The concrete is cut away to show it."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;

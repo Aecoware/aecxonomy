@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-00604",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "suspension",
+   "grid",
+   "infill"
+  ]
+ },
+ "parts": [
+  {
+   "id": "structure",
+   "label": "Floor above",
+   "note": "The slab that the ceiling hangs from.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "hangers",
+   "label": "Hanger wires",
+   "note": "Wires from the slab to the main runners. They carry the whole ceiling.",
+   "concept": null,
+   "params": {
+    "role": "suspension"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "main-runners",
+   "label": "Main runners",
+   "note": "T-shaped metal bars at 1,200 mm centres, hung from the wires.",
+   "concept": null,
+   "params": {
+    "role": "grid"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-tees",
+   "label": "Cross tees",
+   "note": "Shorter T bars that click into the main runners and make a grid of 600 mm squares.",
+   "concept": null,
+   "params": {
+    "role": "grid"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tiles",
+   "label": "Ceiling tiles",
+   "note": "Light panels that lie in the grid. Each lifts out, to reach the pipes, ducts and cables above. Some are left out here.",
+   "concept": "aeco-00805",
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-01071",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "base material",
+   "fastener",
+   "expander",
+   "connected part"
+  ]
+ },
+ "parts": [
+  {
+   "id": "concrete",
+   "label": "Concrete",
+   "note": "Hardened concrete with a hole drilled into it. Half of it is left out, so that the anchor shows.",
+   "concept": null,
+   "params": {
+    "role": "base material"
+   },
+   "move": [
+    0.0,
+    -0.05,
+    -0.1
+   ]
+  },
+  {
+   "id": "stud",
+   "label": "Stud",
+   "note": "A threaded steel bolt, 16 mm, pushed into the hole.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cone",
+   "label": "Cone",
+   "note": "The end of the stud widens into a cone.",
+   "concept": null,
+   "params": {
+    "role": "expander"
+   },
+   "move": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "expansion-sleeve",
+   "label": "Expansion sleeve",
+   "note": "A split steel ring around the stud. When the nut is tightened the stud is drawn up, the cone is pulled into the ring, and the ring is forced out against the wall of the hole. That grip holds the anchor.",
+   "concept": null,
+   "params": {
+    "role": "expander"
+   },
+   "move": [
+    0.08,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fixture",
+   "label": "Fixture",
+   "note": "The steel part that the anchor holds down, for example the foot of a handrail post.",
+   "concept": null,
+   "params": {
+    "role": "connected part"
+   },
+   "move": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "washer-and-nut",
+   "label": "Washer and nut",
+   "note": "Tightening the nut to a set torque sets the anchor.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "concept": "aeco-00836",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "mounting",
+   "protection",
+   "aiming",
+   "optics",
+   "electronics",
+   "illumination",
+   "connection"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base",
+   "note": "The housing, fixed to a ceiling or a wall. The data cable comes in through its back.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "dome",
+   "label": "Dome",
+   "note": "A clear or smoked bubble. It protects the lens and hides which way it points.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    -0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "gimbal",
+   "label": "Gimbal",
+   "note": "A cradle that lets the installer aim the camera and then holds it.",
+   "concept": null,
+   "params": {
+    "role": "aiming"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lens",
+   "label": "Lens",
+   "note": "It gathers the light of the scene onto the sensor.",
+   "concept": null,
+   "params": {
+    "role": "optics"
+   },
+   "move": [
+    0.0,
+    -0.02,
+    0.03
+   ]
+  },
+  {
+   "id": "image-sensor",
+   "label": "Image sensor and board",
+   "note": "A chip that turns the picture into data. The board compresses the video and sends it over the network.",
+   "concept": null,
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "infrared-leds",
+   "label": "Infrared lights",
+   "note": "Small lamps that light the scene with light people cannot see, so that the camera sees in the dark.",
+   "concept": null,
+   "params": {
+    "role": "illumination"
+   },
+   "move": [
+    0.0,
+    -0.01,
+    0.0
+   ]
+  },
+  {
+   "id": "ethernet-port",
+   "label": "Data port",
+   "note": "One cable to the network switch carries the video out and the power in.",
+   "concept": "aeco-00834",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.08,
+    0.0
+   ]
+  }
+ ]
+}

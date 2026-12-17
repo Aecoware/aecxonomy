@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-00828",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "protection",
+   "insulation",
+   "conductor",
+   "grounding"
+  ]
+ },
+ "parts": [
+  {
+   "id": "jacket",
+   "label": "Jacket",
+   "note": "The outer sheath. It holds the conductors together and protects them from damage.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    -0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Insulation",
+   "note": "A plastic coat on each conductor. It keeps the conductors from touching each other, and its colour tells which is which.",
+   "concept": null,
+   "params": {
+    "role": "insulation"
+   },
+   "move": [
+    -0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "conductors",
+   "label": "Conductors",
+   "note": "Strands of copper. They carry the current. A thicker conductor carries more current without overheating.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground-wire",
+   "label": "Ground wire",
+   "note": "A bare copper wire. It carries no current in normal use; in a fault it gives the current a safe path, so that the breaker trips.",
+   "concept": null,
+   "params": {
+    "role": "grounding"
+   },
+   "move": [
+    0.3,
+    0.1,
+    0.0
+   ]
+  }
+ ]
+}

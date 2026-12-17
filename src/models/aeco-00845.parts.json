@@ -1,0 +1,100 @@
+{
+ "concept": "aeco-00845",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "guide",
+   "carrying",
+   "drive",
+   "anchorage",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base enclosure",
+   "note": "A fenced base on a concrete pad, with a gate that stays locked while the car is away.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "mast",
+   "label": "Mast",
+   "note": "A steel lattice tower built of sections bolted one on another. It grows as the building grows. A toothed rack runs up one side.",
+   "concept": null,
+   "params": {
+    "role": "guide"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "car",
+   "label": "Car",
+   "note": "A steel cage for workers and materials, with a gate at each end.",
+   "concept": null,
+   "params": {
+    "role": "carrying"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drive",
+   "label": "Drive unit",
+   "note": "Electric motors on the roof of the car turn pinions that climb the rack on the mast. A safety brake grips the rack if the car goes too fast.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    -1.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-ties",
+   "label": "Wall ties",
+   "note": "Steel arms that fix the mast to the building every few floors.",
+   "concept": null,
+   "params": {
+    "role": "anchorage"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building floors",
+   "note": "The edges of two floors of the building, for scale. Each has a landing gate.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  }
+ ]
+}

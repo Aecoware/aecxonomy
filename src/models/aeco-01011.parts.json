@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-01011",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "supporting member",
+   "supported member",
+   "connecting part",
+   "fastener"
+  ]
+ },
+ "parts": [
+  {
+   "id": "column",
+   "label": "Column",
+   "note": "A piece of the column. The connection is made to its flange.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "supporting member"
+   },
+   "move": [
+    -0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "beam",
+   "label": "Beam",
+   "note": "The end of the beam. Three holes in its web take the bolts.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "supported member"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shear-plate",
+   "label": "Shear plate",
+   "note": "A plate welded to the column in the shop. On site the beam web is bolted to it. It passes the weight on the beam into the column.",
+   "concept": null,
+   "params": {
+    "role": "connecting part"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "bolts",
+   "label": "Bolts",
+   "note": "Three bolts through the plate and the beam web.",
+   "concept": "aeco-01069",
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.7
+   ]
+  }
+ ]
+}

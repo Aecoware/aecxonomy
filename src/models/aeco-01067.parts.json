@@ -1,0 +1,106 @@
+{
+ "concept": "aeco-01067",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "housing",
+   "field",
+   "rotating part",
+   "output",
+   "cooling",
+   "connection"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "A cast housing with cooling fins and feet.",
+   "concept": null,
+   "params": {
+    "role": "housing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stator",
+   "label": "Stator",
+   "note": "A ring of steel with coils of copper wire in it. It does not move. Current in the coils makes a magnetic field that turns round and round.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "field"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rotor",
+   "label": "Rotor",
+   "note": "A steel drum on the shaft. The turning field of the stator drags it round.",
+   "concept": null,
+   "params": {
+    "role": "rotating part"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shaft",
+   "label": "Shaft",
+   "note": "It carries the rotor and comes out at one end, where the fan, pump or gearbox is fixed to it.",
+   "concept": null,
+   "params": {
+    "role": "output"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fan-and-cover",
+   "label": "Fan and cover",
+   "note": "A small fan on the back of the shaft. It blows air over the fins.",
+   "concept": null,
+   "params": {
+    "role": "cooling"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "terminal-box",
+   "label": "Terminal box",
+   "note": "The box where the supply cable is connected.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00861",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "fixing",
+   "support",
+   "barrier"
+  ]
+ },
+ "parts": [
+  {
+   "id": "slab",
+   "label": "Slab edge",
+   "note": "The open edge of a floor.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "clamps",
+   "label": "Slab clamps",
+   "note": "Clamps that grip the edge of the slab. They hold the posts without drilling into the concrete.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "Steel posts at set distances, each in a clamp.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "top-rail",
+   "label": "Top rail",
+   "note": "A rail about 1.1 m above the floor. It must stop a person who leans or stumbles against it.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "mid-rail",
+   "label": "Mid rail",
+   "note": "A second rail halfway up, so that nobody slides under the top one.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.2
+   ]
+  },
+  {
+   "id": "toe-board",
+   "label": "Toe board",
+   "note": "A board on edge along the floor. It keeps tools and debris from being kicked over the edge onto people below.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "concept": "aeco-00599",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "layer",
+   "edge",
+   "flashing"
+  ],
+  "order": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ]
+ },
+ "parts": [
+  {
+   "id": "deck",
+   "label": "Roof deck",
+   "note": "The structure that the covering lies on.",
+   "concept": "aeco-00592",
+   "params": {
+    "role": "support",
+    "order": "1"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "vapor-retarder",
+   "label": "Vapor retarder",
+   "note": "A sheet on the deck. It keeps damp room air out of the insulation.",
+   "concept": "aeco-00796",
+   "params": {
+    "role": "layer",
+    "order": "2"
+   },
+   "move": [
+    0.0,
+    -0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Insulation",
+   "note": "Rigid boards, here 150 mm. They keep the heat in.",
+   "concept": "aeco-00791",
+   "params": {
+    "role": "layer",
+    "order": "3"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cover-board",
+   "label": "Cover board",
+   "note": "A thin hard board on the insulation. It protects the foam from feet and hail and gives the membrane a firm base.",
+   "concept": null,
+   "params": {
+    "role": "layer",
+    "order": "4"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "membrane",
+   "label": "Roofing membrane",
+   "note": "The top sheet. It is what keeps the water out.",
+   "concept": "aeco-00794",
+   "params": {
+    "role": "layer",
+    "order": "5"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "parapet",
+   "label": "Parapet",
+   "note": "A low wall at the roof edge.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    -0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "coping",
+   "label": "Metal coping",
+   "note": "A sheet-metal cap on the parapet. It sheds water back onto the roof and covers the top of the membrane.",
+   "concept": null,
+   "params": {
+    "role": "flashing"
+   },
+   "move": [
+    -0.5,
+    0.5,
+    0.0
+   ]
+  }
+ ]
+}

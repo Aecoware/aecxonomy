@@ -1,0 +1,105 @@
+{
+ "concept": "aeco-01031",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "plate",
+   "bearing",
+   "reinforcement",
+   "load"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "pier-seat",
+   "label": "Bearing seat",
+   "note": "The top of the pier or abutment.",
+   "concept": "aeco-01033",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "masonry-plate",
+   "label": "Masonry plate",
+   "note": "A steel plate on the concrete, held by anchor bolts. The pad sits on it.",
+   "concept": null,
+   "params": {
+    "role": "plate"
+   },
+   "move": [
+    0.0,
+    -0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "elastomer",
+   "label": "Elastomer layers",
+   "note": "Layers of rubber. They squash very little under the weight, but shear sideways easily, so the span can grow and shrink with heat and its end can rotate.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "steel-shims",
+   "label": "Steel shims",
+   "note": "Thin steel plates bonded between the rubber layers. They stop the rubber from bulging under load.",
+   "concept": null,
+   "params": {
+    "role": "reinforcement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "sole-plate",
+   "label": "Sole plate",
+   "note": "A steel plate fixed under the girder. It bears on the pad.",
+   "concept": null,
+   "params": {
+    "role": "plate"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "girder",
+   "label": "Girder",
+   "note": "The end of the bridge girder.",
+   "concept": "aeco-01030",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.35,
+    0.0
+   ]
+  }
+ ]
+}

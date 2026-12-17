@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00864",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "horizontal sweep",
+   "enclosure",
+   "vertical sweep",
+   "operation",
+   "result",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tripod",
+   "label": "Tripod",
+   "note": "The scanner stands still on a tripod while it works.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Rotating base",
+   "note": "A motor turns the whole body slowly through a full circle.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "horizontal sweep"
+   },
+   "move": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "Two side housings with the laser, the receiver, the electronics and the battery, and a gap between them.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mirror",
+   "label": "Spinning mirror",
+   "note": "A tilted mirror in the gap that spins fast. It throws the laser beam round in a vertical circle. Together with the slow turn of the base, the beam sweeps the whole room.",
+   "concept": null,
+   "params": {
+    "role": "vertical sweep"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "display",
+   "label": "Touch screen",
+   "note": "For starting a scan and choosing how dense it is.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "points",
+   "label": "Measured points",
+   "note": "Each pulse that comes back gives the distance to one point on a surface. Millions of them together are the point cloud.",
+   "concept": null,
+   "params": {
+    "role": "result"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Scanned wall",
+   "note": "A wall in front of the scanner.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.6
+   ]
+  }
+ ]
+}

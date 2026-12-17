@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00647",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "base",
+   "body",
+   "front",
+   "work surface",
+   "wall protection"
+  ]
+ },
+ "parts": [
+  {
+   "id": "toe-kick",
+   "label": "Toe kick",
+   "note": "A recessed plinth, so that one can stand close to the counter.",
+   "concept": null,
+   "params": {
+    "role": "base"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "carcass",
+   "label": "Base cabinet carcass",
+   "note": "The box of the cabinet, of panels joined in the shop.",
+   "concept": null,
+   "params": {
+    "role": "body"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "divider",
+   "label": "Divider and shelf",
+   "note": "An upright that divides the cabinet, and an adjustable shelf.",
+   "concept": null,
+   "params": {
+    "role": "body"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "doors",
+   "label": "Doors",
+   "note": "Two doors on concealed hinges.",
+   "concept": null,
+   "params": {
+    "role": "front"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "drawers",
+   "label": "Drawers",
+   "note": "Three drawers on metal slides.",
+   "concept": null,
+   "params": {
+    "role": "front"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "id": "countertop",
+   "label": "Countertop",
+   "note": "The work surface. It overhangs the front a little.",
+   "concept": null,
+   "params": {
+    "role": "work surface"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "backsplash",
+   "label": "Backsplash",
+   "note": "A strip up the wall at the back of the counter.",
+   "concept": null,
+   "params": {
+    "role": "wall protection"
+   },
+   "move": [
+    0.0,
+    0.4,
+    -0.2
+   ]
+  },
+  {
+   "id": "wall-cabinet",
+   "label": "Wall cabinet",
+   "note": "An upper cabinet hung on the wall.",
+   "concept": null,
+   "params": {
+    "role": "body"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00826",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "prime mover",
+   "generation",
+   "cooling",
+   "exhaust",
+   "control",
+   "starting"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base-tank",
+   "label": "Base and fuel tank",
+   "note": "A steel frame with the diesel tank built into it.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "engine",
+   "label": "Engine",
+   "note": "A diesel engine. It starts by itself within seconds when the utility power fails.",
+   "concept": null,
+   "params": {
+    "role": "prime mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "alternator",
+   "label": "Alternator",
+   "note": "The machine that the engine turns. It makes the electric power.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "generation"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "radiator",
+   "label": "Radiator and fan",
+   "note": "It cools the engine.",
+   "concept": null,
+   "params": {
+    "role": "cooling"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "exhaust",
+   "label": "Exhaust and silencer",
+   "note": "The exhaust pipe with a silencer.",
+   "concept": null,
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "control-panel",
+   "label": "Control panel",
+   "note": "It watches the utility supply, starts the engine and shows what the set is doing.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.6,
+    0.3,
+    0.5
+   ]
+  },
+  {
+   "id": "battery",
+   "label": "Starting battery",
+   "note": "A battery for the starter motor, kept charged at all times.",
+   "concept": null,
+   "params": {
+    "role": "starting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.7
+   ]
+  }
+ ]
+}

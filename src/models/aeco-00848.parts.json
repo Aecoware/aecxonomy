@@ -1,0 +1,129 @@
+{
+ "concept": "aeco-00848",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chassis",
+   "steering",
+   "travel",
+   "operation",
+   "lifting",
+   "loading",
+   "stability"
+  ]
+ },
+ "parts": [
+  {
+   "id": "rear-frame",
+   "label": "Rear frame",
+   "note": "The back half, with the engine and the cab.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "front-frame",
+   "label": "Front frame",
+   "note": "The front half, which carries the lift arms. The machine steers by bending at the joint between the two halves.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "articulation",
+   "label": "Articulation joint",
+   "note": "A vertical hinge in the middle of the machine.",
+   "concept": null,
+   "params": {
+    "role": "steering"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "wheels",
+   "label": "Wheels",
+   "note": "Four large wheels, all driven.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Cab",
+   "note": "The cab sits high, so that the operator sees the bucket.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lift-arms",
+   "label": "Lift arms",
+   "note": "Two arms hinged on the front frame. Cylinders raise them to lift the bucket over the side of a truck.",
+   "concept": null,
+   "params": {
+    "role": "lifting"
+   },
+   "move": [
+    0.6,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "bucket",
+   "label": "Bucket",
+   "note": "A wide scoop that is pushed into a pile, tilted back, carried and tipped.",
+   "concept": null,
+   "params": {
+    "role": "loading"
+   },
+   "move": [
+    1.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "counterweight",
+   "label": "Counterweight",
+   "note": "Weight at the very back, against the load in the bucket.",
+   "concept": null,
+   "params": {
+    "role": "stability"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

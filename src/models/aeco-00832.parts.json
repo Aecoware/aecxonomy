@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00832",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "logic",
+   "inputs",
+   "outputs",
+   "power",
+   "operation"
+  ]
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "label": "Cabinet",
+   "note": "A locked steel cabinet on the wall, usually red.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "main-board",
+   "label": "Main board",
+   "note": "The processor. It decides what an incoming signal means and what to do about it.",
+   "concept": null,
+   "params": {
+    "role": "logic"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "loop-cards",
+   "label": "Detector circuits",
+   "note": "Terminals for the circuits that run out to the detectors and manual pull stations.",
+   "concept": "aeco-00831",
+   "params": {
+    "role": "inputs"
+   },
+   "move": [
+    0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "notification-circuits",
+   "label": "Notification circuits",
+   "note": "Terminals for the circuits that drive the horns and strobes.",
+   "concept": "aeco-00833",
+   "params": {
+    "role": "outputs"
+   },
+   "move": [
+    0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "power-supply",
+   "label": "Power supply",
+   "note": "It turns mains power into the low voltage the system runs on, and charges the batteries.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "batteries",
+   "label": "Standby batteries",
+   "note": "Two batteries that keep the whole system working for a day or more if the mains fails.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Door and display",
+   "note": "The door, with a display and keys behind a window. Here the fire service reads where the alarm is, and silences or resets it.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00814",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "pressure boundary",
+   "connection",
+   "closure",
+   "actuation"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "The casing that the fluid passes through. It is bolted between two pipe flanges.",
+   "concept": null,
+   "params": {
+    "role": "pressure boundary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "flanges",
+   "label": "Flanges",
+   "note": "A flat ring at each end, with bolt holes. They join the valve to the pipe.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "gate",
+   "label": "Gate",
+   "note": "A flat wedge that slides down across the opening. Down, it stops the flow; up, it leaves the bore clear.",
+   "concept": null,
+   "params": {
+    "role": "closure"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "stem",
+   "label": "Stem",
+   "note": "A threaded rod that lifts and lowers the gate.",
+   "concept": null,
+   "params": {
+    "role": "actuation"
+   },
+   "move": [
+    0.0,
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "id": "bonnet",
+   "label": "Bonnet",
+   "note": "The cover on top of the body. It seals around the stem.",
+   "concept": null,
+   "params": {
+    "role": "pressure boundary"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "handwheel",
+   "label": "Handwheel",
+   "note": "Turning it raises or lowers the stem.",
+   "concept": null,
+   "params": {
+    "role": "actuation"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

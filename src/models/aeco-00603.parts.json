@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00603",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "surround",
+   "frame",
+   "leaf",
+   "hardware"
+  ]
+ },
+ "parts": [
+  {
+   "id": "wall",
+   "label": "Partition",
+   "note": "The wall around the opening.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "surround"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "Two jambs and a head, fixed in the opening. The leaf closes against the stop.",
+   "concept": "aeco-00800",
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "leaf",
+   "label": "Leaf",
+   "note": "A solid-core wood door, 900 by 2,100 mm. A fire-rated door looks the same and carries a label on its hinge edge.",
+   "concept": "aeco-00799",
+   "params": {
+    "role": "leaf"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "hinges",
+   "label": "Hinges",
+   "note": "Three hinges on one jamb.",
+   "concept": "aeco-00739",
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    -0.4,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "lockset",
+   "label": "Lockset",
+   "note": "A lever on each side and a latch in the edge of the leaf.",
+   "concept": "aeco-00803",
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "id": "closer",
+   "label": "Door closer",
+   "note": "A spring and damper at the head. It shuts the door after each use, which a fire door must do by itself.",
+   "concept": null,
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.9
+   ]
+  }
+ ]
+}

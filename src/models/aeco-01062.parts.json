@@ -1,0 +1,76 @@
+{
+ "concept": "aeco-01062",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "deck",
+   "surface",
+   "edge protection"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "girders",
+   "label": "Girders",
+   "note": "The beams of the span. The deck lies on them.",
+   "concept": "aeco-01030",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "deck-slab",
+   "label": "Deck slab",
+   "note": "A concrete slab, 220 mm thick, thicker over each girder. It takes the wheel loads and spreads them to the girders.",
+   "concept": null,
+   "params": {
+    "role": "deck"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wearing-surface",
+   "label": "Wearing surface",
+   "note": "A layer of asphalt that traffic runs on. It protects the slab and can be renewed.",
+   "concept": null,
+   "params": {
+    "role": "surface"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "barriers",
+   "label": "Barriers",
+   "note": "A concrete barrier at each edge.",
+   "concept": "aeco-00665",
+   "params": {
+    "role": "edge protection"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "concept": "aeco-00805",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "panel",
+   "grid"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tile",
+   "label": "Tile",
+   "note": "A light panel of mineral fiber, 600 mm square. Its face is full of small holes, which take in sound. The rebated edge lets the face hang a little below the grid.",
+   "concept": null,
+   "params": {
+    "role": "panel"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "main-runners",
+   "label": "Main runners",
+   "note": "The T bars that hang from the wires. The tile rests on their flanges.",
+   "concept": "aeco-00604",
+   "params": {
+    "role": "grid"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-tees",
+   "label": "Cross tees",
+   "note": "The shorter T bars between the runners.",
+   "concept": "aeco-00604",
+   "params": {
+    "role": "grid"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "concept": "aeco-00793",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "face",
+   "insulation"
+  ],
+  "side": [
+   "exterior",
+   "interior"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.2
+ ],
+ "parts": [
+  {
+   "id": "outer-face",
+   "label": "Outer face",
+   "note": "A steel sheet with a coating, lightly ribbed. It is the weather skin and the finish.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Foam core",
+   "note": "Foam that fills the panel and glues the two sheets together. Thin sheets alone would buckle; bonded to the core they make a stiff panel that spans from girt to girt.",
+   "concept": null,
+   "params": {
+    "role": "insulation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "inner-face",
+   "label": "Inner face",
+   "note": "A second steel sheet on the room side. It is the wall surface inside.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "interior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "outer-face-2",
+   "label": "Outer face, next panel",
+   "note": "The outer sheet of the next panel.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "exterior"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "core-2",
+   "label": "Foam core, next panel",
+   "note": "The core of the next panel. Its edge is a tongue that fits the groove of the first, so the joint is tight without a gap in the insulation.",
+   "concept": null,
+   "params": {
+    "role": "insulation"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "inner-face-2",
+   "label": "Inner face, next panel",
+   "note": "The inner sheet of the next panel.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "interior"
+   },
+   "move": [
+    0.4,
+    0.0,
+    -0.3
+   ]
+  }
+ ]
+}

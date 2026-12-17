@@ -1,0 +1,148 @@
+{
+ "concept": "aeco-00839",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "enclosure",
+   "opening",
+   "interior",
+   "connection",
+   "services"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.3
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Steel frame",
+   "note": "A welded frame of hollow sections. It carries the unit when a crane lifts it, and carries the units stacked on top of it.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Floor cassette",
+   "note": "Joists, insulation and a deck, finished in the factory.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "ceiling",
+   "label": "Ceiling cassette",
+   "note": "The lid of the unit. A gap is left between it and the floor of the unit above.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "walls",
+   "label": "Wall panels",
+   "note": "Framed, insulated and lined walls with a window and a door opening.",
+   "concept": "aeco-00840",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "window",
+   "label": "Window",
+   "note": "Fitted in the factory.",
+   "concept": "aeco-00801",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "partition",
+   "label": "Partition",
+   "note": "An inner wall that closes off the bathroom.",
+   "concept": null,
+   "params": {
+    "role": "interior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fit-out",
+   "label": "Fit-out",
+   "note": "Finishes, a bed, a desk and bathroom fixtures, all installed before the unit leaves the factory.",
+   "concept": "aeco-00842",
+   "params": {
+    "role": "interior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "corner-fittings",
+   "label": "Corner fittings",
+   "note": "Strong blocks at the eight corners. The crane hooks onto the top ones, and the units are bolted to each other through them.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "service-riser",
+   "label": "Service connections",
+   "note": "Pipes and cables brought to one point at the back, to be joined on site to the risers of the building.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "services"
+   },
+   "move": [
+    0.5,
+    0.0,
+    -0.4
+   ]
+  }
+ ]
+}

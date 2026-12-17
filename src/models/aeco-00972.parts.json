@@ -1,0 +1,107 @@
+{
+ "concept": "aeco-00972",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "conversion",
+   "energy storage",
+   "switching",
+   "cover"
+  ],
+  "order": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ "parts": [
+  {
+   "id": "cabinet",
+   "label": "Cabinet",
+   "note": "A steel cabinet about the size of a tall cupboard.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "rectifier",
+   "label": "Rectifier",
+   "note": "It turns the alternating current of the utility into direct current, which charges the batteries and feeds the inverter.",
+   "concept": null,
+   "params": {
+    "role": "conversion",
+    "order": "1"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "batteries",
+   "label": "Batteries",
+   "note": "Shelves of batteries. When the utility fails they feed the inverter at once, for the minutes it takes a generator to start.",
+   "concept": null,
+   "params": {
+    "role": "energy storage",
+    "order": "2"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "inverter",
+   "label": "Inverter",
+   "note": "It turns the direct current back into clean alternating current for the load. The load is always fed from here, so it sees no break.",
+   "concept": null,
+   "params": {
+    "role": "conversion",
+    "order": "3"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "bypass",
+   "label": "Static bypass",
+   "note": "A fast switch that connects the load straight to the utility if the unit itself fails or is serviced.",
+   "concept": null,
+   "params": {
+    "role": "switching"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Door and display",
+   "note": "The door, with a display that shows the load and the battery time left.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

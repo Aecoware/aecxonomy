@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00607",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "infill",
+   "leaf",
+   "hardware"
+  ]
+ },
+ "parts": [
+  {
+   "id": "head-track",
+   "label": "Head track",
+   "note": "A channel fixed to the ceiling. It holds the top of the glass.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-track",
+   "label": "Floor track",
+   "note": "A channel fixed to the floor. The glass stands in it.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "glass-panels",
+   "label": "Glass panels",
+   "note": "Sheets of toughened glass from floor to ceiling, with thin joints and no posts between them.",
+   "concept": null,
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Glass door",
+   "note": "A door of the same glass, on pivots at the floor and at the head.",
+   "concept": null,
+   "params": {
+    "role": "leaf"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "transom",
+   "label": "Transom panel",
+   "note": "A fixed pane over the door.",
+   "concept": null,
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "door-hardware",
+   "label": "Door hardware",
+   "note": "A pull handle on each face, and patch fittings at the corners that hold the pivots.",
+   "concept": "aeco-00739",
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

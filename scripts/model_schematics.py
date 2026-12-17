@@ -2215,35 +2215,6 @@ def s_site_drainage(m):
     pv.box(GHOST, -4.4, 2.3, -0.06, 0.0, -2.8, 2.8)
 
 
-@schematic("aeco-00657", "Site lighting for a parking lot and a walk, as a schematic.",
-           "Pole-mounted luminaires on concrete bases, low bollard lights along a walk, the buried conduit that feeds them, and a lighting controller with a photocell on the building.",
-           "site lighting on a ghosted parking lot")
-def s_site_lighting(m):
-    poles = m.part("poles", "Poles", "Steel or aluminium poles that carry the luminaires high enough to light a wide area evenly.", move=(0, 0, 0), role="support")
-    lum = m.part("luminaires", "Luminaires", "The light fittings at the top of the poles. They throw the light down and forward, and not up into the sky.",
-                 concept="aeco-00827", move=(0, 1.2, 0), role="light source")
-    bases = m.part("pole-bases", "Pole bases", "A concrete pier under each pole, raised above the paving so that a car hits the concrete and not the pole.", move=(0, -1.0, 0), role="foundation")
-    for x in (-3.5, 0.0, 3.5):
-        poles.cyl("galvanized", (x, 0.6, 1.5), (x, 5.0, 1.5), 0.09, r1=0.06, n=12)
-        lum.box("dark", x - 0.2, x + 0.2, 4.98, 5.1, 1.5, 2.3)
-        bases.cyl("concrete", (x, -1.2, 1.5), (x, 0.6, 1.5), 0.3, n=14)
-    bol = m.part("bollard-lights", "Bollard lights", "Short posts with a light near the top. They mark the walk and light the ground without glare.",
-                 concept="aeco-00827", role="light source")
-    for x in (-3.0, -1.0, 1.0, 3.0):
-        bol.cyl("galvanized", (x, 0.0, -0.9), (x, 0.9, -0.9), 0.09, n=12)
-        bol.cyl("dark", (x, 0.9, -0.9), (x, 1.0, -0.9), 0.11, n=12)
-    cd = m.part("conduit", "Buried conduit", "Conduit with the lighting circuit in it, from the controller to every pole and bollard.", concept="aeco-01065", move=(0, -0.6, 0), role="conductor")
-    wire(cd, [(4.2, 1.0, -1.4), (4.2, -0.6, -1.4), (4.2, -0.6, 1.5), (-3.5, -0.6, 1.5)], 0.05, "steel")
-    wire(cd, [(4.2, -0.6, -0.9), (-3.0, -0.6, -0.9)], 0.05, "steel")
-    ct = m.part("controller", "Lighting controller", "A cabinet with a time switch and a photocell. It turns the lights on at dusk and off, or down, late at night.", role="control")
-    ct.box("paint", 3.9, 4.5, 1.0, 1.8, -1.5, -1.3)
-    ct.cyl("dark", (4.2, 1.8, -1.4), (4.2, 1.95, -1.4), 0.06, n=12)
-    b = m.part("building", "Building", "The wall of the building the lot belongs to, drawn as a ghost.", concept="aeco-01073", move=(0, 0, 0), role="context")
-    b.box(GHOST, -4.5, 4.8, 0, 3.0, -2.2, -1.5)
-    lot = m.part("parking-lot", "Parking lot and walk", "The surfaces that are lit, drawn as a ghost.", concept="aeco-00578", move=(0, 0, 0), role="context")
-    lot.box(GHOST, -4.5, 4.8, -0.05, 0.0, -1.5, 4.5)
-
-
 @schematic("aeco-00658", "Fencing and gates round a site, as a schematic.",
            "A fence of posts, rails and mesh on concrete footings, a sliding vehicle gate with its operator, and a pedestrian gate.",
            "fencing and gates round a ghosted site")

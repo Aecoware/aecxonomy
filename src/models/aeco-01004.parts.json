@@ -1,0 +1,75 @@
+{
+ "concept": "aeco-01004",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "beam",
+   "load"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "piles",
+   "label": "Piles",
+   "note": "The piles under each cap.",
+   "concept": "aeco-01005",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pile-caps",
+   "label": "Pile caps",
+   "note": "The two caps that the beam ties together.",
+   "concept": "aeco-01007",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "grade-beam",
+   "label": "Grade beam",
+   "note": "A concrete beam at ground level from cap to cap. It carries the wall, and it stops the caps from moving apart.",
+   "concept": null,
+   "params": {
+    "role": "beam"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "The wall that the beam carries.",
+   "concept": "aeco-01010",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

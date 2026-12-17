@@ -1,0 +1,76 @@
+{
+ "concept": "aeco-01006",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "member",
+   "tip",
+   "reinforcement",
+   "load"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "label": "Shaft",
+   "note": "Concrete cast in a hole bored 1.2 m wide. It carries a heavy column load down through weak soil.",
+   "concept": null,
+   "params": {
+    "role": "member"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rock-socket",
+   "label": "Rock socket",
+   "note": "The bottom of the shaft, bored a little narrower into rock. Here the load passes into the rock.",
+   "concept": null,
+   "params": {
+    "role": "tip"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "reinforcing-cage",
+   "label": "Reinforcing cage",
+   "note": "Vertical bars tied to hoops. The cage is lowered into the hole before the concrete is placed.",
+   "concept": "aeco-00784",
+   "params": {
+    "role": "reinforcement"
+   },
+   "move": [
+    0.0,
+    2.5,
+    0.0
+   ]
+  },
+  {
+   "id": "column",
+   "label": "Column",
+   "note": "The column that the shaft carries. Often one shaft carries one column, with no cap.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    3.5,
+    0.0
+   ]
+  }
+ ]
+}

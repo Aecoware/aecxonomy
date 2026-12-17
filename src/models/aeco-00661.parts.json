@@ -1,0 +1,108 @@
+{
+ "concept": "aeco-00661",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "layer",
+   "marking"
+  ],
+  "order": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ]
+ },
+ "parts": [
+  {
+   "id": "subgrade",
+   "label": "Subgrade",
+   "note": "The natural ground, shaped and compacted. Everything else rests on it.",
+   "concept": null,
+   "params": {
+    "role": "layer",
+    "order": "1"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "subbase",
+   "label": "Subbase",
+   "note": "A layer of coarse gravel. It drains and keeps frost from lifting the road.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "layer",
+    "order": "2"
+   },
+   "move": [
+    0.0,
+    -0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "base-course",
+   "label": "Base course",
+   "note": "Crushed stone, well compacted. It carries most of the load.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "layer",
+    "order": "3"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "binder-course",
+   "label": "Binder course",
+   "note": "A layer of asphalt with larger stones. It spreads the wheel loads into the base.",
+   "concept": null,
+   "params": {
+    "role": "layer",
+    "order": "4"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "surface-course",
+   "label": "Surface course",
+   "note": "The top layer of asphalt, smooth and skid-resistant. It is the part that wears and is replaced.",
+   "concept": null,
+   "params": {
+    "role": "layer",
+    "order": "5"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "marking",
+   "label": "Lane marking",
+   "note": "A painted line on the surface.",
+   "concept": null,
+   "params": {
+    "role": "marking"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  }
+ ]
+}

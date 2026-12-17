@@ -1,0 +1,148 @@
+{
+ "concept": "aeco-00811",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "vessel",
+   "safety",
+   "supply",
+   "waste",
+   "support"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "The wall behind the basin.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.2
+   ]
+  },
+  {
+   "id": "bowl",
+   "label": "Bowl",
+   "note": "A basin of glazed vitreous china, fixed to the wall. The back ledge carries the faucet.",
+   "concept": null,
+   "params": {
+    "role": "vessel"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "overflow",
+   "label": "Overflow",
+   "note": "A hole near the rim, with a channel in the china down to the drain. If the tap is left on with the plug in, the water goes down here and not onto the floor.",
+   "concept": null,
+   "params": {
+    "role": "safety"
+   },
+   "move": [
+    0.0,
+    0.1,
+    -0.05
+   ]
+  },
+  {
+   "id": "faucet",
+   "label": "Faucet",
+   "note": "It mixes hot and cold water and controls the flow.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "drain",
+   "label": "Drain",
+   "note": "The outlet in the bottom of the bowl, with a plug.",
+   "concept": null,
+   "params": {
+    "role": "waste"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "trap",
+   "label": "Trap",
+   "note": "A U-shaped bend in the waste pipe that always stays full of water. The water blocks the smell of the sewer from coming up into the room.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "waste"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "trap-water",
+   "label": "Water seal",
+   "note": "The water that stands in the trap.",
+   "concept": null,
+   "params": {
+    "role": "waste"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.15
+   ]
+  },
+  {
+   "id": "supplies",
+   "label": "Supply pipes and stops",
+   "note": "A hot and a cold pipe from the wall, each with a small valve to shut off this basin alone.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    -0.1,
+    0.2
+   ]
+  },
+  {
+   "id": "brackets",
+   "label": "Wall hanger",
+   "note": "A steel bracket bolted to the wall that carries the basin.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.05,
+    -0.1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00606",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "substrate",
+   "preparation",
+   "finish",
+   "bond",
+   "edge"
+  ]
+ },
+ "parts": [
+  {
+   "id": "studs",
+   "label": "Framing",
+   "note": "The studs of the wall.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "board",
+   "label": "Gypsum board",
+   "note": "The substrate. The finish is what is put on its face.",
+   "concept": "aeco-00789",
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.15
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Primer",
+   "note": "A first coat that seals the paper and the joint compound, so that the paint dries evenly.",
+   "concept": null,
+   "params": {
+    "role": "preparation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "paint",
+   "label": "Paint",
+   "note": "Two finish coats.",
+   "concept": "aeco-00809",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "adhesive",
+   "label": "Tile adhesive",
+   "note": "A thin bed combed with a notched trowel.",
+   "concept": null,
+   "params": {
+    "role": "bond"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "id": "tiles",
+   "label": "Wall tiles",
+   "note": "Ceramic tiles on the lower part of the wall, where it gets wet or knocked.",
+   "concept": "aeco-00806",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "trim",
+   "label": "Trim",
+   "note": "A strip that finishes the top edge of the tiling.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.3
+   ]
+  }
+ ]
+}

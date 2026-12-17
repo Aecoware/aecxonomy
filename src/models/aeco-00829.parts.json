@@ -1,0 +1,100 @@
+{
+ "concept": "aeco-00829",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "supply",
+   "nozzle",
+   "closure",
+   "heat-sensitive element",
+   "frame",
+   "spray pattern"
+  ]
+ },
+ "parts": [
+  {
+   "id": "pipe",
+   "label": "Branch pipe",
+   "note": "A piece of the pipe that feeds the sprinkler. It is always full of water under pressure.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "A threaded brass fitting with a hole of about 12 mm, the orifice.",
+   "concept": null,
+   "params": {
+    "role": "nozzle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cap",
+   "label": "Cap",
+   "note": "A small plug that holds the water back.",
+   "concept": null,
+   "params": {
+    "role": "closure"
+   },
+   "move": [
+    0.0,
+    -0.02,
+    0.03
+   ]
+  },
+  {
+   "id": "bulb",
+   "label": "Glass bulb",
+   "note": "A thin glass bulb full of liquid. At about 68 °C the liquid has swelled enough to burst the glass; the cap falls away and the water flows. Only the heads near the fire open.",
+   "concept": null,
+   "params": {
+    "role": "heat-sensitive element"
+   },
+   "move": [
+    0.0,
+    -0.025,
+    0.06
+   ]
+  },
+  {
+   "id": "frame-arms",
+   "label": "Frame arms",
+   "note": "Two arms that reach from the body down to the deflector and hold the bulb in place.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "deflector",
+   "label": "Deflector",
+   "note": "A toothed disc. The jet of water strikes it and breaks into a wide umbrella of drops.",
+   "concept": null,
+   "params": {
+    "role": "spray pattern"
+   },
+   "move": [
+    0.0,
+    -0.04,
+    0.0
+   ]
+  }
+ ]
+}

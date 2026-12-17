@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00816",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "casing",
+   "heat source",
+   "heat exchange",
+   "exhaust",
+   "piping",
+   "support"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "casing",
+   "label": "Casing",
+   "note": "An insulated steel jacket.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "burner",
+   "label": "Burner",
+   "note": "It mixes gas with air and burns it. The flame fires into the combustion chamber.",
+   "concept": null,
+   "params": {
+    "role": "heat source"
+   },
+   "move": [
+    -0.7,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "combustion-chamber",
+   "label": "Combustion chamber",
+   "note": "The space where the flame burns.",
+   "concept": null,
+   "params": {
+    "role": "heat source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "heat-exchanger",
+   "label": "Heat exchanger",
+   "note": "Rows of tubes above the flame. The water of the heating system runs through them and takes up the heat of the hot gases.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "flue",
+   "label": "Flue outlet",
+   "note": "The burnt gases leave here to the chimney.",
+   "concept": null,
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "water-connections",
+   "label": "Supply and return",
+   "note": "Cooler water comes back from the building through the lower pipe and leaves hot through the upper one.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "piping"
+   },
+   "move": [
+    0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Base",
+   "note": "A plinth under the boiler.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  }
+ ]
+}

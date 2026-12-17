@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00860",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "anchorage",
+   "connection",
+   "shock absorption",
+   "attachment",
+   "body support"
+  ]
+ },
+ "parts": [
+  {
+   "id": "beam",
+   "label": "Structure",
+   "note": "A steel beam overhead, strong enough to take the shock of a fall.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "anchor",
+   "label": "Anchor",
+   "note": "A strap round the beam with a ring. It is the fixed point of the system, placed above the worker so that a fall is short.",
+   "concept": null,
+   "params": {
+    "role": "anchorage"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "connector",
+   "label": "Connectors",
+   "note": "Self-locking hooks at both ends of the lanyard.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "energy-absorber",
+   "label": "Energy absorber",
+   "note": "A pack of webbing stitched in folds. In a fall the stitches tear one after another; that slows the worker gently and keeps the force on the body low.",
+   "concept": null,
+   "params": {
+    "role": "shock absorption"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lanyard",
+   "label": "Lanyard",
+   "note": "A strap or rope, at most about 2 m long, from the anchor to the harness.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "d-ring",
+   "label": "Back D-ring",
+   "note": "A ring between the shoulder blades. The lanyard hooks on here, so that after a fall the worker hangs upright.",
+   "concept": null,
+   "params": {
+    "role": "attachment"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.2
+   ]
+  },
+  {
+   "id": "harness",
+   "label": "Full body harness",
+   "note": "Straps over the shoulders, across the chest and round the thighs. They spread the force of the stop over the strong parts of the body.",
+   "concept": null,
+   "params": {
+    "role": "body support"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  }
+ ]
+}

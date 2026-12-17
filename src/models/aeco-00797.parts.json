@@ -1,0 +1,113 @@
+{
+ "concept": "aeco-00797",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "substrate",
+   "air and water control",
+   "joint",
+   "fixing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "studs",
+   "label": "Framing",
+   "note": "The wall framing.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "sheathing",
+   "label": "Sheathing",
+   "note": "Boards on the outside of the framing. The membrane goes on them.",
+   "concept": "aeco-00790",
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.15
+   ]
+  },
+  {
+   "id": "lower-sheet",
+   "label": "Lower sheet",
+   "note": "A sheet that lets water vapour out but not air or rain in. It goes on from the bottom up.",
+   "concept": null,
+   "params": {
+    "role": "air and water control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "upper-sheet",
+   "label": "Upper sheet",
+   "note": "The sheet above laps over the one below, like shingles, so that water running down stays outside.",
+   "concept": null,
+   "params": {
+    "role": "air and water control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "seam-tape",
+   "label": "Seam tape",
+   "note": "Tape over the lap. Air leaks at joints, not through the sheet; the tape is what makes the layer airtight.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.45
+   ]
+  },
+  {
+   "id": "opening-flashing",
+   "label": "Flashing tape at the opening",
+   "note": "Tape that turns the membrane into the window opening: first the sill, then the sides, then the top.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.55
+   ]
+  },
+  {
+   "id": "fasteners",
+   "label": "Cap fasteners",
+   "note": "Nails with wide plastic caps hold the sheet until the cladding is on.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.65
+   ]
+  }
+ ]
+}

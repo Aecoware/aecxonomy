@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00806",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "body",
+   "surface",
+   "bond",
+   "context",
+   "joint"
+  ],
+  "thickness_mm": [
+   "8",
+   "0.5"
+  ],
+  "width_mm": [
+   "5"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "Clay pressed into shape and fired. In porcelain the body is so dense that it takes up almost no water.",
+   "concept": null,
+   "params": {
+    "role": "body",
+    "thickness_mm": "8"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "glaze",
+   "label": "Glaze",
+   "note": "A thin layer of glass fused onto the face. It gives the colour and the pattern, and keeps stains out.",
+   "concept": null,
+   "params": {
+    "role": "surface",
+    "thickness_mm": "0.5"
+   },
+   "move": [
+    0.0,
+    0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "back-ribs",
+   "label": "Back pattern",
+   "note": "A raised pattern on the back. It gives the adhesive something to grip.",
+   "concept": null,
+   "params": {
+    "role": "bond"
+   },
+   "move": [
+    0.0,
+    -0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "adhesive",
+   "label": "Adhesive bed",
+   "note": "Mortar combed into ridges on the floor. The tile is pressed into it until the ridges flatten.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "neighbour",
+   "label": "Next tile",
+   "note": "A second tile, a joint's width away.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "grout",
+   "label": "Grout joint",
+   "note": "The joint between two tiles, filled with grout. It takes up small differences in the size of the tiles.",
+   "concept": null,
+   "params": {
+    "role": "joint",
+    "width_mm": "5"
+   },
+   "move": [
+    0.05,
+    0.08,
+    0.0
+   ]
+  }
+ ]
+}
