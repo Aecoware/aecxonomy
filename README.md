@@ -93,7 +93,7 @@ src/
   related.ttl                related links between concepts
   mappings-<source>.ttl      opt-in links to outside standards
   mappings-<source>.tsv      the same links as tables, for review
-  models.ttl, models/        opt-in 3D models of physical concepts, with their files
+  models.ttl, models/        opt-in 3D models of physical concepts, with their files, made by scripts/make_models.py
   examples/<code>.ttl        opt-in examples: links to outside works that show a concept
 scripts/
   shapes.ttl                 the SHACL shapes
@@ -101,6 +101,7 @@ scripts/
   taxo.py                    the checks, and maintainer tools
   build_site.py              builds the explorer, the concept pages and the merged data files
   concept_page.py            renders one concept page
+  make_models.py             builds the 3D models and their line drawings from primitives
 site/
   template.html              the explorer source
   concept-template.html      the concept page source, with concept.css

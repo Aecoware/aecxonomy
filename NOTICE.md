@@ -103,7 +103,7 @@ Some concepts carry a tag that names a US family of contract documents, codes or
 
 `src/models.ttl` lists a 3D model for some physical concepts, with the model files in `src/models/`. Each entry names who made the model and its licence, and the concept page shows the same credit under the viewer.
 
-- **Beam (`aeco-01008`)**: a generic steel wide-flange beam, made by Aecoware from primitives for the taxonomy. No outside model was used. CC BY 4.0.
+Every model there, from the beam (`aeco-01008`) to the tower crane (`aeco-00843`), was made by Aecoware for the taxonomy with `scripts/make_models.py`, from primitives: boxes, extruded profiles and swept bars. No outside model was used. All of them are CC BY 4.0.
 
 The concept pages show a model with `<model-viewer>` (Apache License 2.0, Copyright 2019 Google LLC), loaded from jsDelivr only when someone opens the viewer. It is not redistributed.
 
