@@ -4,10 +4,9 @@
  "params": {
   "role": [
    "context",
-   "mover",
    "supply air",
+   "exhaust",
    "make-up air",
-   "barrier",
    "control"
   ]
  },
@@ -35,10 +34,10 @@
   {
    "id": "pressurization-fan",
    "label": "Stair pressurization fan",
-   "note": "A fan on the roof that blows outside air into the stair shaft. The higher pressure keeps smoke from coming in when a door opens.",
+   "note": "A fan on the roof that blows outside air down a duct into the stair shaft. The higher pressure keeps smoke from coming in when a door opens.",
    "concept": null,
    "params": {
-    "role": "mover"
+    "role": "supply air"
    },
    "move": [
     0.0,
@@ -47,26 +46,12 @@
    ]
   },
   {
-   "id": "pressurization-duct",
-   "label": "Pressurization duct",
-   "note": "A duct down the shaft with an outlet at each level, so the pressure is even from top to bottom.",
-   "concept": null,
-   "params": {
-    "role": "supply air"
-   },
-   "move": [
-    -1.94,
-    -0.02,
-    -1.572217
-   ]
-  },
-  {
    "id": "smoke-exhaust-fan",
    "label": "Smoke exhaust fan",
    "note": "A fan at the top of the atrium. Hot smoke rises, collects under the roof and is drawn out here.",
    "concept": null,
    "params": {
-    "role": "mover"
+    "role": "exhaust"
    },
    "move": [
     0.0,
@@ -83,37 +68,23 @@
     "role": "make-up air"
    },
    "move": [
-    2.8,
-    -2.02,
-    -1.972217
-   ]
-  },
-  {
-   "id": "smoke-dampers",
-   "label": "Smoke dampers",
-   "note": "Blades in a duct where it passes through a floor or a wall. They close on a signal so smoke cannot travel along the duct.",
-   "concept": null,
-   "params": {
-    "role": "barrier"
-   },
-   "move": [
-    -0.08,
-    -0.26,
-    -1.572217
+    0.0,
+    0.0,
+    1.2
    ]
   },
   {
    "id": "control-panel",
    "label": "Firefighters' smoke control panel",
-   "note": "A panel at the entrance. It shows what each fan and damper is doing and lets the fire service run them by hand.",
+   "note": "A panel at the entrance. It shows what each fan is doing and lets the fire service run them by hand.",
    "concept": null,
    "params": {
     "role": "control"
    },
    "move": [
-    1.76,
-    -1.58,
-    -1.900217
+    1.0,
+    0.0,
+    0.0
    ]
   },
   {
@@ -133,7 +104,7 @@
   {
    "id": "atrium",
    "label": "Atrium",
-   "note": "An open space through both floors. Smoke from a fire on any level can fill it.",
+   "note": "An open space through both floors, drawn as the edge of the opening in the upper floor. Smoke from a fire on any level can fill it.",
    "concept": "aeco-00546",
    "params": {
     "role": "context"

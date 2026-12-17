@@ -948,7 +948,7 @@ aeco:model-00623 a schema:3DModel ;
     schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00623.svg> ;
     schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00623.parts.json> ;
     schema:caption "A smoke control system for a stair and an atrium, as a schematic."@en ;
-    schema:description "A fan that pressurizes the stair shaft through a duct with an outlet at each level, a smoke exhaust fan at the top of the atrium, a make-up air opening low down, smoke dampers in the ducts through the floor, and the control panel for the fire service."@en ;
+    schema:description "A fan that pressurizes the stair shaft, a smoke exhaust fan at the top of the atrium, a make-up air opening low down, and the control panel for the fire service."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;

@@ -24,9 +24,34 @@ SCHEMATICS = []  # code, builder, created, caption, description, what the drawin
 def schematic(code, caption, description, label, created="2026-12-17"):
     """Puts a builder on the list of schematics, with the words that go with its model."""
     def add(build):
-        SCHEMATICS.append((code, build, created, caption, description, label))
+        def built(m):
+            build(m)
+            settle(m)
+        SCHEMATICS.append((code, built, created, caption, description, label))
         return build
     return add
+
+
+def settle(m, reach=1.2):
+    """Gives every part that has no `move` one of its own: along one axis only, away from the middle of the model, and
+    never further than `reach`. Without it a part flies out by most of its distance from the middle, which scatters
+    the small parts of a system all over the view. Parts that lie in the same direction move together."""
+    boxes = []
+    for part in m.parts:
+        pts = [p for _, f in part.faces for p in f] + [v for _, V, T in part.meshes for t in T for v in (V[t[0]], V[t[1]], V[t[2]])]
+        boxes.append(([min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]))
+    lo = [min(b[0][i] for b in boxes) for i in range(3)]
+    hi = [max(b[1][i] for b in boxes) for i in range(3)]
+    for part, (a, b) in zip(m.parts, boxes):
+        if part.move is not None:
+            continue
+        off = [(a[i] + b[i]) / 2 - (lo[i] + hi[i]) / 2 for i in range(3)]
+        rel = [abs(off[i]) / max(hi[i] - lo[i], 1e-9) for i in range(3)]
+        k = max(range(3), key=lambda i: rel[i])
+        move = [0.0, 0.0, 0.0]
+        if rel[k] > 0.12:
+            move[k] = math.copysign(round(min(reach, 0.4 + 0.4 * abs(off[k])), 1), off[k])
+        part.move = tuple(move)
 
 
 def models(kit):
@@ -594,39 +619,31 @@ def s_hydronic(m):
 
 
 @schematic("aeco-00623", "A smoke control system for a stair and an atrium, as a schematic.",
-           "A fan that pressurizes the stair shaft through a duct with an outlet at each level, a smoke exhaust fan at the top of the atrium, a make-up air opening low down, smoke dampers in the ducts through the floor, and the control panel for the fire service.",
+           "A fan that pressurizes the stair shaft, a smoke exhaust fan at the top of the atrium, a make-up air opening low down, and the control panel for the fire service.",
            "a smoke control system in a ghosted building")
 def s_smoke_control(m):
     m.cut = (0, 0, -1, -0.6)
     stair = m.part("stair-shaft", "Stair shaft", "The enclosed exit stair, drawn as a ghost. It must stay free of smoke while people leave.", concept="aeco-00543",
                    move=(0, 0, 0), role="context")
-    stair.solid(GHOST, K.cut(K.solid_box(-3.9, -1.9, 0, 6.0, -2.4, 0.0), K.solid_box(-3.8, -2.0, -1, 5.9, -2.3, -0.1)))
-    pf = m.part("pressurization-fan", "Stair pressurization fan", "A fan on the roof that blows outside air into the stair shaft. The higher pressure keeps smoke from coming in when a door opens.",
-                move=(0, 1.2, 0), role="mover")
-    pf.box("paint", -3.5, -2.5, 6.0, 6.8, -2.2, -1.2)
-    pf.box("dark", -3.52, -3.5, 6.15, 6.65, -2.05, -1.35)
-    duct = m.part("pressurization-duct", "Pressurization duct", "A duct down the shaft with an outlet at each level, so the pressure is even from top to bottom.", role="supply air")
-    duct.duct("galvanized", [(-2.3, 6.0, -2.0), (-2.3, 0.6, -2.0)], 0.4, 0.4, up=(0, 0, 1))
-    for y in (1.2, 4.2):
-        duct.box("dark", -2.75, -2.5, y, y + 0.4, -2.15, -1.85)
-    ef = m.part("smoke-exhaust-fan", "Smoke exhaust fan", "A fan at the top of the atrium. Hot smoke rises, collects under the roof and is drawn out here.", move=(0, 1.2, 0), role="mover")
+    stair.box(GHOST, -3.9, -1.9, 0, 6.0, -2.4, -0.4)
+    pf = m.part("pressurization-fan", "Stair pressurization fan", "A fan on the roof that blows outside air down a duct into the stair shaft. The higher pressure keeps smoke from coming in when a door opens.",
+                move=(0, 1.2, 0), role="supply air")
+    pf.box("paint", -3.4, -2.4, 6.0, 6.8, -1.9, -0.9)
+    pf.duct("galvanized", [(-2.9, 6.0, -1.4), (-2.9, 0.6, -1.4)], 0.45, 0.45, up=(0, 0, 1))
+    ef = m.part("smoke-exhaust-fan", "Smoke exhaust fan", "A fan at the top of the atrium. Hot smoke rises, collects under the roof and is drawn out here.", move=(0, 1.2, 0), role="exhaust")
     ef.cyl("paint", (1.5, 6.0, 0.3), (1.5, 6.5, 0.3), 0.6, n=20)
     ef.cyl("paint", (1.5, 6.5, 0.3), (1.5, 6.75, 0.3), 0.9, r1=0.7, n=20)
-    mk = m.part("make-up-air", "Make-up air opening", "Doors or louvres at the bottom that open in a fire. Fresh air comes in low and pushes the smoke layer up.", role="make-up air")
-    for i in range(6):
-        mk.bar("dark", (3.0, 0.3 + 0.2 * i, -2.5), (4.0, 0.3 + 0.2 * i, -2.5), 0.03, 0.22, up=(0, 1, 0.6))
-    dm = m.part("smoke-dampers", "Smoke dampers", "Blades in a duct where it passes through a floor or a wall. They close on a signal so smoke cannot travel along the duct.", role="barrier")
-    for x in (-0.6, 0.4):
-        dm.box("galvanized", x - 0.3, x + 0.3, 2.9, 3.1, -2.3, -1.7)
-        dm.box(GHOST, x - 0.22, x + 0.22, 2.0, 4.0, -2.22, -1.78)
-        for k in (-0.15, 0.0, 0.15):
-            dm.box("dark", x - 0.27, x + 0.27, 3.11, 3.13, -2.0 + k - 0.05, -2.0 + k + 0.05)
-    panel = m.part("control-panel", "Firefighters' smoke control panel", "A panel at the entrance. It shows what each fan and damper is doing and lets the fire service run them by hand.", role="control")
-    cab(panel, 2.2, 1.0, 0.9, 0.7, depth=0.15)
+    mk = m.part("make-up-air", "Make-up air opening", "Doors or louvres at the bottom that open in a fire. Fresh air comes in low and pushes the smoke layer up.", move=(0, 0, 1.2), role="make-up air")
+    for i in range(5):
+        mk.bar("dark", (0.9, 0.35 + 0.25 * i, 2.5), (2.3, 0.35 + 0.25 * i, 2.5), 0.03, 0.26, up=(0, 1, 0.6))
+    panel = m.part("control-panel", "Firefighters' smoke control panel", "A panel at the entrance. It shows what each fan is doing and lets the fire service run them by hand.", move=(1.0, 0, 0), role="control")
+    cab(panel, 3.0, 1.0, 0.9, 0.7, depth=0.15)
     b = shell(m, roof=False)
     b.solid(GHOST, K.cut(K.solid_box(-4, 4, 5.99, 6.0, -2.5, 2.5), K.solid_box(0.9, 2.1, 5, 7, -0.3, 0.9)))
-    atr = m.part("atrium", "Atrium", "An open space through both floors. Smoke from a fire on any level can fill it.", concept="aeco-00546", move=(0, 0, 0), role="context")
-    atr.solid(GHOST, K.cut(K.solid_box(-1.2, 3.8, 2.85, 3.0, -1.4, 2.3), K.solid_box(-0.9, 3.5, 2, 4, -1.1, 2.0)))
+    atr = m.part("atrium", "Atrium", "An open space through both floors, drawn as the edge of the opening in the upper floor. Smoke from a fire on any level can fill it.",
+                 concept="aeco-00546", move=(0, 0, 0), role="context")
+    for p0, p1 in (((-0.2, 3.0, -1.1), (3.2, 3.0, -1.1)), ((-0.2, 3.0, 1.7), (3.2, 3.0, 1.7)), ((-0.2, 3.0, -1.1), (-0.2, 3.0, 1.7)), ((3.2, 3.0, -1.1), (3.2, 3.0, 1.7))):
+        atr.bar("dark", p0, p1, 0.06, 0.06)
 
 
 @schematic("aeco-00462", "The HVAC systems of a two-storey building, as a schematic.",
@@ -824,16 +841,16 @@ def lamp(p, x, y, z, sx=1.0, sz=0.3):
 def s_branch_power(m):
     z = -2.5
     pb = m.part("panelboard", "Panelboard", "A cabinet of circuit breakers. Each branch circuit starts at one breaker, which opens if the circuit is overloaded.",
-                concept="aeco-00824", role="source")
+                concept="aeco-00824", move=(0, 0, 0), role="source")
     cab(pb, -3.2, 0.9, 0.8, 1.3)
-    br = m.part("circuit-breakers", "Circuit breakers", "One for each circuit, in two rows inside the panelboard.", concept="aeco-01068", role="protection")
+    br = m.part("circuit-breakers", "Circuit breakers", "One for each circuit, in two rows inside the panelboard.", concept="aeco-01068", move=(0, 0, 0.8), role="protection")
     for i in range(5):
         for dx in (-0.16, 0.16):
             br.box("paint", -3.2 + dx - 0.12, -3.2 + dx + 0.12, 1.15 + 0.18 * i, 1.28 + 0.18 * i, z + 0.33, z + 0.37)
     cond = m.part("branch-circuits", "Branch circuits", "Wires in conduit from the panelboard to the outlets. Each circuit feeds a few outlets or one machine.",
-                  concept="aeco-01065", role="conductor")
-    jb = m.part("junction-boxes", "Junction boxes", "Boxes where the wires are joined and a circuit splits.", role="connection")
-    rec = m.part("receptacles", "Receptacles", "The outlets where plugs go in.", concept="aeco-01066", role="terminal")
+                  concept="aeco-01065", move=(0, 0, 0), role="conductor")
+    jb = m.part("junction-boxes", "Junction boxes", "Boxes where the wires are joined and a circuit splits.", move=(0, 0, 0.8), role="connection")
+    rec = m.part("receptacles", "Receptacles", "The outlets where plugs go in.", concept="aeco-01066", move=(0, 0, 0.8), role="terminal")
     wire(cond, [(-3.4, 2.2, z + 0.15), (-3.4, 2.75, z + 0.15), (3.2, 2.75, z + 0.15)], 0.045, "steel")
     for x in (-1.8, 0.0, 1.8):
         jb.box("steel", x - 0.12, x + 0.12, 2.63, 2.87, z, z + 0.3)
@@ -2049,10 +2066,25 @@ def s_vertical_transportation(m):
 
 
 # ---- Site elements ----
+def ball(p, mat, c, rx, ry, n=16):
+    """A rounded mass, rx wide and ry high about the point c: the crown of a tree, a shrub."""
+    rings = []
+    for deg in (172, 150, 128, 106, 84, 62, 40, 18, 8):
+        a = math.radians(deg)
+        rings.append([(c[0] + rx * math.sin(a) * math.cos(2 * math.pi * i / n), c[1] + ry * math.cos(a), c[2] + rx * math.sin(a) * math.sin(2 * math.pi * i / n))
+                      for i in range(n)])
+    p.loft(mat, rings)
+
+
 def tree(p, x, z, h=4.0, r=1.2, y=0.0):
-    p.cyl("wood", (x, y, z), (x, y + h * 0.45, z), 0.12, n=12)
-    p.cyl("panel", (x, y + h * 0.4, z), (x, y + h * 0.7, z), r * 0.8, r1=r, n=12)
-    p.cyl("panel", (x, y + h * 0.7, z), (x, y + h, z), r, r1=r * 0.35, n=12)
+    """A tree that reads as one: a tapered trunk that forks into two limbs, and a rounded crown of three masses."""
+    fork = y + h * 0.42
+    p.cyl("wood", (x, y, z), (x, fork, z), 0.16, r1=0.11, n=12)
+    p.cyl("wood", (x, fork, z), (x - r * 0.45, y + h * 0.62, z + r * 0.15), 0.08, r1=0.05, n=12)
+    p.cyl("wood", (x, fork, z), (x + r * 0.4, y + h * 0.66, z - r * 0.2), 0.08, r1=0.05, n=12)
+    ball(p, "panel", (x, y + h * 0.76, z), r * 0.85, h * 0.24)
+    ball(p, "panel", (x - r * 0.55, y + h * 0.66, z + r * 0.2), r * 0.6, h * 0.16)
+    ball(p, "panel", (x + r * 0.5, y + h * 0.7, z - r * 0.25), r * 0.62, h * 0.17)
 
 
 def light_pole(p, x, z, h=5.0, arm=(0, 0, 1)):
@@ -2096,7 +2128,7 @@ def s_landscape_planting(m):
            move=(0, -1.0, 0), role="growing medium").solid("gravel", K.join([K.solid_box(-3.4, -1.0, -0.9, -0.08, -1.2, 1.2), K.solid_box(0.2, 3.6, -0.5, -0.08, -1.6, 0.4)]))
     sh = m.part("shrubs", "Shrubs", "Low woody plants, set close together so that they grow into one mass.", move=(0, 0.6, 0), role="planting")
     for i, x in enumerate((0.7, 1.5, 2.3, 3.1)):
-        sh.cyl("panel", (x, 0.0, -0.9 + 0.5 * (i % 2)), (x, 0.7, -0.9 + 0.5 * (i % 2)), 0.3, r1=0.45, n=12)
+        ball(sh, "panel", (x, 0.38, -0.9 + 0.5 * (i % 2)), 0.45, 0.4)
     m.part("mulch", "Mulch", "A layer of bark over the soil of the bed. It keeps the soil moist and holds weeds down.", move=(0, 0.2, 0),
            role="cover").solid("wood", K.cut(K.join([K.solid_box(-3.4, -1.0, -0.08, 0.0, -1.2, 1.2), K.solid_box(0.2, 3.6, -0.08, 0.0, -1.6, 0.4)]),
                                               K.solid(lambda s: s.cyl(None, (-2.2, -1, 0), (-2.2, 1, 0), 0.5, n=12))))
@@ -2566,16 +2598,11 @@ def s_railway(m):
         ms.bar("galvanized", (x, 4.9, -3.1), (x, 6.2, -0.2), 0.05, 0.05)
     ol = m.part("overhead-line", "Overhead contact line", "A wire held level over the track, hung from a second wire above it. The train takes its power from it through a pantograph.",
                 move=(0, 1.2, 0), role="power supply")
-    cat = []
-    for k in range(25):
-        x = -8.0 + 16.0 * k / 24
-        sag = 0.5 * (1 - math.cos(2 * math.pi * ((x + 6.0) / 6.0))) / 2
-        cat.append((x, 6.2 - sag, 0.0))
-    ol.pipe("dark", cat, 0.03, bend=0.0)
-    ol.pipe("dark", [(-8.0, 5.4, 0.0), (8.0, 5.4, 0.0)], 0.03)
+    span = lambda x: 0.5 * (1 - math.cos(2 * math.pi * (x + 6.0) / 6.0)) / 2
+    strand(ol, "dark", [(-8.0 + 16.0 * k / 32, 6.2 - span(-8.0 + 16.0 * k / 32), 0.0) for k in range(33)], 0.08)
+    strand(ol, "dark", [(-8.0, 5.4, 0.0), (8.0, 5.4, 0.0)], 0.08)
     for x in (-4.5, -3.0, -1.5, 1.5, 3.0, 4.5):
-        sag = 0.5 * (1 - math.cos(2 * math.pi * ((x + 6.0) / 6.0))) / 2
-        ol.box("dark", x - 0.015, x + 0.015, 5.4, 6.2 - sag, -0.015, 0.015)
+        ol.bar("dark", (x, 5.4, 0.0), (x, 6.2 - span(x), 0.0), 0.05, 0.05, up=(0, 0, 1))
     sg = m.part("signal", "Signal", "Lights on a post that tell the driver whether the line ahead is clear.", move=(0, 0, 1.5), role="control")
     sg.cyl("galvanized", (4.5, -0.4, 2.6), (4.5, 3.4, 2.6), 0.07, n=12)
     sg.box("dark", 4.3, 4.42, 3.0, 4.1, 2.4, 2.8)
@@ -2763,8 +2790,8 @@ def s_substation(m):
     cbk = m.part("circuit-breaker", "Circuit breaker", "It interrupts the current, even the huge current of a fault, in a few hundredths of a second.", concept="aeco-01068", role="switching")
     bus = m.part("busbar", "Busbar", "Rigid conductors on insulators. The incoming line, the transformer and the feeders all join here.", move=(0, 0.6, 0), role="conductor")
     for z in (-1.5, 0.0, 1.5):
-        cond.pipe("dark", [(-6.45, 6.7, z), (-4.6, 3.75, z), (-3.4, 3.75, z)], 0.04, bend=0.3)
-        cond.pipe("dark", [(-3.4, 3.75, z), (-2.0, 3.55, z)], 0.04)
+        strand(cond, "dark", [(-6.45, 6.7, z), (-4.6, 3.75, z), (-3.4, 3.75, z)], 0.07)
+        strand(cond, "dark", [(-3.4, 3.75, z), (-2.0, 3.55, z)], 0.07)
         for x in (-4.6, -3.4):
             ds.box("galvanized", x - 0.1, x + 0.1, 0, 2.6, z - 0.1, z + 0.1)
             insulator(ds, x, z, 2.6, 3.7)
@@ -2772,10 +2799,10 @@ def s_substation(m):
         cbk.box("galvanized", -2.1, -1.9, 0, 1.4, z - 0.1, z + 0.1)
         cbk.cyl("paint", (-2.0, 1.4, z), (-2.0, 2.4, z), 0.25, n=14)
         insulator(cbk, -2.0, z, 2.4, 3.5)
-        cond.pipe("dark", [(-2.0, 3.55, z), (-0.2, 4.3, z)], 0.04)
+        strand(cond, "dark", [(-2.0, 3.55, z), (-0.2, 4.3, z)], 0.07)
         bus.box("galvanized", -0.3, -0.1, 0, 3.2, z - 0.1, z + 0.1)
         insulator(bus, -0.2, z, 3.2, 4.2)
-        cond.pipe("dark", [(-0.2, 4.3, z), (1.6, 3.5, z * 0.5)], 0.04)
+        strand(cond, "dark", [(-0.2, 4.3, z), (1.6, 3.5, z * 0.5)], 0.07)
     tx = m.part("power-transformer", "Power transformer", "The heart of the substation. It changes the voltage between the level of the line and the level of the feeders.",
                 concept="aeco-00825", move=(0, 0, 0), role="conversion")
     tx.box("paint", 1.2, 3.6, 0.3, 2.6, -1.3, 1.3)
@@ -2821,6 +2848,13 @@ def pylon(tower, arms, ins, x, h=12.0):
                 ins.cyl("ceramic", (x, y - 0.3 - 0.25 * q, s * reach), (x, y - 0.36 - 0.25 * q, s * reach), 0.2, n=12)
 
 
+def strand(p, mat, path, t):
+    """An overhead wire as square bars from point to point. A round wire this thin is narrower than the hidden-line
+    drawing can follow, and comes out in dashes; the flat faces of a bar draw as one unbroken line."""
+    for a, b in zip(path, path[1:]):
+        p.bar(mat, a, b, t, t)
+
+
 def catenary(x0, x1, y, z, sag, n=10):
     return [(x0 + (x1 - x0) * k / n, y - sag * (1 - (2 * k / n - 1) ** 2), z) for k in range(n + 1)]
 
@@ -2844,9 +2878,9 @@ def s_transmission_line(m):
             for x0, x1 in ((-13.0, -9.0), (-9.0, 9.0), (9.0, 13.0)):
                 span = x1 - x0
                 pts = catenary(x0, x1, y, s * reach, 1.8) if span > 10 else ([(x0, y - 0.5, s * reach), (x1, y, s * reach)] if x0 < -9 else [(x0, y, s * reach), (x1, y - 0.5, s * reach)])
-                cd.pipe("aluminium", pts, 0.05, bend=0.0)
+                strand(cd, "aluminium", pts, 0.09)
     sw = m.part("shield-wire", "Shield wire", "A wire along the very top, tied to the ground through the towers. Lightning strikes it and not the conductors.", move=(0, 1.2, 0), role="protection")
-    sw.pipe("steel", catenary(-9.0, 9.0, 13.6, 0.0, 1.0), 0.035, bend=0.0)
+    strand(sw, "steel", catenary(-9.0, 9.0, 13.6, 0.0, 1.0), 0.07)
     ground(m, -13.0, 13.0, -4.5, 4.5, depth=1.4)
 
 
