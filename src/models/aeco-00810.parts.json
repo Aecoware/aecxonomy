@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00810",
+ "engine": "blender 5.3.1",
+ "params": {
+  "role": [
+   "shell",
+   "cover",
+   "control",
+   "passage",
+   "seal"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "body",
+   "label": "Bowl and pedestal",
+   "note": "One piece of vitreous china: the bowl, the pedestal that carries it and the deck the tank sits on.",
+   "concept": null,
+   "params": {
+    "role": "shell"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "seat",
+   "label": "Seat",
+   "note": "A ring on the rim of the bowl, hinged at the back.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "tank",
+   "label": "Tank",
+   "note": "It stores the water for one flush above the bowl, so that gravity can release it fast.",
+   "concept": null,
+   "params": {
+    "role": "shell"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.2
+   ]
+  },
+  {
+   "id": "tank-lid",
+   "label": "Tank lid",
+   "note": "It closes the tank and carries the flush button.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.3,
+    -0.2
+   ]
+  },
+  {
+   "id": "button",
+   "label": "Flush button",
+   "note": "It opens the flush valve at the bottom of the tank.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.42,
+    -0.2
+   ]
+  },
+  {
+   "id": "trapway",
+   "label": "Trapway",
+   "note": "The bent passage from the bowl to the drain. It rises over a weir before it drops to the floor outlet.",
+   "concept": null,
+   "params": {
+    "role": "passage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "water",
+   "label": "Water seal",
+   "note": "Water that stays in the bowl and the first bend, up to the weir. It keeps sewer gas out of the room.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

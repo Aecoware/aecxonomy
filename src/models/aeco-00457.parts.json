@@ -1,0 +1,131 @@
+{
+ "concept": "aeco-00457",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "gravity frame",
+   "floor plate",
+   "lateral system"
+  ],
+  "level": [
+   "ground",
+   "all",
+   "level 2",
+   "roof"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "substructure",
+   "label": "Substructure",
+   "note": "Footings under the columns and a slab on grade. It takes the loads of the frame to the ground.",
+   "concept": "aeco-00456",
+   "params": {
+    "role": "foundation",
+    "level": "ground"
+   },
+   "move": [
+    0.0,
+    -2.5,
+    0.0
+   ]
+  },
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "Vertical members that run the full height. They carry the beams of each level down to the footings.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "gravity frame",
+    "level": "all"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "girders",
+   "label": "Girders",
+   "note": "The main beams, from column to column. They collect the load of the smaller beams.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "gravity frame",
+    "level": "all"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "beams",
+   "label": "Beams",
+   "note": "Smaller beams that span between the girders at 3 m centres and carry the slab.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "gravity frame",
+    "level": "all"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-slab",
+   "label": "Floor slab",
+   "note": "The concrete plate of the upper floor. The opening is for a stair.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "floor plate",
+    "level": "level 2"
+   },
+   "move": [
+    0.0,
+    3.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roof-slab",
+   "label": "Roof slab",
+   "note": "The concrete plate at the top. It carries the roof covering and ties the frame together.",
+   "concept": "aeco-00592",
+   "params": {
+    "role": "floor plate",
+    "level": "roof"
+   },
+   "move": [
+    0.0,
+    3.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shear-walls",
+   "label": "Shear walls",
+   "note": "Two concrete walls, one in each direction. They resist wind and earthquake loads, which the frame alone does not.",
+   "concept": "aeco-01017",
+   "params": {
+    "role": "lateral system",
+    "level": "all"
+   },
+   "move": [
+    -3.0,
+    0.0,
+    -4.0
+   ]
+  }
+ ]
+}

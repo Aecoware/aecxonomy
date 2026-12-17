@@ -1,12 +1,28 @@
 # 3D models of physical concepts. Opt-in, beside the core tree, like the mappings: the core tree, the codes and the
 # shapes do not depend on this file. One entry per model. The model file sits in src/models/ under the name at the end
-# of its contentUrl; the build copies it to site/models/. The poster is a still picture of the same thing, shown until
-# someone opens the viewer. scripts/make_models.py makes the files and this list; edit the models there, not here.
-# See docs/adr/0003-concept-page.md and NOTICE.md.
+# of its contentUrl; the build copies it to site/models/. The thumbnail is a line drawing of the same thing, shown
+# until someone opens the viewer. A model made of named parts also has schema:associatedMedia: the description of its
+# parts, a JSON file beside it. scripts/make_models.py makes the files and this list; edit the models there, not here.
+# See docs/adr/0003-concept-page.md, docs/adr/0004-model-parts.md and NOTICE.md.
 @prefix aeco: <https://w3id.org/aeco/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aeco:aeco-00457 schema:subjectOf aeco:model-00457 .
+
+aeco:model-00457 a schema:3DModel ;
+    schema:about aeco:aeco-00457 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00457.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00457.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00457.parts.json> ;
+    schema:caption "A steel-framed superstructure of two storeys, on its substructure."@en ;
+    schema:description "Six columns on a 6 m grid, girders and beams at two levels, a floor slab and a roof slab, and two concrete shear walls. The footings and the slab on grade below are the substructure."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
 
 aeco:aeco-00587 schema:subjectOf aeco:model-00587 .
 
@@ -17,6 +33,21 @@ aeco:model-00587 a schema:3DModel ;
     schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00587.svg> ;
     schema:caption "A slab on grade, cut away to show its layers."@en ;
     schema:description "Concrete 150 mm thick on a vapor retarder over a bed of compacted gravel. Each layer is set back so all three show."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00595 schema:subjectOf aeco:model-00595 .
+
+aeco:model-00595 a schema:3DModel ;
+    schema:about aeco:aeco-00595 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00595.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00595.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00595.parts.json> ;
+    schema:caption "A wood-framed exterior wall with a window, in ten parts."@en ;
+    schema:description "From outside to inside: lap siding, an air and water barrier, sheathing, a frame of plates and studs with insulation between them, a vapor retarder and gypsum board. Pull it apart to see each layer."@en ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
@@ -174,6 +205,21 @@ aeco:model-00788 a schema:3DModel ;
     dct:creator "Aecoware" ;
     dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:source "Made for the taxonomy from primitives by scripts/make_models.py. No outside model was used." ;
+    dct:created "2026-12-17"^^xsd:date .
+
+aeco:aeco-00810 schema:subjectOf aeco:model-00810 .
+
+aeco:model-00810 a schema:3DModel ;
+    schema:about aeco:aeco-00810 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-00810.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-00810.svg> ;
+    schema:associatedMedia <https://aecoware.github.io/aecxonomy/models/aeco-00810.parts.json> ;
+    schema:caption "A water closet with its tank, in seven parts."@en ;
+    schema:description "The bowl and pedestal, the seat, the tank with its lid and flush button, and inside the bowl the trapway and the water seal. Cut it in half to see how the water blocks the drain."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy in Blender 5.3.1 by scripts/blender/water_closet.py. No outside model was used." ;
     dct:created "2026-12-17"^^xsd:date .
 
 aeco:aeco-00813 schema:subjectOf aeco:model-00813 .

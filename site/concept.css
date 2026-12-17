@@ -128,6 +128,45 @@ figure.model { margin: 0; display: flex; flex-direction: column; gap: 8px; max-w
 .stage3d model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: var(--paper); }
 figure.model figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--stone-700); }
 figure.model .cred { color: var(--stone-600); }
+/* A model made of parts, drawn by model-parts.js: paper faces, ink lines and one accent for the part in hand. The
+   viewer reads these six colours, so its dark look is only another set of them. The page itself stays light. */
+figure.model.parts { --m-paper: #ffffff; --m-shade: #a8a49e; --m-ink: #121211; --m-accent: #c2410c; --m-section: #57534e; --m-ground: #ffffff; max-width: none; }
+figure.model.parts.dark { --m-paper: #3a3835; --m-shade: #161514; --m-ink: #f1f0ec; --m-accent: #fb923c; --m-section: #d6d3d1; --m-ground: #121211; }
+figure.model.parts .viewer3d { max-width: 40rem; }
+figure.model.parts .stage3d { background: var(--m-ground); }
+/* Open: the model on the left and a panel on the right with the tools and the parts, in one frame. */
+figure.model.parts.open .viewer3d { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; height: min(34rem, 72vh); border: 1px solid var(--ink); background: var(--paper); }
+figure.model.parts.open .stage3d { aspect-ratio: auto; border: 0; min-height: 0; }
+.stage3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage3d canvas:active { cursor: grabbing; }
+.stage3d .pointed { position: absolute; left: 12px; top: 12px; padding: 4px 8px; font: 500 13px var(--sans); background: var(--m-accent); color: var(--m-ground); pointer-events: none; }
+.panel3d { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--ink); font-size: 13px; }
+.panel3d h3 { margin: 0; padding: 12px 12px 8px; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone-600); }
+.tools3d { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 12px; border-bottom: 1px solid var(--ink); }
+.tools3d label { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.tools3d input { accent-color: var(--ink); margin: 0; }
+.tools3d .range { width: 100%; }
+.tools3d .range input { flex: 1; min-width: 0; }
+.panel3d .close3d { margin: 12px; flex: none; }
+.partlist { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--stone-300); }
+.partlist li { display: flex; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--stone-300); color: var(--ink); cursor: pointer; }
+.partlist li.on { box-shadow: inset 4px 0 0 var(--m-accent); background: var(--ground); }
+.partlist li.off > div { opacity: 0.45; }
+.partlist input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ink); }
+.partlist b { font-weight: 600; }
+.partlist .words { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone-600); }
+/* The note and the link to the concept show for the part that was clicked. Pointing only highlights, so the rows do not jump. */
+.partlist p, .partlist a { display: none; }
+.partlist li.open p { display: block; margin: 4px 0 0; color: var(--stone-700); }
+.partlist li.open a { display: inline-block; margin-top: 4px; }
+@media (max-width: 900px) {
+  figure.model.parts.open .viewer3d { grid-template-columns: minmax(0, 1fr); height: auto; }
+  figure.model.parts.open .stage3d { aspect-ratio: 1 / 1; }
+  .panel3d { border-left: 0; border-top: 1px solid var(--ink); }
+  .partlist { max-height: 20rem; }
+  .tools3d label { min-height: 44px; }
+  .partlist li { padding: 12px; }
+}
 
 /* ---- Examples: one card per outside work ---- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

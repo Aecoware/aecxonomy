@@ -27,6 +27,7 @@ import json
 import pathlib
 import re
 import shutil
+import struct
 import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -129,6 +130,27 @@ def concept_ttl(c, maps, related):
     return taxo.block(c) + ("\n\n" + "\n".join(lines) if lines else "")
 
 
+def read_parts(path, glb, code, cs):
+    """The description of a model made of parts (docs/adr/0004-model-parts.md), and what is wrong with it."""
+    if not path.exists():
+        return None, [f"src/models/{path.name} does not exist."]
+    doc, wrong = json.loads(path.read_text(encoding="utf-8")), []
+    if doc.get("concept") != code:
+        wrong.append(f"{path.name} is about {doc.get('concept')}, not {code}.")
+    ids = [p["id"] for p in doc["parts"]]
+    for p in doc["parts"]:
+        if not (p.get("label") and p.get("note") and len(p.get("move", [])) == 3):
+            wrong.append(f"the part {p['id']} needs a label, a note and a move.")
+        if p.get("concept") and (p["concept"] not in cs or cs[p["concept"]]["deprecated"]):
+            wrong.append(f"the part {p['id']} names {p['concept']}, which is not a concept in use.")
+    if glb.exists():
+        data = glb.read_bytes()
+        nodes = [n.get("name") for n in json.loads(data[20:20 + struct.unpack("<I", data[12:16])[0]])["nodes"]]
+        if sorted(nodes) != sorted(ids):
+            wrong.append(f"the nodes of {glb.name} are {sorted(nodes)} but {path.name} describes {sorted(ids)}.")
+    return doc, wrong
+
+
 def read_extras(cs):
     """The 3D models and the examples from the opt-in files, checked, and their graph for the export.
 
@@ -168,9 +190,14 @@ def read_extras(cs):
             problems.append(f"{iri}: the concept must point back with schema:subjectOf.")
         if code in models:
             problems.append(f"{iri}: {code} already has a model. One model per concept.")
+        parts_name, parts = text(m, SCHEMA.associatedMedia).rsplit("/", 1)[-1], None
+        if parts_name:
+            parts, wrong = read_parts(SRC / "models" / parts_name, SRC / "models" / name, code, cs)
+            problems += [f"{iri}: {w}" for w in wrong]
         if not problems:
             models[code] = {"iri": str(m), "file": name, "poster": poster_name, "caption": text(m, SCHEMA.caption), "description": text(m, SCHEMA.description),
-                            "creator": text(m, DCTERMS.creator), "licence": text(m, DCTERMS.license), "size": (SRC / "models" / name).stat().st_size}
+                            "creator": text(m, DCTERMS.creator), "licence": text(m, DCTERMS.license), "size": (SRC / "models" / name).stat().st_size,
+                            "parts": parts, "parts_file": parts_name}
             nodes.setdefault(code, []).append(m)
     for s_, e in sorted(g.subject_objects(SKOS.example)):
         iri = str(e).replace(taxo.NS, "aeco:")
@@ -264,7 +291,8 @@ def write_concept_pages(ctx, turtle, version, extras):
     models, examples, extras_ttl, _, _ = extras
     css = f"concept.css?v={hashlib.sha256((SITE / 'concept.css').read_bytes()).hexdigest()[:12]}"
     pages = concept_page.Pages(taxo.load(), ctx["maps"], ctx["related"], ctx["tag_defs"], turtle["ttl"], taxo.MAP_SOURCES, version,
-                               (SITE / "concept-template.html").read_text(encoding="utf-8"), css, models, examples, extras_ttl)
+                               (SITE / "concept-template.html").read_text(encoding="utf-8"), css, models, examples, extras_ttl,
+                               f"model-parts.js?v={hashlib.sha256((SITE / 'model-parts.js').read_bytes()).hexdigest()[:12]}")
     folder = SITE / concept_page.PAGES
     folder.mkdir(exist_ok=True)
     for old in list(folder.glob("*.html")) + list(folder.glob("*.ttl")) + list(folder.glob("*.jsonld")):
@@ -277,7 +305,7 @@ def write_concept_pages(ctx, turtle, version, extras):
     (SITE / "sitemap.xml").write_text(pages.sitemap(dt.date.today().isoformat()), encoding="utf-8")
     (SITE / "models").mkdir(exist_ok=True)
     for m in models.values():
-        for name in (m["file"], m["poster"]):
+        for name in (m["file"], m["poster"], m["parts_file"]):
             if name:
                 shutil.copyfile(SRC / "models" / name, SITE / "models" / name)
     return len(pages.cs)

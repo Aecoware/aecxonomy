@@ -53,12 +53,12 @@ def kv(rows):
 class Pages:
     """Everything the pages share. render(code) gives one page; sitemap() lists them."""
 
-    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None):
+    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None, viewer_href=""):
         self.cs = concepts  # taxo.load(): every concept, deprecated ones too, since a code never goes away
         self.maps, self.related, self.tag_defs, self.turtle = maps, related, tag_defs, turtle
         self.map_ns = {src: ns for src, (_, _, ns) in map_sources.items()}
         self.map_prefix = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
-        self.version, self.template, self.css_href = version, template, css_href
+        self.version, self.template, self.css_href, self.viewer_href = version, template, css_href, viewer_href
         self.models, self.examples, self.extras_ttl = models or {}, examples or {}, extras_ttl or {}
         self.children = {}
         for code, c in sorted(concepts.items()):
@@ -169,6 +169,10 @@ class Pages:
         size = f"{max(1, round(m['size'] / 1024))} KB"
         still = (f'<img src="../models/{esc(m["poster"])}" alt="{esc(m["caption"])}" width="600" height="400">' if m["poster"]
                  else f'<span class="note">{esc(m["caption"])}</span>')
+        credit = (f'<span class="cred">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · '
+                  f'<a href="../models/{esc(m["file"])}" download>Download GLB</a></span>')
+        if m.get("parts"):
+            return self.parts_viewer(m, still, size, credit)
         return f"""<figure class="model" id="model" data-src="../models/{esc(m["file"])}" data-alt="{esc(m["description"] or m["caption"])}">
   <div class="stage3d">
     {still}
@@ -176,8 +180,43 @@ class Pages:
   </div>
   <figcaption>
     <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 290 KB load.</span></span>
-    <span class="cred">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · <a href="../models/{esc(m["file"])}" download>Download GLB</a></span>
+    {credit}
   </figcaption>
+</figure>"""
+
+    def parts_viewer(self, m, still, size, credit):
+        """A model made of named parts: the drawing, and the panel the viewer shows beside the model once it is open, with
+        the tools and the list of parts. The list is in the page's HTML, so tools that read the page find the parts."""
+        d = m["parts"]
+        rows = []
+        for p in d["parts"]:
+            words = " · ".join(esc(v) for v in p["params"].values())
+            link = (f'<a href="{p["concept"]}.html">{esc(self.label(p["concept"]))}</a>' if p["concept"] else "")
+            rows.append(f'<li data-part="{esc(p["id"])}"><input type="checkbox" checked aria-label="Show {esc(p["label"])}">'
+                        f'<div><b>{esc(p["label"])}</b>{f"""<span class="words">{words}</span>""" if words else ""}<p>{esc(p["note"])}</p>{link}</div></li>')
+        data = json.dumps({"cut": d.get("cut"), "parts": [{"id": p["id"], "label": p["label"], "move": p["move"]} for p in d["parts"]]}, ensure_ascii=False).replace("</", "<\\/")
+        return f"""<figure class="model parts" id="model" data-src="../models/{esc(m["file"])}" data-viewer="../{esc(self.viewer_href)}" data-alt="{esc(m["description"] or m["caption"])}">
+  <div class="viewer3d">
+    <div class="stage3d">
+      {still}
+      <button type="button" class="btn small open3d">Open in 3D</button>
+    </div>
+    <div class="panel3d" hidden>
+      <div class="tools3d">
+        <label class="range">Pull apart <input type="range" class="pull" min="0" max="100" value="0"></label>
+        <label><input type="checkbox" class="cut"> Cut in half</label>
+        <label><input type="checkbox" class="dark"> Dark</label>
+      </div>
+      <h3>Parts ({len(rows)})</h3>
+      <ul class="partlist">{"".join(rows)}</ul>
+      <button type="button" class="btn outline small close3d">Back to the drawing</button>
+    </div>
+  </div>
+  <figcaption>
+    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 180 KB load, and the viewer lists the {len(rows)} parts.</span></span>
+    {credit}
+  </figcaption>
+  <script type="application/json" class="partdata">{data}</script>
 </figure>"""
 
     def examples_block(self, c):
