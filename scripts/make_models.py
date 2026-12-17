@@ -987,7 +987,7 @@ def m_water_closet(m):
     m.part("seat", "Seat", "A ring on the rim of the bowl, hinged at the back.", move=(0, 0.25, 0), role="cover")
     m.part("tank", "Tank", "It stores the water for one flush above the bowl, so that gravity can release it fast.", move=(0, 0, -0.2), role="shell")
     m.part("tank-lid", "Tank lid", "It closes the tank and carries the flush button.", move=(0, 0.3, -0.2), role="cover")
-    m.part("button", "Flush button", "It opens the flush valve at the bottom of the tank.", concept="aeco-00814", move=(0, 0.42, -0.2), role="control")
+    m.part("button", "Flush button", "It opens the flush valve at the bottom of the tank.", move=(0, 0.42, -0.2), role="control")
     m.part("trapway", "Trapway", "The bent passage from the bowl to the drain. It rises over a weir before it drops to the floor outlet.",
            move=(0, 0, 0), role="passage")
     m.part("water", "Water seal", "Water that stays in the bowl and the first bend, up to the weir. It keeps sewer gas out of the room.",

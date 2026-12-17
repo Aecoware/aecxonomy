@@ -77,7 +77,7 @@
    "id": "button",
    "label": "Flush button",
    "note": "It opens the flush valve at the bottom of the tank.",
-   "concept": "aeco-00814",
+   "concept": null,
    "params": {
     "role": "control"
    },
