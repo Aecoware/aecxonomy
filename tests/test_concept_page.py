@@ -1,0 +1,141 @@
+"""The concept pages, site/c/<code>.html: what the build writes, and the pages used the way a person uses them."""
+import re
+
+import pytest
+from playwright.sync_api import expect
+from rdflib import Graph, Literal, Namespace
+from rdflib.namespace import SKOS
+
+from conftest import ROOT
+from explorer import expect_loaded
+
+SCHEMA = Namespace("https://schema.org/")
+AECO = Namespace("https://w3id.org/aeco/")
+LIVE = "https://aecoware.github.io/aecxonomy/"
+VIEWER_REQUEST = "**/@google/model-viewer@*"
+
+
+def extras():
+    """The codes with a 3D model and the codes with examples, read from the opt-in files in src/."""
+    g = Graph()
+    for p in [ROOT / "src" / "models.ttl"] + sorted((ROOT / "src" / "examples").glob("*.ttl")):
+        if p.exists():
+            g.parse(p, format="turtle")
+    modelled = {str(g.value(m, SCHEMA.about)).rsplit("/", 1)[1] for m in g.subjects(None, SCHEMA["3DModel"])}
+    exampled = {str(s).rsplit("/", 1)[1] for s in g.subjects(SKOS.example, None)}
+    return modelled, exampled
+
+
+def test_every_concept_has_a_page_that_holds_its_label_definition_and_path(site, taxonomy):
+    for code, c in taxonomy.items():
+        html = (site / "c" / f"{code}.html").read_text(encoding="utf-8")
+        assert f"<h1>{c['label']}</h1>" in html.replace("&#x27;", "'").replace("&quot;", '"'), code
+        assert c["definition"].replace("'", "&#x27;") in html, code
+        assert f'<link rel="canonical" href="{LIVE}c/{code}.html">' in html, code
+        if c["parent"]:
+            assert f'href="{c["parent"]}.html"' in html, code
+
+
+def test_every_concept_has_a_turtle_file_and_a_jsonld_file_that_the_page_points_at(site, taxonomy):
+    for code, c in taxonomy.items():
+        html = (site / "c" / f"{code}.html").read_text(encoding="utf-8")
+        assert f'<link rel="alternate" type="text/turtle" href="{code}.ttl"' in html, code
+        assert f'<link rel="alternate" type="application/ld+json" href="{code}.jsonld"' in html, code
+        assert html.count('<script type="application/ld+json">') == 2, code
+        ttl = Graph().parse(site / "c" / f"{code}.ttl", format="turtle")
+        assert (AECO[code], SKOS.notation, Literal(code)) in ttl, code
+        assert (AECO[code], SKOS.prefLabel, Literal(c["label"], lang="en-US")) in ttl, code
+    code = sorted(taxonomy)[0]
+    jsonld = Graph().parse(site / "c" / f"{code}.jsonld", format="json-ld")
+    assert (AECO[code], SKOS.definition, Literal(taxonomy[code]["definition"], lang="en")) in jsonld
+
+
+def test_the_sitemap_lists_the_explorer_and_every_page(site, taxonomy):
+    xml = (site / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>(.*?)</loc>", xml)
+    assert locs[0] == LIVE
+    assert set(locs[1:]) == {f"{LIVE}c/{code}.html" for code in taxonomy}
+
+
+def test_only_a_page_with_a_model_names_the_viewer_and_the_model_file_is_copied(site, taxonomy):
+    modelled, exampled = extras()
+    assert modelled, "src/models.ttl should hold at least one model"
+    for code in taxonomy:
+        html = (site / "c" / f"{code}.html").read_text(encoding="utf-8")
+        assert ('id="model"' in html) == (code in modelled), code
+        assert ("Examples (" in html) == (code in exampled), code
+        assert ("No examples yet" in html) == (code not in exampled), code
+    for src in re.findall(r'data-src="\.\./models/([^"]+)"', "".join((site / "c" / f"{c}.html").read_text(encoding="utf-8") for c in modelled)):
+        assert (site / "models" / src).exists(), src
+
+
+def test_the_examples_export_holds_every_model_and_example(site):
+    g = Graph().parse(site / "aeco-examples.ttl", format="turtle")
+    modelled, exampled = extras()
+    assert {str(g.value(m, SCHEMA.about)).rsplit("/", 1)[1] for m in g.subjects(None, SCHEMA["3DModel"])} == modelled
+    assert {str(s).rsplit("/", 1)[1] for s in g.subjects(SKOS.example, None)} == exampled
+
+
+def test_the_viewer_loads_only_when_open_in_3d_is_pressed(page, taxonomy):
+    code = sorted(extras()[0])[0]
+    asked = []
+    page.on("request", lambda r: asked.append(r.url) if "model-viewer" in r.url or r.url.endswith(".glb") else None)
+    page.goto(f"/c/{code}.html")
+    expect(page.get_by_role("heading", level=1)).to_have_text(taxonomy[code]["label"])
+    expect(page.locator("#model img")).to_be_visible()
+    assert asked == []
+    page.get_by_role("button", name="Open in 3D").click()
+    # The viewer's own fetch of the model comes whenever the viewer is ready for it, so it is not waited for here.
+    expect(page.locator("model-viewer")).to_be_visible(timeout=30000)
+    assert any("model-viewer" in u for u in asked)
+    assert page.locator("model-viewer").get_attribute("src").endswith(".glb")
+    page.get_by_role("button", name="Back to the drawing").click()
+    expect(page.locator("#model img")).to_be_visible()
+    expect(page.locator("model-viewer")).to_have_count(0)
+
+
+def test_a_concept_without_a_model_or_examples_says_so_and_offers_to_take_one(page, taxonomy):
+    modelled, exampled = extras()
+    code = sorted(set(taxonomy) - modelled - exampled)[0]
+    page.goto(f"/c/{code}.html")
+    expect(page.locator("#model")).to_have_count(0)
+    expect(page.locator("#examples")).to_contain_text("No examples yet")
+    suggest = page.locator("#examples").get_by_role("link", name="Suggest one")
+    assert code in suggest.get_attribute("href")
+
+
+def test_the_data_tabs_switch_and_the_copy_button_copies(page, taxonomy):
+    code = sorted(taxonomy)[0]
+    page.goto(f"/c/{code}.html")
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    expect(page.locator("pre[data-k=ttl]")).to_be_visible()
+    page.get_by_role("tab", name="JSON-LD").click()
+    expect(page.locator("pre[data-k=ttl]")).to_be_hidden()
+    expect(page.locator("pre[data-k=jsonld]")).to_contain_text('"skos:prefLabel"')
+    page.get_by_role("button", name="Copy IRI").click()
+    expect(page.get_by_role("button", name="Copied")).to_be_visible()
+    assert page.evaluate("navigator.clipboard.readText()") == f"https://w3id.org/aeco/{code}"
+
+
+def test_the_page_links_into_the_map_and_the_map_links_back_to_the_page(page, taxonomy):
+    code = sorted(extras()[0])[0]
+    page.goto(f"/c/{code}.html")
+    page.get_by_role("link", name="Open in the map").first.click()
+    expect_loaded(page, taxonomy)
+    panel = page.locator("#panel")
+    expect(panel.get_by_role("heading", level=2)).to_have_text(taxonomy[code]["label"])
+    link = panel.get_by_role("link", name="Page")
+    assert link.get_attribute("href") == f"c/{code}.html"
+    link.click()
+    expect(page.get_by_role("heading", level=1)).to_have_text(taxonomy[code]["label"])
+
+
+def test_the_search_box_on_a_page_opens_the_explorer_with_the_results(page, taxonomy):
+    code = sorted(extras()[0])[0]
+    page.goto(f"/c/{code}.html")
+    box = page.get_by_role("searchbox")
+    box.fill(taxonomy[code]["label"])
+    box.press("Enter")
+    expect_loaded(page, taxonomy)
+    expect(page.get_by_role("option").filter(has_text=code)).to_be_visible()
+    assert "q=" not in page.url

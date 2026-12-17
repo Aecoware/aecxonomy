@@ -1,0 +1,22 @@
+# 3D models of physical concepts. Opt-in, beside the core tree, like the mappings: the core tree, the codes and the
+# shapes do not depend on this file. One entry per model. The model file sits in src/models/ under the name at the end
+# of its contentUrl; the build copies it to site/models/. The poster is a still picture of the same thing, shown until
+# someone opens the viewer. See docs/adr/0003-concept-page.md and NOTICE.md.
+@prefix aeco: <https://w3id.org/aeco/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aeco:aeco-01008 schema:subjectOf aeco:model-01008 .
+
+aeco:model-01008 a schema:3DModel ;
+    schema:about aeco:aeco-01008 ;
+    schema:contentUrl <https://aecoware.github.io/aecxonomy/models/aeco-01008.glb> ;
+    schema:encodingFormat "model/gltf-binary" ;
+    schema:thumbnailUrl <https://aecoware.github.io/aecxonomy/models/aeco-01008.svg> ;
+    schema:caption "A generic steel wide-flange beam, 3 m long."@en ;
+    schema:description "A steel I-beam with two flanges and a web, like a W16x36, made from three boxes. Turn it to see the section."@en ;
+    dct:creator "Aecoware" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source "Made for the taxonomy from primitives. No outside model was used." ;
+    dct:created "2026-12-16"^^xsd:date .

@@ -12,6 +12,7 @@ This repository contains the Aecoware Open Taxonomy, made by Aecoware (https://a
 | Part | Licence |
 |---|---|
 | Taxonomy content: `src/`, documentation | CC BY 4.0, see `LICENSE` |
+| 3D models: `src/models/` | CC BY 4.0, each credited in `src/models.ttl` and below |
 | Code: `scripts/`, `site/` | Apache License 2.0, see `LICENSES/Apache-2.0.txt` |
 
 If you share or adapt the taxonomy, you must credit it. Use this line or one with the same information:
@@ -97,6 +98,18 @@ The taxonomy links to the standards below. A link holds only an identifier, a co
 ## Standard sets
 
 Some concepts carry a tag that names a US family of contract documents, codes or regulations: AIA contract documents, ConsensusDocs, DBIA, EJCDC, ICC International Codes, NFPA codes, OSHA 29 CFR 1926 and the ADA Standards. The tag only says that the concept is used under that set. We reproduce no text from these documents. The names belong to their owners.
+
+## 3D models
+
+`src/models.ttl` lists a 3D model for some physical concepts, with the model files in `src/models/`. Each entry names who made the model and its licence, and the concept page shows the same credit under the viewer.
+
+- **Beam (`aeco-01008`)**: a generic steel wide-flange beam, made by Aecoware from primitives for the taxonomy. No outside model was used. CC BY 4.0.
+
+The concept pages show a model with `<model-viewer>` (Apache License 2.0, Copyright 2019 Google LLC), loaded from jsDelivr only when someone opens the viewer. It is not redistributed.
+
+## Examples
+
+`src/examples/` links some concepts to outside works that show them: contract forms, guide specifications, reference books, photographs. An example is a link with the title of the work, who made it and its terms. We reproduce none of the works. The names of their publishers (the American Institute of Architects, the Engineers Joint Contract Documents Committee, the US General Services Administration, the Whole Building Design Guide, the American Institute of Steel Construction, Wikimedia Commons and others) identify the sources only; none of them endorses this taxonomy.
 
 ## Classification systems we do not use
 

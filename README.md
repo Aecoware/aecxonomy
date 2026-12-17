@@ -93,17 +93,21 @@ src/
   related.ttl                related links between concepts
   mappings-<source>.ttl      opt-in links to outside standards
   mappings-<source>.tsv      the same links as tables, for review
+  models.ttl, models/        opt-in 3D models of physical concepts, with their files
+  examples/<code>.ttl        opt-in examples: links to outside works that show a concept
 scripts/
   shapes.ttl                 the SHACL shapes
   field-words.tsv            field words and the concepts each one must find
   taxo.py                    the checks, and maintainer tools
-  build_site.py              builds the explorer and the merged data files
+  build_site.py              builds the explorer, the concept pages and the merged data files
+  concept_page.py            renders one concept page
 site/
   template.html              the explorer source
+  concept-template.html      the concept page source, with concept.css
 tests/                       tests of the build and the explorer
 ```
 
-`scripts/build_site.py` writes `site/index.html` (the explorer) and the two files it loads, `site/explorer-data.json` and `site/explorer-turtle.json`. It also writes `site/aeco.ttl` and `site/aeco.jsonld` (the core taxonomy in one file) and `site/aeco-mappings.ttl` (all mappings to outside standards). GitHub Actions builds and publishes them on every change to `main`.
+`scripts/build_site.py` writes `site/index.html` (the explorer) and the two files it loads, `site/explorer-data.json` and `site/explorer-turtle.json`, and three files for each concept in `site/c/`: a page such as `site/c/aeco-01008.html`, and the same concept as `aeco-01008.ttl` and `aeco-01008.jsonld` for tools and agents, with a sitemap of the pages. It also writes `site/aeco.ttl` and `site/aeco.jsonld` (the core taxonomy in one file), `site/aeco-mappings.ttl` (all mappings to outside standards) and `site/aeco-examples.ttl` (the 3D models and the examples). GitHub Actions builds and publishes them on every change to `main`.
 
 ## The explorer
 
@@ -113,6 +117,8 @@ tests/                       tests of the build and the explorer
 - **Kinds** (draft): six kinds of thing aligned to the IFC kernel: Actor, Physical object, Resource, Process, Control and Property. Work results and Phases sit under two kinds. The kinds exist only in the explorer so far. The Turtle and SPARQL it shows for a kind are a proposal, not published data.
 - **Kipling 5W1H**: each concept under every 5W1H tag it carries.
 - **Standards**: each concept under every outside standard it links to, plus the concepts with no link yet.
+
+Every concept also has its own page, such as [c/aeco-01008.html](https://aecoware.github.io/aecxonomy/c/aeco-01008.html): a reference entry with the definition, the labels, the concepts around it, the links to outside standards and the data, and, for a physical thing, a 3D model that loads on request. The side panel's Page link opens it, and its Open in the map button comes back.
 
 ## Use it
 

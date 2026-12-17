@@ -1,0 +1,39 @@
+# Examples for Owner-contractor agreement (aeco-00140). Links to outside works, not copies. See src/examples/README.md.
+# ConsensusDocs 200 is the third common US form, but the ConsensusDocs terms of use forbid linking to its site.
+@prefix aeco: <https://w3id.org/aeco/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aeco:aeco-00140 skos:example aeco:example-00140-1 , aeco:example-00140-2 , aeco:example-00140-3 .
+
+aeco:example-00140-1 a schema:CreativeWork ;
+    schema:about aeco:aeco-00140 ;
+    schema:name "AIA A101-2017, Standard Form of Agreement Between Owner and Contractor, stipulated sum"@en ;
+    dct:type "Contract form"@en ;
+    dct:publisher "American Institute of Architects" ;
+    schema:url <https://www.aiacontracts.com/contract-documents/> ;
+    dct:rights "Copyright AIA. Linked, not reproduced. A sample is on the AIA site."@en ;
+    schema:description "The most used US form of this agreement, with A201 as its general conditions."@en ;
+    dct:date "2026-12-16"^^xsd:date .
+
+aeco:example-00140-2 a schema:CreativeWork ;
+    schema:about aeco:aeco-00140 ;
+    schema:name "EJCDC C-520, Agreement Between Owner and Contractor, stipulated price"@en ;
+    dct:type "Contract form"@en ;
+    dct:publisher "Engineers Joint Contract Documents Committee" ;
+    schema:url <https://www.ejcdc.org/> ;
+    dct:rights "Copyright EJCDC. Linked, not reproduced."@en ;
+    schema:description "The engineering and infrastructure version."@en ;
+    dct:date "2026-12-16"^^xsd:date .
+
+aeco:example-00140-3 a schema:CreativeWork ;
+    schema:about aeco:aeco-00140 ;
+    schema:name "Standard Form 1442, Solicitation, Offer and Award (Construction, Alteration, or Repair)"@en ;
+    dct:type "Government form"@en ;
+    dct:publisher "US General Services Administration" ;
+    schema:url <https://www.gsa.gov/forms-library/solicitation-offer-and-award-construction-alteration-or-repair> ;
+    dct:license <https://www.usa.gov/government-copyright> ;
+    schema:description "How the US federal government awards a construction contract. The signed form becomes the agreement."@en ;
+    dct:date "2026-12-16"^^xsd:date .

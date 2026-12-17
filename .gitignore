@@ -5,6 +5,10 @@ site/aeco.jsonld
 site/aeco-mappings.ttl
 site/explorer-data.json
 site/explorer-turtle.json
+site/c/
+site/models/
+site/sitemap.xml
+site/aeco-examples.ttl
 
 __pycache__/
 .pytest_cache/

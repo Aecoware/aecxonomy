@@ -37,6 +37,14 @@ _Avoid_: Standard (on its own), linked standard
 A family of contracts, codes or regulations that a concept applies under, for example AIA, OSHA 1926 or NFPA.
 _Avoid_: Standard, regime
 
+**3D model**:
+An optional glTF file that shows a physical concept, listed in `src/models.ttl` with the file in `src/models/`. Shown on the concept page in a viewer that loads only on request.
+_Avoid_: Object, asset, BIM object
+
+**Example**:
+An outside work that shows a concept, linked from its page with its title, maker and terms, never copied. Listed in `src/examples/`, at most five per concept.
+_Avoid_: Sample, reference, resource
+
 ### The explorer
 
 **Grouping**:
@@ -68,5 +76,9 @@ A 5W1H tag or an outside standard that narrows which concepts the explorer shows
 _Avoid_: Facet
 
 **Concept page**:
-The page of one concept, at the address its IRI resolves to in a browser.
+The page of one concept, `site/c/<code>.html`, at the address its IRI resolves to in a browser. A reference entry: the article on the left, the rail of facts on the right.
 _Avoid_: Panel, detail view
+
+**Rail**:
+The column on the right of a concept page: the contents list, the 5W1H tags and the facts. It stays in view as the article scrolls.
+_Avoid_: Sidebar, aside

@@ -1,0 +1,23 @@
+/* Option D, where it sits: the map strip first, then the text beside the world, then the family in columns. */
+main.sits { display: flex; flex-direction: column; gap: 48px; padding-block: 24px 64px; }
+.mapsec { display: flex; flex-direction: column; gap: 12px; }
+.mapsec .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+.mapsec .path { font-size: 13px; }
+.linkish { margin-left: auto; font-size: 13px; }
+.stripwrap { overflow-x: auto; }
+svg.strip { display: block; width: 100%; height: auto; background: var(--paper); border: 1px solid var(--ink); }
+main.sits .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+main.sits .text { display: flex; flex-direction: column; gap: 24px; }
+main.sits h1 { font-size: var(--h1); line-height: 1.03; letter-spacing: -0.02em; }
+main.sits .def { font-size: 19px; }
+main.sits .world { display: flex; flex-direction: column; gap: 24px; padding: 24px; background: var(--paper); border: 1px solid var(--ink); }
+main.sits .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 48px; }
+main.sits > .sec, main.sits .three .sec { padding-top: 24px; border-top: 1px solid var(--ink); }
+main.sits .three .sec { border-top: 1px solid var(--ink); }
+main.sits .world .sec { border: 0; padding-top: 0; }
+@media (max-width: 900px) {
+  main.sits { gap: 32px; padding-block: 16px 48px; }
+  main.sits .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  /* On a phone the strip keeps its size and scrolls sideways, so its labels stay readable. */
+  svg.strip { min-width: 900px; }
+}

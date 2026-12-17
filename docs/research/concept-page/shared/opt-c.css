@@ -1,0 +1,27 @@
+/* Option C, picture first: a hero on paper with the viewer or a shelf of specimens, then bands of content. */
+.hero { background: var(--paper); border-bottom: 1px solid var(--ink); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 64px; }
+.hero.type .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 96px 64px; }
+.hero .words { display: flex; flex-direction: column; gap: 16px; }
+.hero h1 { font-size: var(--h1); line-height: 1.03; letter-spacing: -0.02em; }
+.hero .def { font-size: 19px; }
+.hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hero figure.model.hero { margin: 0; }
+.hero .stage3d { aspect-ratio: 7 / 5; }
+.hero-shelf { display: flex; flex-direction: column; gap: 16px; }
+.hero-shelf .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero-shelf .sheet { height: 128px; }
+main.bands { display: flex; flex-direction: column; gap: 0; padding-block: 0 64px; max-width: none; padding-left: 0; padding-right: 0; }
+.band { padding-block: 48px; border-bottom: 1px solid var(--stone-300); }
+.band > * { max-width: 80rem; margin-left: auto; margin-right: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band h2 { margin: 0 0 24px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; }
+.band .sec h3 { margin-bottom: 12px; }
+.three { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 48px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 48px; }
+.band .examples h3 { font-family: var(--serif); font-size: 24px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin-bottom: 24px; }
+@media (max-width: 900px) {
+  .hero .wrap, .hero.type .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
+  .hero-shelf .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .band { padding-block: 32px; }
+  .band h2 { font-size: 20px; }
+}

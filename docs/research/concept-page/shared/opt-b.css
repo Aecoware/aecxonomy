@@ -1,0 +1,20 @@
+/* Option B, an entry with a sidebar: the article on the left, a sticky rail of facts on the right. */
+main.entry { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; padding-block: 48px 64px; }
+main.entry article { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+main.entry h1 { font-size: var(--h1); line-height: 1.03; letter-spacing: -0.02em; }
+main.entry .def { font-size: 19px; }
+main.entry figure.model { max-width: 40rem; }
+main.entry .family { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.rail { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 24px; padding: 24px; background: var(--paper); border: 1px solid var(--ink); }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li + li { margin-top: 4px; }
+.toc a { display: inline-block; padding-block: 4px; text-decoration: none; color: var(--stone-700); }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+.rail .kv { grid-template-columns: 96px minmax(0, 1fr); font-size: 13px; }
+.rail .iri { font-size: 12px; }
+.mapbtn2 { align-self: stretch; }
+@media (max-width: 900px) {
+  main.entry { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 48px; }
+  .rail { position: static; }
+  .rail .sec:first-child { display: none; }
+}
