@@ -154,10 +154,10 @@ figure.model.parts.open .stage3d { aspect-ratio: auto; border: 0; min-height: 0;
 .partlist input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ink); }
 .partlist b { font-weight: 600; }
 .partlist .words { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--stone-600); }
-/* The note and the link to the concept show for the part in hand. */
+/* The note and the link to the concept show for the part that was clicked. Pointing only highlights, so the rows do not jump. */
 .partlist p, .partlist a { display: none; }
-.partlist li.on p { display: block; margin: 4px 0 0; color: var(--stone-700); }
-.partlist li.on a { display: inline-block; margin-top: 4px; }
+.partlist li.open p { display: block; margin: 4px 0 0; color: var(--stone-700); }
+.partlist li.open a { display: inline-block; margin-top: 4px; }
 @media (max-width: 900px) {
   figure.model.parts.open .viewer3d { grid-template-columns: minmax(0, 1fr); height: auto; }
   figure.model.parts.open .stage3d { aspect-ratio: 1 / 1; }
