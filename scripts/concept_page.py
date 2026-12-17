@@ -185,34 +185,37 @@ class Pages:
 </figure>"""
 
     def parts_viewer(self, m, still, size, credit):
-        """A model made of named parts: the drawing, the tools the viewer uses once it is open, and the list of parts.
-        The list is plain HTML, so the page says what the thing is made of before any script runs."""
+        """A model made of named parts: the drawing, and the panel the viewer shows beside the model once it is open, with
+        the tools and the list of parts. The list is in the page's HTML, so tools that read the page find the parts."""
         d = m["parts"]
         rows = []
         for p in d["parts"]:
             words = " · ".join(esc(v) for v in p["params"].values())
             link = (f'<a href="{p["concept"]}.html">{esc(self.label(p["concept"]))}</a>' if p["concept"] else "")
-            rows.append(f'<li data-part="{esc(p["id"])}"><input type="checkbox" checked hidden aria-label="Show {esc(p["label"])}">'
+            rows.append(f'<li data-part="{esc(p["id"])}"><input type="checkbox" checked aria-label="Show {esc(p["label"])}">'
                         f'<div><b>{esc(p["label"])}</b>{f"""<span class="words">{words}</span>""" if words else ""}<p>{esc(p["note"])}</p>{link}</div></li>')
         data = json.dumps({"cut": d.get("cut"), "parts": [{"id": p["id"], "label": p["label"], "move": p["move"]} for p in d["parts"]]}, ensure_ascii=False).replace("</", "<\\/")
         return f"""<figure class="model parts" id="model" data-src="../models/{esc(m["file"])}" data-viewer="../{esc(self.viewer_href)}" data-alt="{esc(m["description"] or m["caption"])}">
-  <div class="stage3d">
-    {still}
-    <button type="button" class="btn small open3d">Open in 3D</button>
-  </div>
-  <div class="tools3d" hidden>
-    <label class="range">Pull apart <input type="range" class="pull" min="0" max="100" value="0"></label>
-    <label><input type="checkbox" class="cut"> Cut in half</label>
-    <label><input type="checkbox" class="dark"> Dark</label>
-    <button type="button" class="btn outline small close3d">Back to the drawing</button>
+  <div class="viewer3d">
+    <div class="stage3d">
+      {still}
+      <button type="button" class="btn small open3d">Open in 3D</button>
+    </div>
+    <div class="panel3d" hidden>
+      <div class="tools3d">
+        <label class="range">Pull apart <input type="range" class="pull" min="0" max="100" value="0"></label>
+        <label><input type="checkbox" class="cut"> Cut in half</label>
+        <label><input type="checkbox" class="dark"> Dark</label>
+      </div>
+      <h3>Parts ({len(rows)})</h3>
+      <ul class="partlist">{"".join(rows)}</ul>
+      <button type="button" class="btn outline small close3d">Back to the drawing</button>
+    </div>
   </div>
   <figcaption>
-    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 180 KB load.</span></span>
+    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 180 KB load, and the viewer lists the {len(rows)} parts.</span></span>
     {credit}
   </figcaption>
-  <div class="sec partsec"><h3>Parts ({len(rows)})</h3>
-  <ul class="partlist">{"".join(rows)}</ul>
-  <p class="note">Open the model, then point at a part or at its row. The words beside a name say where the part sits and what it does; they describe this model and are not concepts of the taxonomy.</p></div>
   <script type="application/json" class="partdata">{data}</script>
 </figure>"""
 
