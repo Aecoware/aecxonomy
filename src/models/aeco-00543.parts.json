@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00543",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "stair",
+   "protection",
+   "opening",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "enclosure",
+   "label": "Enclosure",
+   "note": "Fire-rated walls round the stair. They keep fire and smoke out for long enough that everyone can walk down.",
+   "concept": "aeco-01017",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "flights",
+   "label": "Flights",
+   "note": "The runs of steps, two to each storey.",
+   "concept": "aeco-01019",
+   "params": {
+    "role": "stair"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "landings",
+   "label": "Landings",
+   "note": "Level platforms at each floor and halfway between, where the stair turns.",
+   "concept": "aeco-01020",
+   "params": {
+    "role": "stair"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "handrails",
+   "label": "Handrails",
+   "note": "A rail on each flight, continuous round the turns, so that a hand never has to let go.",
+   "concept": "aeco-01021",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.5,
+    1.5
+   ]
+  },
+  {
+   "id": "fire-doors",
+   "label": "Fire doors",
+   "note": "A door at each floor that closes by itself and latches. A stair is only safe while its doors are shut.",
+   "concept": "aeco-00603",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "exit-door",
+   "label": "Exit discharge door",
+   "note": "The door at the bottom that opens to the outside, in the direction people are moving.",
+   "concept": "aeco-00598",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floors",
+   "label": "Floors",
+   "note": "The floors the stair serves, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

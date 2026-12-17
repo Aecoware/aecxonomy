@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00519",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "generation",
+   "support",
+   "collection",
+   "conversion",
+   "access",
+   "boundary"
+  ]
+ },
+ "parts": [
+  {
+   "id": "module-rows",
+   "label": "Module rows",
+   "note": "Long tables of photovoltaic modules, tilted to the sun and spaced so that one row does not shade the next.",
+   "concept": null,
+   "params": {
+    "role": "generation"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "Steel posts driven into the ground. They carry the tables.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "collector-cables",
+   "label": "Collector cables",
+   "note": "Buried cables from the end of each row to the inverter station.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "inverter-station",
+   "label": "Inverter station",
+   "note": "A cabinet where the direct current of the modules is turned into alternating current.",
+   "concept": null,
+   "params": {
+    "role": "conversion"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "transformer",
+   "label": "Transformer",
+   "note": "It raises the voltage so the power can travel along the grid with little loss.",
+   "concept": "aeco-00825",
+   "params": {
+    "role": "conversion"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "access-road",
+   "label": "Access road",
+   "note": "A gravel track for building the farm and for maintenance.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fence",
+   "label": "Fence",
+   "note": "It keeps people and animals away from live equipment.",
+   "concept": "aeco-00658",
+   "params": {
+    "role": "boundary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

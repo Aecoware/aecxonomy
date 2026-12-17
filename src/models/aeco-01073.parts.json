@@ -1,0 +1,106 @@
+{
+ "concept": "aeco-01073",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "structure",
+   "enclosure",
+   "fit-out",
+   "services",
+   "circulation"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "substructure",
+   "label": "Substructure",
+   "note": "Footings and a slab on grade. They carry the building on the ground.",
+   "concept": "aeco-00456",
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -2.5,
+    0.0
+   ]
+  },
+  {
+   "id": "superstructure",
+   "label": "Superstructure",
+   "note": "Columns, beams and floor slabs. They carry every load down to the substructure.",
+   "concept": "aeco-00457",
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "envelope",
+   "label": "Building envelope",
+   "note": "Walls, windows and the roof covering. They separate inside from outside.",
+   "concept": "aeco-00458",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    4.5
+   ]
+  },
+  {
+   "id": "interior-construction",
+   "label": "Interior construction",
+   "note": "Partitions, doors, ceilings and finishes. They make the rooms.",
+   "concept": "aeco-00459",
+   "params": {
+    "role": "fit-out"
+   },
+   "move": [
+    -6.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "services",
+   "label": "Building services",
+   "note": "A rooftop unit, a duct riser and pipes: the plumbing, HVAC, fire protection, electrical and communications systems.",
+   "concept": "aeco-00462",
+   "params": {
+    "role": "services"
+   },
+   "move": [
+    0.0,
+    3.5,
+    0.0
+   ]
+  },
+  {
+   "id": "vertical-transportation",
+   "label": "Vertical transportation",
+   "note": "A stair and an elevator in the opening through the floors.",
+   "concept": "aeco-00460",
+   "params": {
+    "role": "circulation"
+   },
+   "move": [
+    6.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

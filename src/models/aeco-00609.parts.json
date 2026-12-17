@@ -1,0 +1,151 @@
+{
+ "concept": "aeco-00609",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "load",
+   "balance",
+   "suspension",
+   "drive",
+   "guide",
+   "access",
+   "safety",
+   "control",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "car",
+   "label": "Car",
+   "note": "The cabin that carries people. It hangs from the hoist ropes and runs on the guide rails.",
+   "concept": null,
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.7
+   ]
+  },
+  {
+   "id": "counterweight",
+   "label": "Counterweight",
+   "note": "A stack of weights that balances the car and about half of its load, so the motor lifts only the difference.",
+   "concept": null,
+   "params": {
+    "role": "balance"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "hoist-ropes",
+   "label": "Hoist ropes",
+   "note": "Steel ropes from the car, over the sheave of the machine, down to the counterweight.",
+   "concept": null,
+   "params": {
+    "role": "suspension"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "machine",
+   "label": "Traction machine",
+   "note": "A motor that turns a grooved sheave. Friction between the sheave and the ropes moves the car.",
+   "concept": null,
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "guide-rails",
+   "label": "Guide rails",
+   "note": "Steel T-sections fixed to the hoistway walls. They keep the car and the counterweight on a straight path.",
+   "concept": null,
+   "params": {
+    "role": "guide"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "landing-doors",
+   "label": "Landing doors",
+   "note": "Sliding doors at each floor. They open only when the car stands behind them.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "buffers",
+   "label": "Buffers",
+   "note": "Springs or oil cylinders in the pit. They stop a car or a counterweight that runs past the lowest floor.",
+   "concept": null,
+   "params": {
+    "role": "safety"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "Controller",
+   "note": "The cabinet that answers the calls and tells the machine where to stop.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "hoistway",
+   "label": "Hoistway",
+   "note": "The shaft the car travels in, with a pit below the lowest floor. Three floors are drawn as a ghost.",
+   "concept": "aeco-00550",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

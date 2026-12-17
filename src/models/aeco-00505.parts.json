@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00505",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "earthwork",
+   "carriageway",
+   "guidance",
+   "edge",
+   "drainage",
+   "protection"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "embankment",
+   "label": "Embankment",
+   "note": "Compacted earth that lifts the road above the wet ground and gives it an even grade.",
+   "concept": null,
+   "params": {
+    "role": "earthwork"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "carriageway",
+   "label": "Carriageway",
+   "note": "The paved part that traffic uses: two lanes, one in each direction.",
+   "concept": "aeco-00661",
+   "params": {
+    "role": "carriageway"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "markings",
+   "label": "Lane markings",
+   "note": "A centre line and two edge lines.",
+   "concept": null,
+   "params": {
+    "role": "guidance"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shoulders",
+   "label": "Shoulders",
+   "note": "Strips beside the lanes. They support the edge of the pavement and give room to stop.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "ditch",
+   "label": "Ditch",
+   "note": "A channel along the low side. Water from the road and the land runs to it and along it.",
+   "concept": null,
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.5
+   ]
+  },
+  {
+   "id": "culvert",
+   "label": "Culvert",
+   "note": "A pipe under the road. It lets the water of the ditch cross to the other side.",
+   "concept": "aeco-00664",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    -1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "barrier",
+   "label": "Traffic barrier",
+   "note": "A steel rail on posts where the drop beside the road is steep.",
+   "concept": "aeco-00665",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "sign",
+   "label": "Traffic sign",
+   "note": "It tells drivers the rule or the hazard ahead.",
+   "concept": null,
+   "params": {
+    "role": "guidance"
+   },
+   "move": [
+    0.0,
+    1.2,
+    -1.0
+   ]
+  }
+ ]
+}

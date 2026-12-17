@@ -1,0 +1,97 @@
+{
+ "concept": "aeco-00533",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "supply air",
+   "zone",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "supply-main",
+   "label": "Supply duct",
+   "note": "One duct from the air handling unit. It brings the same cool air to every zone.",
+   "concept": null,
+   "params": {
+    "role": "supply air"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "zone-south",
+   "label": "Zone by the windows",
+   "note": "The rooms along the glass. The sun heats them, so they often need cooling while the rest does not. One thermostat, one box, a few diffusers.",
+   "concept": "aeco-00533",
+   "params": {
+    "role": "zone"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "zone-interior",
+   "label": "Interior zone",
+   "note": "The middle of the floor, away from the outside walls. People and equipment heat it all year. One thermostat, one box, a few diffusers.",
+   "concept": "aeco-00533",
+   "params": {
+    "role": "zone"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "zone-meeting",
+   "label": "Meeting room zone",
+   "note": "A room that is empty for hours and then full. It needs its own control so that it is neither stuffy nor wasteful. One thermostat, one box, a few diffusers.",
+   "concept": "aeco-00533",
+   "params": {
+    "role": "zone"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "partitions",
+   "label": "Partitions",
+   "note": "The walls between the rooms, drawn as a ghost. A zone can be one room or several.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

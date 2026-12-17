@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00546",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "floor",
+   "protection",
+   "enclosure",
+   "daylight",
+   "circulation",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "gallery-floors",
+   "label": "Gallery floors",
+   "note": "The upper floors, each with a large opening. People on every level look into the same space.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "guards",
+   "label": "Guards",
+   "note": "Glass guards round the opening at each level.",
+   "concept": "aeco-01021",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "atrium-floor",
+   "label": "Atrium floor",
+   "note": "The floor at the bottom of the void, often a lobby or a meeting place.",
+   "concept": "aeco-00542",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "roof",
+   "label": "Roof",
+   "note": "The roof round the skylight.",
+   "concept": "aeco-00592",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "skylight",
+   "label": "Skylight",
+   "note": "A glass roof over the void. It brings daylight down to every level.",
+   "concept": "aeco-00600",
+   "params": {
+    "role": "daylight"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stair",
+   "label": "Open stair",
+   "note": "A stair across the void. It joins the levels in full view and invites people to walk.",
+   "concept": "aeco-00594",
+   "params": {
+    "role": "circulation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "The columns round the void, drawn as a ghost.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

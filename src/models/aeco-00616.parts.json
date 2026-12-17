@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00616",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "control",
+   "distribution",
+   "terminal",
+   "exhaust",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "gas-service",
+   "label": "Gas service",
+   "note": "The buried pipe from the gas main in the street to the meter.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.8,
+    -0.6,
+    0.5
+   ]
+  },
+  {
+   "id": "meter-and-regulator",
+   "label": "Meter and regulator",
+   "note": "On the outside wall. The regulator lowers the pressure of the main to the pressure the appliances need; the meter counts the gas.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gas-piping",
+   "label": "Gas piping",
+   "note": "Steel pipe from the meter to every appliance.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "main-shutoff",
+   "label": "Main shutoff valve",
+   "note": "One valve just inside the wall. It cuts the gas to the whole building.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "appliance-valves",
+   "label": "Appliance shutoff valves",
+   "note": "A valve on the pipe at each appliance, so that one appliance can be taken out without shutting the rest.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "appliances",
+   "label": "Gas appliances",
+   "note": "A boiler, a water heater and, upstairs, a kitchen range. They burn the gas.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "flue",
+   "label": "Flue",
+   "note": "A metal chimney. It carries the burnt gas of the boiler and the water heater out above the roof.",
+   "concept": null,
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.6
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "concept": "aeco-00506",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "span",
+   "support",
+   "approach",
+   "carriageway",
+   "protection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "superstructure",
+   "label": "Superstructure",
+   "note": "The girders and the deck. This is the part that spans.",
+   "concept": "aeco-00659",
+   "params": {
+    "role": "span"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "substructure",
+   "label": "Substructure",
+   "note": "Two abutments, a pier and their footings. They carry the span down to the ground.",
+   "concept": "aeco-00660",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "approaches",
+   "label": "Approach embankments",
+   "note": "Earth fill that brings the road up to the level of the deck at each end.",
+   "concept": null,
+   "params": {
+    "role": "approach"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roadway",
+   "label": "Roadway",
+   "note": "The road surface, carried across the deck and the approaches without a break.",
+   "concept": "aeco-00661",
+   "params": {
+    "role": "carriageway"
+   },
+   "move": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "id": "barriers",
+   "label": "Barriers",
+   "note": "Walls along both edges that keep vehicles on the bridge.",
+   "concept": "aeco-00665",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    3.4,
+    0.0
+   ]
+  },
+  {
+   "id": "river",
+   "label": "River",
+   "note": "The obstacle the bridge crosses.",
+   "concept": "aeco-00413",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ]
+}

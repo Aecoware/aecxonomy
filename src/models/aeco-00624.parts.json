@@ -1,0 +1,133 @@
+{
+ "concept": "aeco-00624",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "control",
+   "distribution",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.4
+ ],
+ "parts": [
+  {
+   "id": "water-supply",
+   "label": "Fire service main",
+   "note": "The buried pipe from the city water main. It brings the water for the sprinklers into the building.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "control-valve",
+   "label": "Riser valves",
+   "note": "A control valve that shuts the system for repair, and an alarm valve that rings a bell when water starts to flow.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "riser",
+   "label": "System riser",
+   "note": "The vertical pipe that feeds every floor.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "fire-department-connection",
+   "label": "Fire department connection",
+   "note": "Two inlets on the outside wall. The fire service pumps more water into the system through them.",
+   "concept": null,
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-mains",
+   "label": "Cross mains",
+   "note": "A pipe along each floor, under the slab above. It feeds the branch lines.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "branch-lines",
+   "label": "Branch lines",
+   "note": "Small pipes across the floor that carry the sprinkler heads.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sprinkler-heads",
+   "label": "Sprinkler heads",
+   "note": "Each head is closed by a glass bulb that bursts in the heat of a fire. Only the heads over the fire open and spray.",
+   "concept": "aeco-00829",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

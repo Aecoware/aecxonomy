@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00638",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "input",
+   "context",
+   "processing",
+   "distribution",
+   "terminal"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "paging-station",
+   "label": "Paging microphone",
+   "note": "A microphone with zone buttons on the reception desk. The person at the desk chooses where the call is heard.",
+   "concept": null,
+   "params": {
+    "role": "input"
+   },
+   "move": [
+    0.0,
+    -1.1,
+    0.0
+   ]
+  },
+  {
+   "id": "desk",
+   "label": "Reception desk",
+   "note": "The desk, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "amplifier-rack",
+   "label": "Amplifier rack",
+   "note": "The mixer and the amplifiers. They raise the signal to the level the loudspeaker lines need.",
+   "concept": null,
+   "params": {
+    "role": "processing"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "loudspeaker-lines",
+   "label": "Loudspeaker lines",
+   "note": "One pair of wires for each zone, from the amplifier to all the loudspeakers of that zone.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ceiling-loudspeakers",
+   "label": "Ceiling loudspeakers",
+   "note": "Loudspeakers in the ceilings, close together, so a call is clear everywhere without being loud anywhere.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "horn-loudspeaker",
+   "label": "Horn loudspeaker",
+   "note": "A weatherproof loudspeaker on the outside wall, for the yard or the parking lot.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

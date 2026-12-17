@@ -1,0 +1,147 @@
+{
+ "concept": "aeco-00646",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "measurement",
+   "context",
+   "collection",
+   "connection",
+   "reporting"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "main-meter",
+   "label": "Main meter",
+   "note": "At the electrical service. It measures everything the building takes from the utility.",
+   "concept": null,
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "submeters",
+   "label": "Submeters",
+   "note": "A meter at each panelboard. It measures one floor or one tenant, so the use can be split and compared.",
+   "concept": null,
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "electrical-equipment",
+   "label": "Switchboard and panelboards",
+   "note": "The equipment that is metered, drawn as a ghost.",
+   "concept": "aeco-00823",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pulse-meters",
+   "label": "Water and gas meters",
+   "note": "Meters on the water and gas services. Each sends a pulse for every unit that passes.",
+   "concept": null,
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "services",
+   "label": "Water and gas services",
+   "note": "The pipes that are metered, drawn as a ghost.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "data-collector",
+   "label": "Data collector",
+   "note": "A small box that reads all the meters every few minutes and passes the readings on.",
+   "concept": null,
+   "params": {
+    "role": "collection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "data-cabling",
+   "label": "Data cabling",
+   "note": "A cable from each meter to the data collector.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "display",
+   "label": "Energy display",
+   "note": "A screen that shows the use of each floor against its target, for the operator and for the people in the building.",
+   "concept": null,
+   "params": {
+    "role": "reporting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

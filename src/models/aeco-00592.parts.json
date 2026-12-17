@@ -1,0 +1,85 @@
+{
+ "concept": "aeco-00592",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "primary",
+   "secondary",
+   "bracing",
+   "deck",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "trusses",
+   "label": "Trusses",
+   "note": "Triangulated frames that span from wall to wall. Each is made of two sloping top chords, a bottom chord and webs between them.",
+   "concept": "aeco-01014",
+   "params": {
+    "role": "primary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "purlins",
+   "label": "Purlins",
+   "note": "Members laid across the trusses, along the roof. They carry the roof deck between one truss and the next.",
+   "concept": "aeco-01016",
+   "params": {
+    "role": "secondary"
+   },
+   "move": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "bracing",
+   "label": "Bracing",
+   "note": "Diagonal members between the trusses. They stop the row of trusses from falling over sideways like dominoes.",
+   "concept": null,
+   "params": {
+    "role": "bracing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roof-deck",
+   "label": "Roof deck",
+   "note": "Panels fixed to the purlins. They carry the roof covering and tie the trusses into one stiff plane.",
+   "concept": "aeco-00790",
+   "params": {
+    "role": "deck"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.7
+   ]
+  },
+  {
+   "id": "walls",
+   "label": "Bearing walls",
+   "note": "The two walls the trusses rest on, drawn as a ghost.",
+   "concept": "aeco-01010",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

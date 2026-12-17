@@ -1,0 +1,90 @@
+{
+ "concept": "aeco-00467",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "network",
+   "control",
+   "measurement",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "network",
+   "label": "Shared network",
+   "note": "One network joins the three systems, so the operator sees them on one screen.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "network"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "building-automation-system",
+   "label": "Building automation system",
+   "note": "Controllers, sensors and actuators that run the heating, cooling and ventilation.",
+   "concept": "aeco-00644",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.9
+   ]
+  },
+  {
+   "id": "lighting-control",
+   "label": "Lighting control system",
+   "note": "A panel, sensors and wall stations that switch and dim the lights.",
+   "concept": "aeco-00645",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "energy-metering",
+   "label": "Energy metering system",
+   "note": "Meters on the electricity, water and gas, and the collector that reads them.",
+   "concept": "aeco-00646",
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "concept": "aeco-00629",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "protection",
+   "conductor",
+   "connection",
+   "terminal",
+   "control",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "panelboard",
+   "label": "Panelboard",
+   "note": "A cabinet of circuit breakers. Each branch circuit starts at one breaker, which opens if the circuit is overloaded.",
+   "concept": "aeco-00824",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "circuit-breakers",
+   "label": "Circuit breakers",
+   "note": "One for each circuit, in two rows inside the panelboard.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "branch-circuits",
+   "label": "Branch circuits",
+   "note": "Wires in conduit from the panelboard to the outlets. Each circuit feeds a few outlets or one machine.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "junction-boxes",
+   "label": "Junction boxes",
+   "note": "Boxes where the wires are joined and a circuit splits.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "receptacles",
+   "label": "Receptacles",
+   "note": "The outlets where plugs go in.",
+   "concept": "aeco-01066",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "disconnect-switch",
+   "label": "Disconnect switch",
+   "note": "A switch within sight of the motor. Whoever works on the machine can cut its power and lock the switch off.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "motor",
+   "label": "Motor",
+   "note": "A machine with its own circuit, such as a pump or a fan.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

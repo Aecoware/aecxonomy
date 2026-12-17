@@ -1,0 +1,126 @@
+{
+ "concept": "aeco-00532",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "boundary",
+   "protected opening",
+   "penetration",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "fire-walls",
+   "label": "Fire-rated walls",
+   "note": "Walls built and tested to hold back fire for a set time, such as one or two hours. They run from the floor to the underside of the floor above, with no gap.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "boundary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Fire-rated floor",
+   "note": "The floor of the compartment. With the floor above, it stops fire from spreading up or down.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "boundary"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "fire-door",
+   "label": "Fire door",
+   "note": "A door with the same kind of rating as the wall. It closes by itself, because an open door is a hole in the compartment.",
+   "concept": "aeco-00603",
+   "params": {
+    "role": "protected opening"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "duct",
+   "label": "Duct",
+   "note": "A duct that must cross the wall.",
+   "concept": null,
+   "params": {
+    "role": "penetration"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "fire-damper",
+   "label": "Fire damper",
+   "note": "A shutter in the duct at the wall. Heat melts a link and it drops shut, so fire cannot pass along the duct.",
+   "concept": null,
+   "params": {
+    "role": "protected opening"
+   },
+   "move": [
+    -1.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "pipe",
+   "label": "Pipe",
+   "note": "A pipe that must cross the wall.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "penetration"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "firestopping",
+   "label": "Firestopping",
+   "note": "A tested seal that fills the gap round the pipe where it passes through the wall.",
+   "concept": "aeco-00798",
+   "params": {
+    "role": "protected opening"
+   },
+   "move": [
+    -0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rest-of-floor",
+   "label": "Rest of the floor",
+   "note": "The neighbouring compartment and the floor above, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "concept": "aeco-00463",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "suppression",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.4
+ ],
+ "parts": [
+  {
+   "id": "fire-pump",
+   "label": "Fire pump system",
+   "note": "It takes water from the city main and raises its pressure for the other systems.",
+   "concept": "aeco-00626",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "sprinkler",
+   "label": "Sprinkler system",
+   "note": "Pipes under each ceiling with heads that open in the heat of a fire and spray water on it.",
+   "concept": "aeco-00624",
+   "params": {
+    "role": "suppression"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "standpipe",
+   "label": "Standpipe system",
+   "note": "A riser in the stair with a hose valve at each level, for the fire service.",
+   "concept": "aeco-00625",
+   "params": {
+    "role": "suppression"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "special-suppression",
+   "label": "Special suppression system",
+   "note": "Cylinders of a clean agent and nozzles in a room where water would do too much damage.",
+   "concept": "aeco-00627",
+   "params": {
+    "role": "suppression"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

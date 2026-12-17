@@ -1,0 +1,133 @@
+{
+ "concept": "aeco-00550",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "service",
+   "protection",
+   "access",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -1.7
+ ],
+ "parts": [
+  {
+   "id": "shaft-walls",
+   "label": "Shaft walls",
+   "note": "Fire-rated walls round the shaft. A fire on one floor must not travel up it to the next.",
+   "concept": "aeco-00602",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "duct-riser",
+   "label": "Duct riser",
+   "note": "A duct that rises through the building, with a branch to each floor.",
+   "concept": null,
+   "params": {
+    "role": "service"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "fire-dampers",
+   "label": "Fire dampers",
+   "note": "A shutter in the branch duct where it passes through the shaft wall. It closes in a fire.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pipe-risers",
+   "label": "Pipe risers",
+   "note": "Water, drain and heating pipes that rise beside the duct.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "service"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "cable-riser",
+   "label": "Cable riser",
+   "note": "A ladder tray with the power and data cables.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "service"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "access-doors",
+   "label": "Access doors",
+   "note": "A fire-rated door at each floor. Valves and dampers inside the shaft are reached through it.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "firestopping",
+   "label": "Firestopping",
+   "note": "The seal where the shaft passes through each floor slab, and round every pipe. It closes the gaps a fire would use.",
+   "concept": "aeco-00798",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floors",
+   "label": "Floors",
+   "note": "The three floors the shaft passes through, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

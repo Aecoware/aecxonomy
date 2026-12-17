@@ -1,0 +1,106 @@
+{
+ "concept": "aeco-00508",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "earthwork",
+   "track",
+   "support",
+   "power supply",
+   "control",
+   "access"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "formation",
+   "label": "Formation",
+   "note": "The earthwork the line is built on.",
+   "concept": null,
+   "params": {
+    "role": "earthwork"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "track",
+   "label": "Track",
+   "note": "Rails on ties in ballast. It carries and guides the trains.",
+   "concept": "aeco-00663",
+   "params": {
+    "role": "track"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "masts",
+   "label": "Masts",
+   "note": "Steel posts beside the track, each with an arm that holds the wires over the middle of the track.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.5
+   ]
+  },
+  {
+   "id": "overhead-line",
+   "label": "Overhead contact line",
+   "note": "A wire held level over the track, hung from a second wire above it. The train takes its power from it through a pantograph.",
+   "concept": null,
+   "params": {
+    "role": "power supply"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "signal",
+   "label": "Signal",
+   "note": "Lights on a post that tell the driver whether the line ahead is clear.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "platform",
+   "label": "Platform",
+   "note": "A raised surface beside the track, level with the floor of the train.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    2.0
+   ]
+  }
+ ]
+}

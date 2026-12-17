@@ -1,0 +1,118 @@
+{
+ "concept": "aeco-00585",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "bearing",
+   "transfer",
+   "context",
+   "ground"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "piles",
+   "label": "Piles",
+   "note": "Long members driven into the ground. They carry the load down to firm ground, or pass it to the soil by friction along their length.",
+   "concept": "aeco-01005",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "pile-cap",
+   "label": "Pile cap",
+   "note": "A block of concrete on top of the piles. It shares the load of one column between them.",
+   "concept": "aeco-01007",
+   "params": {
+    "role": "transfer"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drilled-shaft",
+   "label": "Drilled shaft",
+   "note": "A deep hole, drilled and filled with reinforced concrete. One shaft can carry a column by itself.",
+   "concept": "aeco-01006",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "helical-pile",
+   "label": "Helical pile",
+   "note": "A steel shaft with screw plates, turned into the ground by a machine. It suits light loads and tight sites.",
+   "concept": "aeco-01063",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "The feet of the columns that the foundations carry, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bearing-stratum",
+   "label": "Bearing stratum",
+   "note": "Dense soil or rock, deep down. It is strong enough to carry the building.",
+   "concept": null,
+   "params": {
+    "role": "ground"
+   },
+   "move": [
+    0.0,
+    -2.5,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Soft soil",
+   "note": "Weak soil near the surface, drawn as a ghost. A shallow footing in it would settle too much.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

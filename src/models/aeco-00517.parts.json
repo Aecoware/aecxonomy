@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00517",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "barrier",
+   "seal",
+   "protection",
+   "drainage",
+   "access",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "embankment",
+   "label": "Embankment",
+   "note": "A long bank of compacted earth, with gentle slopes so that it stays stable when soaked.",
+   "concept": null,
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "clay-core",
+   "label": "Clay core",
+   "note": "A band of clay in the middle. Water passes through it very slowly, so the levee does not leak.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "cutoff-wall",
+   "label": "Cutoff wall",
+   "note": "A thin wall of sheet piles or clay under the levee. It blocks water that would seep through the ground below.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "riprap",
+   "label": "Slope protection",
+   "note": "Heavy stone on the river side. It keeps the current and the waves from washing the bank away.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.6,
+    -1.2
+   ]
+  },
+  {
+   "id": "toe-drain",
+   "label": "Toe drain",
+   "note": "Gravel and a pipe at the landward foot. Water that does seep through comes out here safely, without carrying soil away.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "crest-road",
+   "label": "Crest road",
+   "note": "A track along the top for inspection and for bringing material in a flood.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    1.8,
+    0.0
+   ]
+  },
+  {
+   "id": "river",
+   "label": "River in flood",
+   "note": "The water the levee holds back, shown at a high level.",
+   "concept": "aeco-00413",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -2.5
+   ]
+  },
+  {
+   "id": "protected-land",
+   "label": "Protected land",
+   "note": "The land behind the levee, lower than the flood, drawn as a ghost with a house.",
+   "concept": "aeco-00423",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

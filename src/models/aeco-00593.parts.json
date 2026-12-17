@@ -1,0 +1,97 @@
+{
+ "concept": "aeco-00593",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "vertical resistance",
+   "horizontal resistance"
+  ]
+ },
+ "parts": [
+  {
+   "id": "gravity-frame",
+   "label": "Gravity frame",
+   "note": "The columns and beams that carry the weight of the building, drawn as a ghost. Alone they would lean over in the wind.",
+   "concept": "aeco-00590",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "braced-frame",
+   "label": "Braced frame",
+   "note": "Diagonal braces in one bay. They turn the frame into a vertical truss that cannot lean.",
+   "concept": "aeco-01018",
+   "params": {
+    "role": "vertical resistance"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "shear-wall",
+   "label": "Shear wall",
+   "note": "A concrete wall, stiff in its own plane. It carries the sideways load down to the foundation like a deep beam on end.",
+   "concept": "aeco-01017",
+   "params": {
+    "role": "vertical resistance"
+   },
+   "move": [
+    1.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "moment-frame",
+   "label": "Moment frame",
+   "note": "Columns and beams joined rigidly. The stiff joints resist the sideways load by bending, and the bay stays open.",
+   "concept": null,
+   "params": {
+    "role": "vertical resistance"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.5
+   ]
+  },
+  {
+   "id": "diaphragms",
+   "label": "Diaphragms",
+   "note": "The floor and the roof, each working as a flat plate. They collect the sideways load of the whole level and hand it to the three lines that resist it.",
+   "concept": "aeco-00591",
+   "params": {
+    "role": "horizontal resistance"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "foundation",
+   "label": "Foundation",
+   "note": "The sideways load ends here, in the ground.",
+   "concept": "aeco-00456",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ]
+}

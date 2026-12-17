@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-00594",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "flight",
+   "landing",
+   "protection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "lower-flight",
+   "label": "Lower flight",
+   "note": "Eight risers from the floor to the landing. All the risers of a stair are the same height, so no step surprises the foot.",
+   "concept": "aeco-01019",
+   "params": {
+    "role": "flight"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "landing",
+   "label": "Landing",
+   "note": "A level platform where the stair turns. It gives a rest and breaks a fall.",
+   "concept": "aeco-01020",
+   "params": {
+    "role": "landing"
+   },
+   "move": [
+    -0.9,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "upper-flight",
+   "label": "Upper flight",
+   "note": "Eight risers from the landing to the upper floor.",
+   "concept": "aeco-01019",
+   "params": {
+    "role": "flight"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.8
+   ]
+  },
+  {
+   "id": "guard",
+   "label": "Guard and handrail",
+   "note": "Posts and rails on the open side. The guard stops a fall over the edge, and the handrail is what the hand holds.",
+   "concept": "aeco-01021",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.4,
+    1.4
+   ]
+  },
+  {
+   "id": "floors",
+   "label": "Floors",
+   "note": "The lower and the upper floor, drawn as a ghost.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

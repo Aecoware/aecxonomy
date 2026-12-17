@@ -293,6 +293,55 @@ class Part(Shape):
             rings.append([add(p, add(mul(u, r * math.cos(2 * math.pi * k / n)), mul(v, r * math.sin(2 * math.pi * k / n)))) for k in range(n)])
         self.mesh(mat, *loft_mesh(rings))
 
+    def run(self, mat, profile, path, up=(0, 1, 0)):
+        """A profile pushed along a path of straight legs, mitred at every corner, so each leg keeps the full section.
+        The profile is (u, v) across the first leg, v as near `up` as that leg allows. No leg may double back."""
+        legs = [norm(sub(b, a)) for a, b in zip(path, path[1:])]
+        d = legs[0]
+        if abs(dot(d, up)) > 0.99:
+            up = (1, 0, 0) if abs(d[0]) < 0.9 else (0, 0, 1)
+        v = norm(sub(up, mul(d, dot(up, d))))
+        u = cross(v, d)
+        ring = [add(path[0], add(mul(u, a), mul(v, b))) for a, b in profile]
+        rings = [ring]
+        for i in range(1, len(path)):
+            d = legs[i - 1]
+            n = norm(add(d, legs[i])) if i < len(legs) else d
+            ring = [add(p, mul(d, dot(n, sub(path[i], p)) / dot(n, d))) for p in ring]
+            rings.append(ring)
+        self.mesh(mat, *loft_mesh(rings))
+
+    def pipe(self, mat, path, r, bend=None, n=12):
+        """A round pipe along a path of straight legs, with an elbow of radius `bend` at every corner."""
+        bend = 2 * r if bend is None else bend
+        path = [p for i, p in enumerate(path) if i == 0 or tuple(p) != tuple(path[i - 1])]
+        pts = [tuple(path[0])]
+        for a, b, c in zip(path, path[1:], path[2:]):
+            d0, d1 = norm(sub(b, a)), norm(sub(c, b))
+            cos = max(-1.0, min(1.0, dot(d0, d1)))
+            if cos > 0.999:
+                pts.append(tuple(b))
+                continue
+            turn = math.acos(cos)
+            reach = min(bend * math.tan(turn / 2), 0.45 * math.sqrt(dot(sub(b, a), sub(b, a))), 0.45 * math.sqrt(dot(sub(c, b), sub(c, b))))
+            if reach < 1e-9:
+                pts.append(tuple(b))
+                continue
+            rr = reach / math.tan(turn / 2)
+            start = sub(b, mul(d0, reach))
+            e = norm(sub(d1, mul(d0, cos)))
+            centre = add(start, mul(e, rr))
+            steps = max(2, math.ceil(turn / (math.pi / 6) - 1e-9))
+            for k in range(steps + 1):
+                t = turn * k / steps
+                pts.append(add(centre, add(mul(e, -rr * math.cos(t)), mul(d0, rr * math.sin(t)))))
+        pts.append(tuple(path[-1]))
+        self.run(mat, [(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for k in range(n)], pts)
+
+    def duct(self, mat, path, w, h, up=(0, 1, 0)):
+        """A rectangular duct or tray along a path of straight legs: w across, h along `up` on the first leg."""
+        self.run(mat, [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], path, up)
+
     def cyl(self, mat, p0, p1, r, r1=None, n=12, up=(0, 1, 0)):
         """A round bar as a mesh, so that its side shades as one smooth surface and the drawing shows only its outline."""
         d = norm(sub(p1, p0))
@@ -3603,6 +3652,12 @@ MODELS = [
     ("aeco-01025", m_moving_walk, "2026-12-17", "A level moving walk.",
      "A truss carries pallets on a chain, landing plates, glass balustrades with moving handrails, skirt panels and a drive machine at one end.", "a level moving walk"),
 ]
+
+
+# The schematics of systems are in their own file, scripts/model_schematics.py. It gets this module as its kit.
+import model_schematics  # noqa: E402
+
+MODELS += model_schematics.models(sys.modules[__name__])
 
 
 # ---- Output ----

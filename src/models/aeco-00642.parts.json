@@ -1,0 +1,141 @@
+{
+ "concept": "aeco-00642",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "control",
+   "detection",
+   "context",
+   "notification",
+   "connection"
+  ]
+ },
+ "parts": [
+  {
+   "id": "control-panel",
+   "label": "Control panel",
+   "note": "It watches every sensor while the system is armed and raises the alarm when one trips. It also calls the monitoring station.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "keypad",
+   "label": "Keypad",
+   "note": "Beside the entrance door. The last person out arms the system here, and the first one in disarms it with a code.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "contacts",
+   "label": "Door and window contacts",
+   "note": "A magnet on the leaf and a switch on the frame. Opening the door or a window breaks the pair apart.",
+   "concept": null,
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "openings",
+   "label": "Door and windows",
+   "note": "The ways in, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "motion-detectors",
+   "label": "Motion detectors",
+   "note": "High in the corners. They sense the body heat of someone moving through the room.",
+   "concept": null,
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "glass-break-detector",
+   "label": "Glass-break detector",
+   "note": "On the ceiling near the windows. It listens for the sound of breaking glass.",
+   "concept": null,
+   "params": {
+    "role": "detection"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "siren",
+   "label": "Siren and strobe",
+   "note": "On the outside wall. It makes the alarm known to the neighbourhood and scares off the intruder.",
+   "concept": null,
+   "params": {
+    "role": "notification"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cabling",
+   "label": "Cabling",
+   "note": "A cable from the panel to every sensor, the keypad and the siren. Cutting a cable trips the alarm too.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

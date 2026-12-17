@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00617",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "distribution",
+   "control",
+   "monitoring",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "source",
+   "label": "Source manifold",
+   "note": "Two banks of gas cylinders. When one bank runs empty, the manifold changes over to the other.",
+   "concept": null,
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "main-and-riser",
+   "label": "Main line and riser",
+   "note": "Copper pipe, cleaned for oxygen, from the source up to the patient floor.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "zone-valve-box",
+   "label": "Zone valve box",
+   "note": "A valve behind a window in the corridor wall. Staff can shut off the gas to one group of rooms in a fire.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "area-alarm",
+   "label": "Area alarm panel",
+   "note": "It watches the pressure in the pipe after the zone valve and sounds at the nurse station when the pressure is too high or too low.",
+   "concept": null,
+   "params": {
+    "role": "monitoring"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "branch-piping",
+   "label": "Branch piping",
+   "note": "Pipe from the zone valve to the outlets of each room.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "station-outlets",
+   "label": "Station outlets",
+   "note": "The sockets on the wall at the head of each bed. A hose or a flowmeter plugs in, and each gas has its own shape of plug.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "beds",
+   "label": "Beds",
+   "note": "Two patient beds, drawn as a ghost to show where the outlets are.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

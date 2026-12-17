@@ -1,0 +1,136 @@
+{
+ "concept": "aeco-00618",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "exhaust",
+   "mover",
+   "protection",
+   "supply",
+   "return",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "boiler",
+   "label": "Boiler",
+   "note": "It burns fuel and heats the water of the system.",
+   "concept": "aeco-00816",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "flue",
+   "label": "Flue",
+   "note": "It carries the burnt gas of the boiler out above the roof.",
+   "concept": null,
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    0.8,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pump",
+   "label": "Circulating pump",
+   "note": "It pushes the hot water round the loop: out to the radiators and back to the boiler.",
+   "concept": "aeco-00970",
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "expansion-tank",
+   "label": "Expansion tank",
+   "note": "Water swells when it is heated. The tank takes up the extra volume so the pressure stays steady.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "supply-piping",
+   "label": "Supply piping",
+   "note": "Pipes that take the hot water from the boiler to each radiator.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "return-piping",
+   "label": "Return piping",
+   "note": "Pipes that bring the cooled water back to the boiler to be heated again.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "return"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "radiators",
+   "label": "Radiators",
+   "note": "They give the heat of the water to the rooms.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

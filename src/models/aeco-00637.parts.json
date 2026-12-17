@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00637",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "processing",
+   "distribution",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.8
+ ],
+ "parts": [
+  {
+   "id": "donor-antenna",
+   "label": "Donor antenna",
+   "note": "An antenna on the roof, aimed at the carrier's tower. It brings the outdoor signal in and sends the indoor signal out.",
+   "concept": null,
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "head-end",
+   "label": "Head-end",
+   "note": "A cabinet with the amplifier. It makes the signal strong enough to share between many indoor antennas.",
+   "concept": null,
+   "params": {
+    "role": "processing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "riser-cable",
+   "label": "Riser cable",
+   "note": "A thick coaxial or fibre cable from the head-end to each floor.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "splitters",
+   "label": "Splitters",
+   "note": "A small box on each floor that divides the signal between the antennas of that floor.",
+   "concept": null,
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "branch-cables",
+   "label": "Branch cables",
+   "note": "Cables above the ceiling from the splitter to each antenna.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "indoor-antennas",
+   "label": "Indoor antennas",
+   "note": "Small domes under the ceiling. Each one covers the rooms around it, so a phone works deep inside the building.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

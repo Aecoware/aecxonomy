@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00612",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "control",
+   "distribution",
+   "terminal",
+   "equipment",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -1.0
+ ],
+ "parts": [
+  {
+   "id": "water-service",
+   "label": "Water service",
+   "note": "The buried pipe from the city water main into the building.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.6,
+    -0.6,
+    0.8
+   ]
+  },
+  {
+   "id": "meter-and-valve",
+   "label": "Meter and main shutoff valve",
+   "note": "The meter counts the water the building takes. The valve above it shuts off the whole building.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cold-water-piping",
+   "label": "Cold-water piping",
+   "note": "A riser and a branch along each floor. They bring cold water to every fixture and to the water heater.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "hot-water-piping",
+   "label": "Hot-water piping",
+   "note": "Pipes from the top of the water heater to the fixtures that use hot water.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "fixtures",
+   "label": "Fixtures",
+   "note": "Wash basins and water closets. The water is used here.",
+   "concept": "aeco-00615",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "water-heater",
+   "label": "Water heater",
+   "note": "A tank that heats water and keeps it hot until a tap is opened.",
+   "concept": "aeco-00812",
+   "params": {
+    "role": "equipment"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

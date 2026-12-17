@@ -1,0 +1,130 @@
+{
+ "concept": "aeco-00470",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "carriageway",
+   "span",
+   "support",
+   "drainage",
+   "protection",
+   "track",
+   "tunnel",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "road-pavement",
+   "label": "Road pavement structure",
+   "note": "The layers of the road, on the embankments at both ends of the bridge.",
+   "concept": "aeco-00661",
+   "params": {
+    "role": "carriageway"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "bridge-superstructure",
+   "label": "Bridge superstructure",
+   "note": "Girders and a deck that carry the road over the gap.",
+   "concept": "aeco-00659",
+   "params": {
+    "role": "span"
+   },
+   "move": [
+    0.0,
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "bridge-substructure",
+   "label": "Bridge substructure",
+   "note": "Two abutments and a pier that carry the span down to the ground.",
+   "concept": "aeco-00660",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "culvert",
+   "label": "Culvert",
+   "note": "A pipe through the embankment. It lets a stream pass under the road.",
+   "concept": "aeco-00664",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "id": "traffic-barrier",
+   "label": "Traffic barrier",
+   "note": "A steel rail on posts along the edge of the road and the bridge.",
+   "concept": "aeco-00665",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    1.4,
+    1.2
+   ]
+  },
+  {
+   "id": "rail-track",
+   "label": "Rail track",
+   "note": "Rails on ties in ballast, on the low ground beside the road.",
+   "concept": "aeco-00663",
+   "params": {
+    "role": "track"
+   },
+   "move": [
+    0.0,
+    0.0,
+    2.5
+   ]
+  },
+  {
+   "id": "tunnel-lining",
+   "label": "Tunnel lining",
+   "note": "The concrete tube of a tunnel, where the road enters the hill.",
+   "concept": "aeco-00662",
+   "params": {
+    "role": "tunnel"
+   },
+   "move": [
+    2.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "embankments",
+   "label": "Embankments and hill",
+   "note": "The earthworks the road runs on and the hill the tunnel enters, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

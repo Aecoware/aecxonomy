@@ -1,0 +1,118 @@
+{
+ "concept": "aeco-00601",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "barrier",
+   "joint",
+   "opening",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.6
+ ],
+ "parts": [
+  {
+   "id": "roof-membrane",
+   "label": "Roofing membrane",
+   "note": "The barrier on the roof. It is turned down over the top of the wall so that it laps the wall membrane.",
+   "concept": "aeco-00794",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-membrane",
+   "label": "Wall barrier membrane",
+   "note": "A sheet or a coating on the sheathing, behind the cladding. It stops air and rain and lets water vapor out.",
+   "concept": "aeco-00797",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "waterproofing",
+   "label": "Below-grade waterproofing",
+   "note": "The barrier on the foundation wall, where there is soil and ground water against it.",
+   "concept": "aeco-00795",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "transitions",
+   "label": "Transitions",
+   "note": "Strips of tape or membrane at the roof edge and at the foot of the wall. Most leaks are at these joints, where one trade's work meets another's.",
+   "concept": "aeco-00798",
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.9,
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "id": "window-flashing",
+   "label": "Window flashing",
+   "note": "Membrane wrapped into the window opening and lapped like shingles: sill first, then jambs, then head. It ties the window to the wall barrier.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    1.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "window",
+   "label": "Window",
+   "note": "A window in its opening.",
+   "concept": "aeco-00597",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    2.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "structure",
+   "label": "Structure",
+   "note": "The walls, roof and foundation that the barrier is fixed to, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00619",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "heat rejection",
+   "distribution",
+   "mover",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "chiller",
+   "label": "Chiller",
+   "note": "A refrigeration machine. It takes heat out of the chilled water and gives it to the condenser water.",
+   "concept": "aeco-00815",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "cooling-tower",
+   "label": "Cooling tower",
+   "note": "On the roof. It cools the condenser water by evaporating a little of it into the outside air.",
+   "concept": "aeco-00822",
+   "params": {
+    "role": "heat rejection"
+   },
+   "move": [
+    0.0,
+    1.4,
+    0.0
+   ]
+  },
+  {
+   "id": "condenser-water-piping",
+   "label": "Condenser-water piping",
+   "note": "A loop between the chiller and the cooling tower. It carries the heat up to the roof.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "heat rejection"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "chilled-water-piping",
+   "label": "Chilled-water piping",
+   "note": "A supply pipe and a return pipe from the chiller to every fan coil unit.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "pump",
+   "label": "Chilled-water pump",
+   "note": "It moves the chilled water round its loop.",
+   "concept": "aeco-00970",
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "fan-coil-units",
+   "label": "Fan coil units",
+   "note": "A small fan and a coil above the ceiling of each room. The fan blows room air over the cold coil.",
+   "concept": "aeco-00819",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

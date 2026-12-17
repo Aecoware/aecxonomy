@@ -1,0 +1,131 @@
+{
+ "concept": "aeco-00654",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "supply",
+   "drainage"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  -0.05
+ ],
+ "parts": [
+  {
+   "id": "street-mains",
+   "label": "Mains in the street",
+   "note": "The public water main, sewer and gas main under the street, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "water-service",
+   "label": "Water service",
+   "note": "A pipe from the water main to the building, below the frost line, with a valve at the property line and a fire hydrant on a branch.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sanitary-sewer",
+   "label": "Sanitary sewer",
+   "note": "A sloping pipe that takes the building's waste to the public sewer, with a manhole where it can be inspected and cleaned.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    -0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "gas-service",
+   "label": "Gas service",
+   "note": "A small pipe from the gas main to a meter on the wall of the building.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "id": "electrical-service",
+   "label": "Electrical service",
+   "note": "A transformer on a pad and a bank of conduits cased in concrete, which carries the cables to the building.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "telecom-service",
+   "label": "Telecommunications service",
+   "note": "A conduit for the carriers' cables, with a handhole where the cables are pulled and spliced.",
+   "concept": null,
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building",
+   "note": "The building the site serves, drawn as a ghost.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

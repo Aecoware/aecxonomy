@@ -1,0 +1,128 @@
+{
+ "concept": "aeco-00630",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "conductor",
+   "terminal",
+   "control",
+   "life safety",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "lighting-panelboard",
+   "label": "Lighting panelboard",
+   "note": "The cabinet of circuit breakers that the lighting circuits start from.",
+   "concept": "aeco-00824",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "lighting-circuit",
+   "label": "Lighting circuit",
+   "note": "Wires in conduit above the ceiling, from the panelboard through the switch to the luminaires.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "luminaires",
+   "label": "Luminaires",
+   "note": "The light fittings, in two rows under the ceiling.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-switch",
+   "label": "Wall switch",
+   "note": "A switch beside the door. It opens and closes the circuit of the room's luminaires.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "exit-sign",
+   "label": "Exit sign",
+   "note": "A lit sign over the exit door. It has a battery and stays lit when the power fails.",
+   "concept": null,
+   "params": {
+    "role": "life safety"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "emergency-light",
+   "label": "Emergency light",
+   "note": "A battery unit with two lamps. It comes on by itself when the normal lighting goes out, so people can find the way out.",
+   "concept": null,
+   "params": {
+    "role": "life safety"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Exit door",
+   "note": "The way out, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

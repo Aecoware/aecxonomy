@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00461",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "terminal",
+   "supply",
+   "drainage",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.9
+ ],
+ "parts": [
+  {
+   "id": "fixtures",
+   "label": "Plumbing fixtures",
+   "note": "Wash basins and water closets. Water is used here and becomes waste.",
+   "concept": "aeco-00615",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "domestic-water",
+   "label": "Domestic water system",
+   "note": "It brings drinking water in from the city main, heats part of it and takes both to the fixtures.",
+   "concept": "aeco-00612",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    0.0,
+    -0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "sanitary-drainage",
+   "label": "Sanitary drainage system",
+   "note": "It takes the waste of the fixtures down a stack and out to the sewer. The top of the stack is a vent through the roof.",
+   "concept": "aeco-00613",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "storm-drainage",
+   "label": "Storm drainage system",
+   "note": "It takes rain water from the roof drain down a conductor and out to the storm sewer, apart from the sanitary waste.",
+   "concept": "aeco-00614",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fuel-gas",
+   "label": "Fuel gas system",
+   "note": "It brings gas from the meter on the outside wall to the water heater.",
+   "concept": "aeco-00616",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00456",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "barrier",
+   "enclosure",
+   "floor",
+   "protection",
+   "bearing",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "waterproofing",
+   "label": "Below-grade waterproofing",
+   "note": "A membrane on the outside of the basement walls. It keeps ground water out.",
+   "concept": "aeco-00588",
+   "params": {
+    "role": "barrier"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "basement-walls",
+   "label": "Basement walls",
+   "note": "Concrete walls that hold back the soil and carry the building above.",
+   "concept": "aeco-00586",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "slab-on-grade",
+   "label": "Slab on grade",
+   "note": "The basement floor, cast on the ground.",
+   "concept": "aeco-00587",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "soil-gas-mitigation",
+   "label": "Soil gas mitigation",
+   "note": "Gravel under the slab and a vent pipe. They lead soil gas away before it enters the basement.",
+   "concept": "aeco-00589",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    -1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "shallow-foundation",
+   "label": "Shallow foundation",
+   "note": "Strip footings under the basement walls and spread footings under the columns. They bear on soil near the surface.",
+   "concept": "aeco-00584",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -1.8,
+    0.0
+   ]
+  },
+  {
+   "id": "deep-foundation",
+   "label": "Deep foundation",
+   "note": "Piles under a pile cap. They take a heavy column load down to firm ground.",
+   "concept": "aeco-00585",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -2.4,
+    0.0
+   ]
+  },
+  {
+   "id": "superstructure",
+   "label": "Superstructure",
+   "note": "The feet of the columns and the ground floor above, drawn as a ghost.",
+   "concept": "aeco-00457",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00462",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "distribution",
+   "exhaust",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "heating",
+   "label": "Heating system",
+   "note": "A boiler makes hot water.",
+   "concept": "aeco-00618",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "cooling",
+   "label": "Cooling system",
+   "note": "A chiller makes chilled water, and a cooling tower on the roof throws away the heat it takes out.",
+   "concept": "aeco-00619",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hydronic-distribution",
+   "label": "Hydronic distribution",
+   "note": "Pumps and pipes that carry the hot and the chilled water to the coils of the air handling unit.",
+   "concept": "aeco-00622",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "air-distribution",
+   "label": "Air distribution system",
+   "note": "An air handling unit on the roof and the ducts and diffusers that take its air to the rooms.",
+   "concept": "aeco-00620",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "exhaust",
+   "label": "Exhaust system",
+   "note": "A fan on the roof and a duct that take stale air out of the restrooms.",
+   "concept": "aeco-00621",
+   "params": {
+    "role": "exhaust"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

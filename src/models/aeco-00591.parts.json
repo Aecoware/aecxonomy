@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00591",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "primary",
+   "secondary",
+   "bracing",
+   "deck"
+  ]
+ },
+ "parts": [
+  {
+   "id": "columns",
+   "label": "Columns",
+   "note": "The supports of the floor, drawn as a ghost.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "girders",
+   "label": "Girders",
+   "note": "The beams from column to column. The joists rest on them.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "primary"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "joists",
+   "label": "Joists",
+   "note": "Light members at close spacing that span between the girders. They carry the deck.",
+   "concept": "aeco-01013",
+   "params": {
+    "role": "secondary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bridging",
+   "label": "Bridging",
+   "note": "Small members between the joists. They keep the joists upright and share a load between neighbours.",
+   "concept": null,
+   "params": {
+    "role": "bracing"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "metal-deck",
+   "label": "Metal deck",
+   "note": "Ribbed steel sheet across the joists. It is the form for the concrete and then works with it.",
+   "concept": null,
+   "params": {
+    "role": "deck"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "slab",
+   "label": "Concrete slab",
+   "note": "Concrete cast on the deck. It is the floor people walk on, and it ties the whole floor into one stiff plate.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "deck"
+   },
+   "move": [
+    0.0,
+    1.3,
+    0.0
+   ]
+  }
+ ]
+}

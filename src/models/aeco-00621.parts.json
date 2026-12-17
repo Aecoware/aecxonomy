@@ -1,0 +1,133 @@
+{
+ "concept": "aeco-00621",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "inlet",
+   "context",
+   "exhaust air",
+   "mover",
+   "make-up air"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "exhaust-grilles",
+   "label": "Exhaust grilles",
+   "note": "Openings in the ceiling of each restroom. Stale, damp air is drawn in here.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "kitchen-hood",
+   "label": "Kitchen hood",
+   "note": "A canopy over the range. It catches the heat, smoke and grease that rise from cooking.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "range",
+   "label": "Range",
+   "note": "The cooking range, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "branch-ducts",
+   "label": "Branch ducts",
+   "note": "Ducts above each ceiling, from the grilles and the hood to the riser.",
+   "concept": null,
+   "params": {
+    "role": "exhaust air"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "id": "riser",
+   "label": "Exhaust riser",
+   "note": "The vertical duct that collects the branches and goes up through the roof.",
+   "concept": null,
+   "params": {
+    "role": "exhaust air"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  },
+  {
+   "id": "exhaust-fan",
+   "label": "Roof exhaust fan",
+   "note": "A fan under a weather hood on the roof. It pulls the air up the riser and throws it clear of the building.",
+   "concept": null,
+   "params": {
+    "role": "mover"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "make-up-air",
+   "label": "Make-up air louvre",
+   "note": "An opening in the outside wall. Air that is taken out must be let back in, or the fan pulls against a closed box.",
+   "concept": null,
+   "params": {
+    "role": "make-up air"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "concept": "aeco-00469",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "surface",
+   "planting",
+   "services",
+   "drainage",
+   "earth retention",
+   "lighting",
+   "boundary",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "paving",
+   "label": "Paving",
+   "note": "A parking lot with a curb and a walk to the door.",
+   "concept": "aeco-00652",
+   "params": {
+    "role": "surface"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "planting",
+   "label": "Landscape planting",
+   "note": "Trees and a lawn.",
+   "concept": "aeco-00653",
+   "params": {
+    "role": "planting"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "utilities",
+   "label": "Site utilities",
+   "note": "Buried water, sewer and power lines from the street to the building.",
+   "concept": "aeco-00654",
+   "params": {
+    "role": "services"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drainage",
+   "label": "Site drainage system",
+   "note": "A catch basin in the lot and a pipe that takes the storm water away.",
+   "concept": "aeco-00655",
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "retaining-wall",
+   "label": "Retaining wall",
+   "note": "A wall that holds back the higher ground behind the building.",
+   "concept": "aeco-00656",
+   "params": {
+    "role": "earth retention"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "lighting",
+   "label": "Site lighting",
+   "note": "Poles with luminaires over the parking lot.",
+   "concept": "aeco-00657",
+   "params": {
+    "role": "lighting"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "fencing",
+   "label": "Fencing and gates",
+   "note": "A fence on the property line with a gate at the drive.",
+   "concept": "aeco-00658",
+   "params": {
+    "role": "boundary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building",
+   "note": "The building the site serves, drawn as a ghost.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The soil, drawn as a ghost so that what is buried in it shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

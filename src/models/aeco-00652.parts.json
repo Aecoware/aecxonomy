@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00652",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "base",
+   "surface",
+   "guidance",
+   "edge"
+  ]
+ },
+ "parts": [
+  {
+   "id": "subgrade",
+   "label": "Subgrade",
+   "note": "The natural ground, shaped and compacted. Everything else rests on it.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "base-course",
+   "label": "Aggregate base",
+   "note": "A layer of crushed stone. It spreads the wheel loads and lets water drain away.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "base"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "asphalt-surface",
+   "label": "Asphalt surface",
+   "note": "The wearing layer that traffic runs on. It is smooth, sheds water and can be renewed.",
+   "concept": null,
+   "params": {
+    "role": "surface"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "markings",
+   "label": "Pavement markings",
+   "note": "Painted lines that tell drivers where to go and where to stop.",
+   "concept": null,
+   "params": {
+    "role": "guidance"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "curb",
+   "label": "Curb and gutter",
+   "note": "A raised concrete edge with a shallow channel. It holds the pavement edge, keeps cars off the sidewalk and leads rain water to the inlets.",
+   "concept": "aeco-01026",
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "sidewalk",
+   "label": "Sidewalk",
+   "note": "A concrete walk for people on foot, a step above the roadway.",
+   "concept": "aeco-01027",
+   "params": {
+    "role": "surface"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  }
+ ]
+}

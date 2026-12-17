@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00620",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "supply air",
+   "control",
+   "terminal",
+   "return air",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "air-handling-unit",
+   "label": "Air handling unit",
+   "note": "The machine on the roof that filters, heats or cools the air and blows it into the supply duct.",
+   "concept": "aeco-00817",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "supply-main",
+   "label": "Supply duct, main",
+   "note": "The large duct that drops from the unit and runs along each floor above the ceiling.",
+   "concept": null,
+   "params": {
+    "role": "supply air"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "branch-ducts",
+   "label": "Branch ducts",
+   "note": "Smaller ducts that leave the main and run out over the rooms.",
+   "concept": null,
+   "params": {
+    "role": "supply air"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "vav-boxes",
+   "label": "Variable air volume boxes",
+   "note": "A damper in a box on each branch. It lets through as much air as the rooms it serves need.",
+   "concept": "aeco-00820",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "diffusers",
+   "label": "Diffusers",
+   "note": "The outlets in the ceiling. They spread the supply air into the room without a draught.",
+   "concept": "aeco-00971",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "return-duct",
+   "label": "Return duct",
+   "note": "The duct that takes the used air of each floor back up to the unit.",
+   "concept": null,
+   "params": {
+    "role": "return air"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "return-grilles",
+   "label": "Return grilles",
+   "note": "Openings with fixed blades where the room air enters the return duct.",
+   "concept": null,
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "concept": "aeco-00460",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "conveyance",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "elevator",
+   "label": "Elevator system",
+   "note": "A car in a hoistway, moved by a machine. It serves every floor and carries people who cannot use stairs.",
+   "concept": "aeco-00609",
+   "params": {
+    "role": "conveyance"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hoistway",
+   "label": "Hoistway",
+   "note": "The shaft of the elevator, drawn as a ghost.",
+   "concept": "aeco-00550",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "escalator",
+   "label": "Escalator",
+   "note": "A moving stair on a sloping truss. It carries many people between two floors without a wait.",
+   "concept": "aeco-00610",
+   "params": {
+    "role": "conveyance"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "platform-lift",
+   "label": "Platform lift",
+   "note": "A small open platform that rises a metre or two. It takes a wheelchair past a few steps.",
+   "concept": "aeco-00611",
+   "params": {
+    "role": "conveyance"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "raised-floor",
+   "label": "Raised floor",
+   "note": "A part of the floor that is 900 mm higher, with its steps, drawn as a ghost.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

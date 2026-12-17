@@ -1,0 +1,121 @@
+{
+ "concept": "aeco-00659",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "primary",
+   "support",
+   "bracing",
+   "deck",
+   "protection",
+   "movement",
+   "context"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "girders",
+   "label": "Girders",
+   "note": "The long beams that carry the bridge from one support to the next.",
+   "concept": "aeco-01030",
+   "params": {
+    "role": "primary"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bearings",
+   "label": "Bearings",
+   "note": "Pads between the girders and the supports. They pass the load down and let the bridge grow and shrink with temperature.",
+   "concept": "aeco-01031",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "diaphragms",
+   "label": "Diaphragms",
+   "note": "Cross members between the girders. They keep the girders upright and make them share a heavy wheel load.",
+   "concept": null,
+   "params": {
+    "role": "bracing"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    1.5
+   ]
+  },
+  {
+   "id": "deck",
+   "label": "Deck",
+   "note": "The slab that traffic runs on. It spans across the girders and works together with them.",
+   "concept": "aeco-01062",
+   "params": {
+    "role": "deck"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "barriers",
+   "label": "Barriers",
+   "note": "Concrete walls along both edges of the deck. They keep vehicles on the bridge.",
+   "concept": "aeco-00665",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "expansion-joint",
+   "label": "Expansion joint",
+   "note": "A sealed gap across the deck at the end of the span. It lets the bridge move without cracking the road surface.",
+   "concept": null,
+   "params": {
+    "role": "movement"
+   },
+   "move": [
+    1.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "supports",
+   "label": "Supports",
+   "note": "The tops of the abutment and the pier, drawn as a ghost.",
+   "concept": "aeco-00660",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -1.6,
+    0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00529",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "floor",
+   "structure",
+   "access",
+   "protection",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "deck",
+   "label": "Mezzanine floor",
+   "note": "A floor over part of the room only. The space under and over it stays part of the same storey.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "floor"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "frame",
+   "label": "Columns and beams",
+   "note": "The structure that carries the mezzanine. It often stands free of the building frame.",
+   "concept": "aeco-00590",
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stair",
+   "label": "Stair",
+   "note": "The way up from the main floor.",
+   "concept": "aeco-00594",
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "guard",
+   "label": "Guard",
+   "note": "A rail along the open edge. It stops people and goods from falling to the floor below.",
+   "concept": "aeco-01021",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "id": "storage",
+   "label": "Use under and over",
+   "note": "Racks below and an office above, drawn as a ghost: a mezzanine doubles the use of part of the floor.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

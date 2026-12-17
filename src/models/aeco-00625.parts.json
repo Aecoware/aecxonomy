@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00625",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "source",
+   "distribution",
+   "terminal",
+   "context"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  -0.6
+ ],
+ "parts": [
+  {
+   "id": "water-supply",
+   "label": "Fire service main",
+   "note": "The buried pipe that brings water for firefighting from the city main.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    -0.5,
+    -0.6,
+    0.8
+   ]
+  },
+  {
+   "id": "standpipe",
+   "label": "Standpipe riser",
+   "note": "A vertical pipe in the stair, always ready. Firefighters connect their hoses to it instead of dragging hose up from the street.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "distribution"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "hose-valves",
+   "label": "Hose valves",
+   "note": "A valve with a hose thread at each landing. Firefighters connect their hose here.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "terminal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "fire-department-connection",
+   "label": "Fire department connection",
+   "note": "Inlets on the outside wall. A fire engine pumps water into the standpipe through them.",
+   "concept": null,
+   "params": {
+    "role": "source"
+   },
+   "move": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stair",
+   "label": "Exit stair",
+   "note": "Two flights and a landing, drawn as a ghost. The standpipe stands in the stair so that firefighters can connect in a protected place.",
+   "concept": "aeco-00594",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "building",
+   "label": "Building outline",
+   "note": "The building the system serves, drawn as a ghost: floors, a roof and two walls. The front and the right side are left open.",
+   "concept": "aeco-01073",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
