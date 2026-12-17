@@ -864,16 +864,18 @@ def svg(shape, label, w=600, h=400):
         if proj(n)[2] <= 0:
             continue
         pp = [proj(p) for p in pts]
-        vis.append((sum(p[2] for p in pp) / len(pp), mat, pp))
-    vis.sort(key=lambda f: f[0])
-    xs = [p[0] for _, _, pts in vis for p in pts]
-    ys = [p[1] for _, _, pts in vis for p in pts]
+        vis.append((round(sum(p[2] for p in pp) / len(pp), 6), len(vis), mat, pp))
+    # Far faces first. The depth is rounded and ties go by the order the faces were made, so the drawing comes out the
+    # same on every platform: raw floats differ in their last digits between libms, and that must not reorder faces.
+    vis.sort(key=lambda f: (f[0], f[1]))
+    xs = [p[0] for _, _, _, pts in vis for p in pts]
+    ys = [p[1] for _, _, _, pts in vis for p in pts]
     pad = 20
     s = min((w - 2 * pad) / (max(xs) - min(xs)), (h - 2 * pad) / (max(ys) - min(ys)))
     ox = (w - (max(xs) - min(xs)) * s) / 2 - min(xs) * s
     oy = (h - (max(ys) - min(ys)) * s) / 2 + max(ys) * s
     polys = []
-    for _, mat, pts in vis:
+    for _, _, mat, pts in vis:
         attr = ' fill-opacity="0.55"' if MATERIALS[mat][4] < 1 else ""
         polys.append(f'<polygon points="{" ".join(f"{ox + x * s:.1f},{oy - y * s:.1f}" for x, y, _ in pts)}"{attr}/>')
     return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line drawing of {label}">'
