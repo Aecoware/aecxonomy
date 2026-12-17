@@ -1,0 +1,121 @@
+{
+ "concept": "aeco-00819",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "casing",
+   "air treatment",
+   "air mover",
+   "heat exchange",
+   "drainage",
+   "outlet",
+   "piping"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "casing",
+   "label": "Casing",
+   "note": "A sheet-metal box, here the kind that stands under a window.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "filter",
+   "label": "Filter",
+   "note": "The room air is drawn in at the bottom through a filter.",
+   "concept": null,
+   "params": {
+    "role": "air treatment"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "note": "A long drum fan with a small motor. It blows the room air up through the coil.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "air mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "coil",
+   "label": "Coil",
+   "note": "Finned tubes with chilled or hot water in them. The air is cooled or heated as it passes.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drain-pan",
+   "label": "Drain pan",
+   "note": "A tray under the coil. Water that condenses on the cold fins drips into it and is led away.",
+   "concept": null,
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "grille",
+   "label": "Supply grille",
+   "note": "The air returns to the room through the grille on top.",
+   "concept": null,
+   "params": {
+    "role": "outlet"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "water-pipes",
+   "label": "Water pipes",
+   "note": "Supply and return pipes to the coil, with a valve that the room thermostat opens and closes.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "piping"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

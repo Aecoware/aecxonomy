@@ -1807,6 +1807,545 @@ def m_prefab_wall_panel(m):
         lifts.tube("yellow", [(x - 0.1, 2.7, 0.07), (x - 0.08, 2.85, 0.07), (x, 2.95, 0.07), (x + 0.08, 2.85, 0.07), (x + 0.1, 2.7, 0.07)], 0.012, n=8)
 
 
+# ---- Batch 3, group 2: building equipment and devices ----
+def cabinet(x0, x1, y0, y1, z0, z1, t=0.03):
+    """A box open at the front (+z): five walls as one solid."""
+    return cut(solid_box(x0, x1, y0, y1, z0, z1), solid_box(x0 + t, x1 - t, y0 + t, y1 - t, z0 + t, z1 + 1))
+
+
+def m_water_heater(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("jacket", "Jacket and insulation", "A steel shell with foam under it. It keeps the stored water hot.",
+           move=(0, 0, 0), role="casing").solid("paint", cut(solid(lambda s: s.cyl(None, (0, 0.1, 0), (0, 1.5, 0), 0.3, n=24)), solid(lambda s: s.cyl(None, (0, 0.16, 0), (0, 1.44, 0), 0.25, n=24))))
+    m.part("tank", "Tank", "A steel tank lined with glass. It holds about 190 litres of water under mains pressure.",
+           move=(0, 0, 0), role="vessel").solid("steel", cut(solid(lambda s: s.cyl(None, (0, 0.16, 0), (0, 1.44, 0), 0.25, n=24)), solid(lambda s: s.cyl(None, (0, 0.17, 0), (0, 1.43, 0), 0.24, n=24))))
+    m.part("water", "Water", "The stored hot water.", move=(0, 0, 0), role="content").cyl("water", (0, 0.17, 0), (0, 1.43, 0), 0.238, n=24)
+    el = m.part("elements", "Heating elements", "Two electric elements that reach into the water, one high and one low. A gas heater has a burner under the tank and a flue up its middle.",
+                move=(0, 0, 0.6), role="heat source")
+    for y in (0.45, 1.1):
+        el.cyl("chrome", (0, y, 0.05), (0, y, 0.32), 0.012, n=8)
+        el.box("dark", -0.06, 0.06, y - 0.06, y + 0.06, 0.3, 0.33)
+    pipes = m.part("connections", "Cold inlet and hot outlet", "Cold water enters through a tube that reaches the bottom. Hot water leaves from the top.", concept="aeco-00813", move=(0, 0.5, 0), role="piping")
+    pipes.cyl("chrome", (-0.12, 0.3, 0), (-0.12, 1.75, 0), 0.015, n=10)
+    pipes.cyl("chrome", (0.12, 1.4, 0), (0.12, 1.75, 0), 0.015, n=10)
+    relief = m.part("relief-valve", "Relief valve", "A safety valve. It opens if the water gets too hot or the pressure too high.", concept="aeco-00814", move=(0.5, 0.2, 0), role="safety")
+    relief.cyl("chrome", (0.25, 1.3, 0), (0.38, 1.3, 0), 0.02, n=10)
+    relief.cyl("chrome", (0.36, 1.3, 0), (0.36, 0.5, 0), 0.012, n=8)
+    m.part("base", "Base", "A stand that keeps the tank off the floor.", move=(0, -0.3, 0), role="support").cyl("dark", (0, 0, 0), (0, 0.1, 0), 0.3, n=24)
+
+
+def m_valve(m):
+    m.cut = (0, 0, -1, 0.0)
+    bore = solid(lambda s: s.cyl(None, (-1, 0, 0), (1, 0, 0), 0.05, n=20))
+    m.part("body", "Body", "The casing that the fluid passes through. It is bolted between two pipe flanges.",
+           move=(0, 0, 0), role="pressure boundary").solid("steel", cut(join([solid(lambda s: s.cyl(None, (-0.2, 0, 0), (0.2, 0, 0), 0.075, n=20)),
+                                                                              solid(lambda s: s.cyl(None, (0, 0, 0), (0, 0.22, 0), 0.07, n=20))]),
+                                                                        bore, solid(lambda s: s.cyl(None, (0, -0.02, 0), (0, 0.3, 0), 0.055, n=20))))
+    fl = m.part("flanges", "Flanges", "A flat ring at each end, with bolt holes. They join the valve to the pipe.", move=(0, -0.2, 0), role="connection")
+    for x0, x1 in ((-0.23, -0.2), (0.2, 0.23)):
+        fl.solid("steel", cut(solid(lambda s: s.cyl(None, (x0, 0, 0), (x1, 0, 0), 0.11, n=24)), bore))
+    m.part("gate", "Gate", "A flat wedge that slides down across the opening. Down, it stops the flow; up, it leaves the bore clear.",
+           move=(0, 0.25, 0), role="closure").box("galvanized", -0.012, 0.012, 0.03, 0.15, -0.054, 0.054)
+    m.part("stem", "Stem", "A threaded rod that lifts and lowers the gate.", move=(0, 0.45, 0), role="actuation").cyl("chrome", (0, 0.15, 0), (0, 0.5, 0), 0.01, n=10)
+    m.part("bonnet", "Bonnet", "The cover on top of the body. It seals around the stem.", move=(0, 0.3, 0), role="pressure boundary").solid(
+        "steel", cut(solid(lambda s: s.cyl(None, (0, 0.22, 0), (0, 0.3, 0), 0.085, r1=0.04, n=20)), solid(lambda s: s.cyl(None, (0, 0, 0), (0, 1, 0), 0.011, n=10))))
+    wheel = m.part("handwheel", "Handwheel", "Turning it raises or lowers the stem.", move=(0, 0.6, 0), role="actuation")
+    wheel.tube("paint", [(0.1 * math.cos(math.pi / 8 * i), 0.5, 0.1 * math.sin(math.pi / 8 * i)) for i in range(17)], 0.01, n=8)
+    for a in (0, math.pi / 2):
+        wheel.cyl("paint", (-0.1 * math.cos(a), 0.5, -0.1 * math.sin(a)), (0.1 * math.cos(a), 0.5, 0.1 * math.sin(a)), 0.006, n=6)
+
+
+def m_pump(m):
+    m.part("base", "Base frame", "A steel frame that holds the pump and the motor in line.", move=(0, -0.3, 0), role="support").box("steel", -0.6, 0.6, 0, 0.06, -0.2, 0.2)
+    casing = m.part("casing", "Volute casing", "A snail-shaped shell around the impeller. It collects the water thrown outwards and turns its speed into pressure.", move=(-0.3, 0, 0), role="casing")
+    casing.cyl("paint", (-0.48, 0.28, 0), (-0.34, 0.28, 0), 0.2, n=24)
+    casing.cyl("paint", (-0.41, 0.28, 0.1), (-0.41, 0.62, 0.1), 0.06, n=14)
+    casing.cyl("paint", (-0.41, 0.6, 0.1), (-0.41, 0.62, 0.1), 0.1, n=18)
+    suction = m.part("suction", "Suction inlet", "The water enters here, at the centre of the impeller.", move=(-0.6, 0, 0), role="inlet")
+    suction.cyl("paint", (-0.6, 0.28, 0), (-0.48, 0.28, 0), 0.07, n=14)
+    suction.cyl("paint", (-0.62, 0.28, 0), (-0.6, 0.28, 0), 0.11, n=18)
+    imp = m.part("impeller", "Impeller", "A wheel with curved vanes that the motor spins. It flings the water outwards. It is inside the casing; hide the casing to see it.", move=(-0.3, 0.6, 0), role="rotor")
+    imp.cyl("chrome", (-0.43, 0.28, 0), (-0.39, 0.28, 0), 0.16, n=20)
+    m.part("coupling", "Shaft and coupling", "The shaft of the pump joined to the shaft of the motor.", move=(0, 0.3, 0), role="drive").cyl("steel", (-0.34, 0.28, 0), (0.02, 0.28, 0), 0.025, n=10)
+    m.parts[-1].cyl("steel", (-0.2, 0.28, 0), (-0.1, 0.28, 0), 0.05, n=14)
+    motor = m.part("motor", "Motor", "An electric motor that turns the impeller.", concept="aeco-01067", move=(0.3, 0, 0), role="drive")
+    motor.cyl("paint", (0.02, 0.28, 0), (0.5, 0.28, 0), 0.16, n=24)
+    motor.box("paint", 0.1, 0.42, 0.06, 0.14, -0.14, 0.14)
+    motor.box("dark", 0.18, 0.32, 0.42, 0.5, -0.07, 0.07)
+
+
+def m_chiller(m):
+    m.part("base", "Base frame", "Steel rails that carry the machine, on vibration pads.", move=(0, -0.5, 0), role="support").box("steel", -1.8, 1.8, 0, 0.12, -0.7, 0.7)
+    ev = m.part("evaporator", "Evaporator", "A shell full of tubes. The building's water runs through the tubes and is chilled by cold refrigerant boiling around them.", move=(0, 0, 0.6), role="heat exchange")
+    ev.cyl("paint", (-1.6, 0.5, 0.35), (1.6, 0.5, 0.35), 0.32, n=24)
+    for y in (0.4, 0.6):
+        ev.cyl("steel", (-1.85, y, 0.35), (-1.6, y, 0.35), 0.07, n=12)
+    co = m.part("condenser", "Condenser", "A second shell of tubes. Here the refrigerant gives up the heat it took, to water that goes to the cooling tower.", move=(0, 0, -0.6), role="heat exchange")
+    co.cyl("paint", (-1.6, 0.5, -0.35), (1.6, 0.5, -0.35), 0.32, n=24)
+    for y in (0.4, 0.6):
+        co.cyl("steel", (-1.85, y, -0.35), (-1.6, y, -0.35), 0.07, n=12)
+    comp = m.part("compressor", "Compressor", "It draws refrigerant gas from the evaporator and squeezes it, which makes it hot, and sends it to the condenser. It uses most of the electricity.", move=(0, 0.7, 0), role="drive")
+    comp.cyl("dark", (-0.9, 1.15, 0), (0.3, 1.15, 0), 0.3, n=24)
+    comp.cyl("paint", (0.3, 1.15, 0), (1.0, 1.15, 0), 0.24, n=24)
+    comp.cyl("steel", (-0.5, 0.75, 0.25), (-0.5, 1.0, 0.12), 0.08, n=12)
+    comp.cyl("steel", (-0.5, 0.75, -0.25), (-0.5, 1.0, -0.12), 0.08, n=12)
+    panel = m.part("control-panel", "Control panel", "The controller and the starter. It holds the leaving water at the set temperature.", move=(0.6, 0, 0.9), role="control")
+    panel.box("paint", 1.1, 1.7, 0.9, 1.7, 0.2, 0.5)
+    panel.box("dark", 1.2, 1.45, 1.35, 1.55, 0.5, 0.51)
+
+
+def m_boiler(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("casing", "Casing", "An insulated steel jacket.", move=(0, 0, 0), role="casing").solid(
+        "paint", cut(solid_box(-0.5, 0.5, 0.1, 1.5, -0.4, 0.4), solid_box(-0.46, 0.46, 0.14, 1.46, -0.36, 0.36), solid(lambda s: s.cyl(None, (0.15, 1.3, 0), (0.15, 2, 0), 0.1, n=16))))
+    m.part("burner", "Burner", "It mixes gas with air and burns it. The flame fires into the combustion chamber.", move=(-0.7, 0, 0), role="heat source").box("dark", -0.8, -0.46, 0.3, 0.6, -0.15, 0.15)
+    m.parts[-1].cyl("steel", (-0.46, 0.45, 0), (-0.3, 0.45, 0), 0.08, n=14)
+    m.part("combustion-chamber", "Combustion chamber", "The space where the flame burns.", move=(0, 0, 0), role="heat source").solid(
+        "steel", cut(solid(lambda s: s.cyl(None, (-0.3, 0.45, 0), (0.35, 0.45, 0), 0.2, n=20)), solid(lambda s: s.cyl(None, (-0.4, 0.45, 0), (0.33, 0.45, 0), 0.18, n=20))))
+    hx = m.part("heat-exchanger", "Heat exchanger", "Rows of tubes above the flame. The water of the heating system runs through them and takes up the heat of the hot gases.", move=(0, 0, 0), role="heat exchange")
+    for y in (0.8, 0.92, 1.04, 1.16):
+        for z in (-0.24, -0.12, 0, 0.12, 0.24):
+            hx.cyl("chrome", (-0.4, y, z), (0.4, y, z), 0.03, n=8)
+    m.part("flue", "Flue outlet", "The burnt gases leave here to the chimney.", move=(0, 0.6, 0), role="exhaust").solid(
+        "galvanized", cut(solid(lambda s: s.cyl(None, (0.15, 1.46, 0), (0.15, 1.9, 0), 0.1, n=16)), solid(lambda s: s.cyl(None, (0.15, 1.4, 0), (0.15, 2, 0), 0.09, n=16))))
+    pipes = m.part("water-connections", "Supply and return", "Cooler water comes back from the building through the lower pipe and leaves hot through the upper one.", concept="aeco-00813", move=(0.6, 0, 0), role="piping")
+    for y in (0.8, 1.16):
+        pipes.cyl("steel", (0.4, y, 0.2), (0.8, y, 0.2), 0.045, n=12)
+    m.part("base", "Base", "A plinth under the boiler.", move=(0, -0.4, 0), role="support").box("concrete", -0.6, 0.6, 0, 0.1, -0.5, 0.5)
+
+
+def m_fan_coil_unit(m):
+    m.cut = (-1, 0, 0, 0.0)
+    m.part("casing", "Casing", "A sheet-metal box, here the kind that stands under a window.", move=(0, 0, 0.5), role="casing").solid(
+        "paint", cut(solid_box(-0.6, 0.6, 0, 0.6, 0, 0.22), solid_box(-0.58, 0.58, -0.1, 0.58, 0.02, 0.2), solid_box(-0.5, 0.5, 0.5, 0.7, 0.05, 0.17)))
+    m.part("filter", "Filter", "The room air is drawn in at the bottom through a filter.", move=(0, -0.3, 0), role="air treatment").box("dark", -0.56, 0.56, 0.02, 0.04, 0.03, 0.19)
+    fan = m.part("fan", "Fan", "A long drum fan with a small motor. It blows the room air up through the coil.", concept="aeco-01067", move=(0, 0, 0), role="air mover")
+    fan.cyl("galvanized", (-0.5, 0.15, 0.11), (0.3, 0.15, 0.11), 0.07, n=16)
+    fan.cyl("dark", (0.3, 0.15, 0.11), (0.5, 0.15, 0.11), 0.05, n=12)
+    coil = m.part("coil", "Coil", "Finned tubes with chilled or hot water in them. The air is cooled or heated as it passes.", move=(0, 0, 0), role="heat exchange")
+    coil.box("aluminium", -0.55, 0.55, 0.32, 0.42, 0.03, 0.19)
+    m.part("drain-pan", "Drain pan", "A tray under the coil. Water that condenses on the cold fins drips into it and is led away.", move=(0, 0, 0), role="drainage").solid(
+        "galvanized", cut(solid_box(-0.57, 0.57, 0.27, 0.31, 0.025, 0.195), solid_box(-0.56, 0.56, 0.28, 0.4, 0.035, 0.185)))
+    m.part("grille", "Supply grille", "The air returns to the room through the grille on top.", move=(0, 0.3, 0), role="outlet").box("dark", -0.5, 0.5, 0.59, 0.605, 0.05, 0.17)
+    pipes = m.part("water-pipes", "Water pipes", "Supply and return pipes to the coil, with a valve that the room thermostat opens and closes.", concept="aeco-00813", move=(0.4, 0, 0), role="piping")
+    for y in (0.34, 0.4):
+        pipes.cyl("chrome", (0.55, y, 0.1), (0.75, y, 0.1), 0.012, n=8)
+
+
+def m_vav_box(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("inlet", "Inlet collar", "A round collar where the supply duct connects. A sensor in it measures how much air is flowing.", move=(-0.4, 0, 0), role="inlet").solid(
+        "galvanized", cut(solid(lambda s: s.cyl(None, (-0.75, 0.2, 0), (-0.4, 0.2, 0), 0.125, n=24)), solid(lambda s: s.cyl(None, (-1, 0.2, 0), (0, 0.2, 0), 0.12, n=24))))
+    m.part("damper", "Damper", "A round blade that turns in the collar. More open lets more air into the zone; that is how the box controls the temperature.",
+           move=(-0.4, 0.5, 0), role="control").bar("steel", (-0.57, 0.12, 0), (-0.5, 0.28, 0), 0.2, 0.006, up=(0, 0, 1))
+    m.part("actuator", "Actuator and controller", "A small motor that turns the damper, and the controller that tells it how far, from the room thermostat.",
+           move=(-0.4, 0, 0.5), role="control").box("dark", -0.65, -0.45, 0.12, 0.28, 0.13, 0.25)
+    m.part("casing", "Casing", "An insulated sheet-metal box. The lining quiets the air.", move=(0, 0, 0), role="casing").solid(
+        "galvanized", cut(solid_box(-0.4, 0.5, 0, 0.4, -0.3, 0.3), solid_box(-0.38, 0.6, 0.02, 0.38, -0.28, 0.28), solid(lambda s: s.cyl(None, (-1, 0.2, 0), (0, 0.2, 0), 0.12, n=24))))
+    coil = m.part("reheat-coil", "Reheat coil", "A small hot-water coil at the outlet. It warms the air when the zone needs heat.", move=(0.4, 0, 0), role="heat exchange")
+    coil.box("aluminium", 0.5, 0.6, 0.02, 0.38, -0.28, 0.28)
+    for y in (0.1, 0.3):
+        coil.cyl("chrome", (0.55, y, 0.28), (0.55, y, 0.4), 0.012, n=8)
+    m.part("outlet", "Outlet", "The duct to the room diffusers connects here.", concept="aeco-00971", move=(0.8, 0, 0), role="outlet").solid(
+        "galvanized", cut(solid_box(0.6, 0.85, 0, 0.4, -0.3, 0.3), solid_box(0.5, 0.9, 0.01, 0.39, -0.29, 0.29)))
+
+
+def m_heat_pump(m):
+    m.part("pad", "Pad", "A concrete pad outside the building.", move=(0, -0.4, 0), role="support").box("concrete", -0.6, 0.6, 0, 0.08, -0.35, 0.35)
+    m.part("cabinet", "Cabinet", "The outdoor unit of a split heat pump.", move=(0, 0, -0.3), role="casing").solid(
+        "paint", cut(solid_box(-0.5, 0.5, 0.08, 0.88, -0.2, 0.2), solid_box(-0.48, 0.48, 0.1, 0.86, -0.18, 0.3), solid_box(-0.48, 0.2, 0.1, 0.86, -0.3, 0)))
+    m.part("outdoor-coil", "Outdoor coil", "Finned tubes at the back. In winter the refrigerant takes heat from the outside air here; in summer it gives heat off here.",
+           move=(0, 0, -0.7), role="heat exchange").box("aluminium", -0.47, 0.2, 0.11, 0.85, -0.2, -0.16)
+    fan = m.part("fan", "Fan", "It draws outside air through the coil.", move=(0, 0, 0.5), role="air mover")
+    fan.cyl("dark", (-0.14, 0.48, 0.02), (-0.14, 0.48, 0.06), 0.3, n=24)
+    fan.cyl("steel", (-0.14, 0.48, -0.1), (-0.14, 0.48, 0.02), 0.06, n=12)
+    m.part("fan-guard", "Fan guard", "A grille over the fan.", move=(0, 0, 0.9), role="guard").solid("dark", cut(solid_box(-0.48, 0.2, 0.1, 0.86, 0.18, 0.2),
+                                                                                                         *[solid_box(-0.46 + 0.065 * i, -0.46 + 0.065 * i + 0.05, 0.12, 0.84, 0, 1) for i in range(10)]))
+    comp = m.part("compressor", "Compressor", "The pump of the refrigerant circuit. It raises the refrigerant to a pressure and temperature at which it gives up its heat.", move=(0.5, 0, 0.3), role="drive")
+    comp.cyl("dark", (0.34, 0.12, 0), (0.34, 0.5, 0), 0.1, n=16)
+    m.part("reversing-valve", "Reversing valve", "A valve that swaps the direction of the refrigerant. It is what lets one machine both heat and cool.",
+           concept="aeco-00814", move=(0.5, 0.4, 0.3), role="control").cyl("chrome", (0.26, 0.62, 0), (0.42, 0.62, 0), 0.03, n=10)
+    lines = m.part("refrigerant-lines", "Refrigerant lines", "Two copper pipes to the indoor unit.", concept="aeco-00813", move=(0.7, 0, 0), role="piping")
+    for y in (0.2, 0.28):
+        lines.cyl("chrome", (0.5, y, -0.1), (0.75, y, -0.1), 0.012, n=8)
+
+
+def m_air_terminal(m):
+    m.cut = (-1, 0, 0, 0.0)
+    m.part("neck", "Neck", "A round collar on top. The duct from the system connects to it.", move=(0, 0.3, 0), role="inlet").solid(
+        "galvanized", cut(solid(lambda s: s.cyl(None, (0, 0.1, 0), (0, 0.3, 0), 0.125, n=24)), solid(lambda s: s.cyl(None, (0, 0, 0), (0, 0.4, 0), 0.12, n=24))))
+    m.part("plenum", "Back pan", "A shallow pan that spreads the air from the neck to the whole face.", move=(0, 0.1, 0), role="casing").solid(
+        "galvanized", cut(solid_loft([[(-0.295, 0, -0.295), (0.295, 0, -0.295), (0.295, 0, 0.295), (-0.295, 0, 0.295)], [(-0.16, 0.1, -0.16), (0.16, 0.1, -0.16), (0.16, 0.1, 0.16), (-0.16, 0.1, 0.16)]]),
+                          solid_loft([[(-0.285, -0.01, -0.285), (0.285, -0.01, -0.285), (0.285, -0.01, 0.285), (-0.285, -0.01, 0.285)], [(-0.15, 0.09, -0.15), (0.15, 0.09, -0.15), (0.15, 0.09, 0.15), (-0.15, 0.09, 0.15)]]),
+                          solid(lambda s: s.cyl(None, (0, 0, 0), (0, 0.4, 0), 0.12, n=24))))
+    cones = m.part("cones", "Cones", "Nested square cones in the face. They turn the air sideways, so that it runs along the ceiling and mixes with the room air before it reaches people.",
+                   move=(0, -0.25, 0), role="air pattern")
+    for a, b, y in ((0.28, 0.2, 0.0), (0.2, 0.12, -0.0), (0.12, 0.04, 0.0)):
+        outer = solid_loft([[(-a, 0, -a), (a, 0, -a), (a, 0, a), (-a, 0, a)], [(-b, 0.06, -b), (b, 0.06, -b), (b, 0.06, b), (-b, 0.06, b)]])
+        inner = solid_loft([[(-a + 0.012, -0.01, -a + 0.012), (a - 0.012, -0.01, -a + 0.012), (a - 0.012, -0.01, a - 0.012), (-a + 0.012, -0.01, a - 0.012)],
+                            [(-b + 0.012, 0.07, -b + 0.012), (b - 0.012, 0.07, -b + 0.012), (b - 0.012, 0.07, b - 0.012), (-b + 0.012, 0.07, b - 0.012)]])
+        cones.solid("paint", cut(outer, inner))
+    m.part("frame", "Frame", "A flat border, 600 mm square, that lies in the ceiling grid like a tile.", concept="aeco-00805", move=(0, 0, 0), role="frame").solid(
+        "paint", frame_ring(-0.297, 0.297, -0.297, 0.297, 0, 0.004, 0.02).rotate((90, 0, 0)))
+
+
+def m_switchboard(m):
+    m.part("base", "Base channel", "A steel sill bolted to the floor.", move=(0, -0.4, 0), role="support").box("steel", -1.35, 1.35, 0, 0.08, -0.4, 0.4)
+    for i, (pid, label, note) in enumerate((("main-section", "Main section", "The power from the utility transformer comes in here, through the main breaker, which can cut off the whole building."),
+                                            ("distribution-section-1", "Distribution section", "A column of feeder breakers. Each feeds a panelboard, a motor or another large load."),
+                                            ("distribution-section-2", "Distribution section", "A second column of feeder breakers."))):
+        x0 = -1.35 + 0.9 * i
+        sec = m.part(pid, label, note, move=(0, 0, 0), role="enclosure")
+        sec.solid("paint", cabinet(x0 + 0.005, x0 + 0.895, 0.08, 2.3, -0.4, 0.4))
+    bus = m.part("bus", "Bus bars", "Thick copper bars along the top, one for each phase. They carry the current from the main section to every breaker.", move=(0, 0.5, 0), role="conductor")
+    for z in (-0.2, -0.1, 0.0):
+        bus.box("chrome", -1.25, 1.25, 1.95, 2.05, z - 0.008, z + 0.008)
+    m.part("main-breaker", "Main breaker", "A large breaker that carries the whole load of the building.", concept="aeco-01068", move=(0, 0, 0.6), role="protection").box("dark", -1.2, -0.6, 1.0, 1.6, 0.1, 0.38)
+    feeders = m.part("feeder-breakers", "Feeder breakers", "Smaller breakers, one for each outgoing feeder.", concept="aeco-01068", move=(0, 0, 0.6), role="protection")
+    for x0 in (-0.35, 0.55):
+        for j in range(5):
+            feeders.box("dark", x0, x0 + 0.5, 0.35 + 0.3 * j, 0.6 + 0.3 * j, 0.15, 0.38)
+    m.part("meter", "Metering", "Meters that show voltage, current and energy.", move=(0, 0.3, 0.6), role="measurement").box("dark", -1.1, -0.7, 1.7, 1.9, 0.3, 0.38)
+
+
+def m_panelboard(m):
+    m.poster_pull = 1.0
+    m.part("enclosure", "Enclosure", "A steel box fixed to the wall, with knockouts for the conduits.", move=(0, 0, -0.3), role="enclosure").solid("galvanized", cabinet(-0.25, 0.25, 0, 1.0, 0, 0.14, t=0.008))
+    bus = m.part("bus", "Bus bars", "Copper bars down the middle. The breakers clip onto them.", move=(0, 0, 0), role="conductor")
+    for x in (-0.03, 0, 0.03):
+        bus.box("chrome", x - 0.008, x + 0.008, 0.12, 0.8, 0.03, 0.045)
+    m.part("main-breaker", "Main breaker", "It switches the whole panel off, and trips if the panel draws too much.", concept="aeco-01068", move=(0, 0.2, 0.3), role="protection").box("dark", -0.08, 0.08, 0.82, 0.95, 0.045, 0.11)
+    br = m.part("branch-breakers", "Branch breakers", "Two columns of small breakers. Each protects one branch circuit to lights, receptacles or a machine.", concept="aeco-01068", move=(0, 0, 0.3), role="protection")
+    for s in (-1, 1):
+        for j in range(12):
+            y = 0.14 + 0.055 * j
+            br.box("dark", min(s * 0.045, s * 0.17), max(s * 0.045, s * 0.17), y, y + 0.05, 0.045, 0.11)
+    bars = m.part("neutral-and-ground", "Neutral and ground bars", "Two bars with screws, where the neutral and the ground wires of every circuit end.", move=(0, 0, 0.15), role="termination")
+    for x in (-0.21, 0.21):
+        bars.box("chrome", x - 0.012, x + 0.012, 0.2, 0.7, 0.01, 0.03)
+    m.part("dead-front", "Dead front", "A cover over everything live. Only the breaker handles come through it.", move=(0, 0, 0.6), role="cover").solid(
+        "paint", cut(solid_box(-0.24, 0.24, 0.01, 0.99, 0.11, 0.115), solid_box(-0.18, 0.18, 0.13, 0.81, 0, 1), solid_box(-0.085, 0.085, 0.82, 0.95, 0, 1)))
+    m.part("door", "Door", "A hinged door with the circuit directory inside.", move=(0, 0, 0.9), role="cover").box("paint", -0.27, 0.27, -0.02, 1.02, 0.14, 0.148)
+
+
+def m_transformer(m):
+    m.poster_pull = 1.0
+    m.cut = (0, 0, -1, 0.0)
+    m.part("enclosure", "Enclosure", "A ventilated steel case. Air rises through it and cools the coils.", move=(0, 0, 0.9), role="enclosure").solid(
+        "paint", cut(solid_box(-0.5, 0.5, 0.06, 1.0, -0.3, 0.3), solid_box(-0.48, 0.48, 0.0, 0.98, -0.28, 0.28)))
+    core = m.part("core", "Core", "A frame of thin steel sheets stacked together. It carries the magnetic field from one coil to the other.", move=(0, 0, 0), role="magnetic circuit")
+    core.box("dark", -0.4, 0.4, 0.12, 0.2, -0.06, 0.06)
+    core.box("dark", -0.4, 0.4, 0.78, 0.86, -0.06, 0.06)
+    for x in (-0.3, 0, 0.3):
+        core.box("dark", x - 0.05, x + 0.05, 0.2, 0.78, -0.06, 0.06)
+    hv = m.part("primary-windings", "Primary windings", "The outer coils, of many turns of thin wire. The supply at the higher voltage is connected to them.", concept="aeco-00828", move=(0, 0, 0), role="winding", voltage="higher")
+    lv = m.part("secondary-windings", "Secondary windings", "The inner coils, of fewer turns of thicker wire. The lower voltage for the building is taken from them. The ratio of the turns sets the ratio of the voltages.",
+                concept="aeco-00828", move=(0, 0, 0), role="winding", voltage="lower")
+    for x in (-0.3, 0, 0.3):
+        hv.solid("chrome", cut(solid(lambda s: s.cyl(None, (x, 0.24, 0), (x, 0.74, 0), 0.13, n=20)), solid(lambda s: s.cyl(None, (x, 0, 0), (x, 1, 0), 0.105, n=20))))
+        lv.solid("galvanized", cut(solid(lambda s: s.cyl(None, (x, 0.22, 0), (x, 0.76, 0), 0.1, n=20)), solid(lambda s: s.cyl(None, (x, 0, 0), (x, 1, 0), 0.075, n=20))))
+    m.part("base", "Base", "Steel channels that carry the weight.", move=(0, -0.3, 0), role="support").box("steel", -0.5, 0.5, 0, 0.06, -0.3, 0.3)
+
+
+def m_generator(m):
+    m.part("base-tank", "Base and fuel tank", "A steel frame with the diesel tank built into it.", move=(0, -0.5, 0), role="support").box("dark", -1.6, 1.6, 0, 0.3, -0.55, 0.55)
+    eng = m.part("engine", "Engine", "A diesel engine. It starts by itself within seconds when the utility power fails.", move=(0, 0, 0), role="prime mover")
+    eng.box("paint", -0.7, 0.5, 0.3, 1.1, -0.35, 0.35)
+    eng.box("dark", -0.6, 0.4, 1.1, 1.25, -0.25, 0.25)
+    alt = m.part("alternator", "Alternator", "The machine that the engine turns. It makes the electric power.", concept="aeco-01067", move=(0.5, 0, 0), role="generation")
+    alt.cyl("paint", (0.5, 0.75, 0), (1.3, 0.75, 0), 0.35, n=24)
+    alt.box("paint", 0.6, 1.2, 0.3, 0.45, -0.3, 0.3)
+    rad = m.part("radiator", "Radiator and fan", "It cools the engine.", move=(-0.6, 0, 0), role="cooling")
+    rad.box("aluminium", -1.2, -1.05, 0.35, 1.35, -0.45, 0.45)
+    rad.cyl("dark", (-1.05, 0.85, 0), (-0.98, 0.85, 0), 0.38, n=20)
+    rad.cyl("steel", (-0.98, 0.85, 0), (-0.7, 0.85, 0), 0.05, n=10)
+    ex = m.part("exhaust", "Exhaust and silencer", "The exhaust pipe with a silencer.", move=(0, 0.6, 0), role="exhaust")
+    ex.cyl("galvanized", (-0.3, 1.25, 0.15), (-0.3, 1.5, 0.15), 0.05, n=12)
+    ex.cyl("galvanized", (-0.6, 1.55, 0.15), (0.5, 1.55, 0.15), 0.12, n=16)
+    m.part("control-panel", "Control panel", "It watches the utility supply, starts the engine and shows what the set is doing.", move=(0.6, 0.3, 0.5), role="control").box("paint", 1.3, 1.55, 0.6, 1.3, -0.3, 0.3)
+    m.part("battery", "Starting battery", "A battery for the starter motor, kept charged at all times.", move=(0, 0, 0.7), role="starting").box("dark", -0.2, 0.2, 0.3, 0.5, 0.38, 0.52)
+
+
+def m_luminaire(m):
+    m.cut = (-1, 0, 0, 0.0)
+    m.part("housing", "Housing", "A steel pan, 600 by 600 mm, that lies in the ceiling grid.", move=(0, 0.3, 0), role="housing").solid(
+        "paint", cut(solid_box(-0.297, 0.297, 0, 0.08, -0.297, 0.297), solid_box(-0.29, 0.29, -0.1, 0.073, -0.29, 0.29)))
+    led = m.part("led-boards", "LED boards", "Strips of light-emitting diodes on the inside of the pan. They are the light source.", move=(0, 0.05, 0), role="light source")
+    for z in (-0.18, 0, 0.18):
+        led.box("chrome", -0.27, 0.27, 0.066, 0.073, z - 0.02, z + 0.02)
+    m.part("diffuser", "Diffuser", "A milky sheet across the opening. It spreads the light of the small bright LEDs into an even glow, so that it does not dazzle.",
+           move=(0, -0.3, 0), role="optics").box("glass", -0.288, 0.288, 0.004, 0.01, -0.288, 0.288)
+    m.part("driver", "Driver", "A small power supply on the back. It turns the mains supply into the steady low-voltage current that LEDs need, and it dims them.",
+           move=(0, 0.6, 0), role="power").box("dark", -0.1, 0.1, 0.08, 0.115, -0.25, -0.17)
+    m.part("frame", "Frame", "The rim that shows in the ceiling.", move=(0, -0.15, 0), role="trim").solid("paint", frame_ring(-0.297, 0.297, -0.297, 0.297, 0, 0.004, 0.012).rotate((90, 0, 0)))
+
+
+def m_wire_and_cable(m):
+    m.part("jacket", "Jacket", "The outer sheath. It holds the conductors together and protects them from damage.", move=(-0.5, 0, 0), role="protection").solid(
+        "plastic", cut(solid(lambda s: s.cyl(None, (-0.6, 0, 0), (0.0, 0, 0), 0.03, n=20)), solid(lambda s: s.cyl(None, (-1, 0, 0), (1, 0, 0), 0.025, n=20))))
+    ins = m.part("insulation", "Insulation", "A plastic coat on each conductor. It keeps the conductors from touching each other, and its colour tells which is which.", move=(-0.2, 0, 0), role="insulation")
+    cu = m.part("conductors", "Conductors", "Strands of copper. They carry the current. A thicker conductor carries more current without overheating.", move=(0.2, 0, 0), role="conductor")
+    gnd = m.part("ground-wire", "Ground wire", "A bare copper wire. It carries no current in normal use; in a fault it gives the current a safe path, so that the breaker trips.", move=(0.3, 0.1, 0), role="grounding")
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.5
+        y, z = 0.0125 * math.cos(a), 0.0125 * math.sin(a)
+        ins.solid("dark", cut(solid(lambda s: s.cyl(None, (-0.6, y, z), (0.25, y, z), 0.0095, n=14)), solid(lambda s: s.cyl(None, (-1, y, z), (1, y, z), 0.006, n=14))))
+        cu.cyl("chrome", (-0.6, y, z), (0.45, y, z), 0.006, n=12)
+    gnd.cyl("chrome", (-0.6, 0, 0), (0.4, 0, 0), 0.003, n=8)
+
+
+def m_ups(m):
+    m.poster_pull = 1.0
+    m.part("cabinet", "Cabinet", "A steel cabinet about the size of a tall cupboard.", move=(0, 0, -0.4), role="enclosure").solid("paint", cabinet(-0.4, 0.4, 0, 1.9, -0.4, 0.4))
+    m.part("rectifier", "Rectifier", "It turns the alternating current of the utility into direct current, which charges the batteries and feeds the inverter.",
+           move=(0, 0, 0.3), role="conversion", order="1").box("galvanized", -0.34, 0.34, 1.45, 1.8, -0.3, 0.3)
+    bat = m.part("batteries", "Batteries", "Shelves of batteries. When the utility fails they feed the inverter at once, for the minutes it takes a generator to start.", move=(0, 0, 0.6), role="energy storage", order="2")
+    for y in (0.08, 0.42, 0.76):
+        for x in (-0.33, -0.1, 0.13):
+            bat.box("dark", x, x + 0.2, y, y + 0.26, -0.3, 0.3)
+    m.part("inverter", "Inverter", "It turns the direct current back into clean alternating current for the load. The load is always fed from here, so it sees no break.",
+           move=(0, 0, 0.3), role="conversion", order="3").box("galvanized", -0.34, 0.34, 1.08, 1.4, -0.3, 0.3)
+    m.part("bypass", "Static bypass", "A fast switch that connects the load straight to the utility if the unit itself fails or is serviced.",
+           move=(0, 0.3, 0.3), role="switching").box("steel", -0.34, 0.34, 1.82, 1.87, -0.3, 0.3)
+    door = m.part("door", "Door and display", "The door, with a display that shows the load and the battery time left.", move=(0, 0, 1.0), role="cover")
+    door.box("paint", -0.4, 0.4, 0, 1.9, 0.4, 0.42)
+    door.box("dark", -0.15, 0.15, 1.45, 1.65, 0.42, 0.425)
+
+
+def m_conduit(m):
+    m.part("conduit", "Conduit", "A thin steel tube, bent to turn a corner. Wires are pulled through it after it is fixed.", move=(0, 0, 0), role="raceway").solid(
+        "galvanized", cut(join([solid(lambda s: s.cyl(None, (-0.9, 0, 0), (0.3, 0, 0), 0.0135, n=16)), solid(lambda s: s.cyl(None, (0.45, 0.15, 0), (0.45, 0.8, 0), 0.0135, n=16))]),
+                          solid(lambda s: s.cyl(None, (-1, 0, 0), (0.31, 0, 0), 0.0115, n=16)), solid(lambda s: s.cyl(None, (0.45, 0.14, 0), (0.45, 1, 0), 0.0115, n=16))))
+    m.parts[-1].tube("galvanized", [(0.3 + 0.15 * math.sin(math.pi / 2 * i / 8), 0.15 - 0.15 * math.cos(math.pi / 2 * i / 8), 0) for i in range(9)], 0.0135, n=16)
+    m.part("coupling", "Coupling", "A short sleeve that joins two lengths.", move=(0, 0.15, 0), role="fitting").solid(
+        "steel", cut(solid(lambda s: s.cyl(None, (-0.5, 0, 0), (-0.44, 0, 0), 0.018, n=16)), solid(lambda s: s.cyl(None, (-1, 0, 0), (0, 0, 0), 0.0136, n=16))))
+    straps = m.part("straps", "Straps", "Clips that fix the conduit to the wall or the ceiling at set distances.", move=(0, 0, 0.2), role="support")
+    for x in (-0.7, -0.1):
+        straps.box("steel", x - 0.012, x + 0.012, -0.016, 0.016, -0.02, 0.016)
+    box = m.part("box", "Junction box", "A steel box where the conduit ends. Wires are joined here, or a device is mounted on it.", concept="aeco-01066", move=(0, 0.3, 0), role="termination")
+    box.solid("galvanized", cabinet(0.4, 0.5, 0.8, 0.9, -0.025, 0.03, t=0.002))
+    wires = m.part("wires", "Wires", "Three insulated wires in the tube.", concept="aeco-00828", move=(-0.4, 0, 0), role="conductor")
+    for dy, dz in ((0.004, 0), (-0.003, 0.004), (-0.003, -0.004)):
+        wires.cyl("dark", (-1.1, dy, dz), (-0.6, dy, dz), 0.003, n=6)
+
+
+def m_receptacle(m):
+    m.part("box", "Device box", "A box set in the wall. The cable or conduit of the circuit ends in it.", move=(0, 0, -0.12), role="enclosure").solid("galvanized", cabinet(-0.028, 0.028, -0.05, 0.05, -0.05, 0, t=0.002))
+    body = m.part("receptacle", "Receptacle", "The device itself, with two outlets. Each has two slots for the blades of a plug and a round hole for its ground pin.", move=(0, 0, 0), role="device")
+    slots = []
+    for y in (-0.02, 0.02):
+        slots += [solid_box(-0.0075, -0.0055, y - 0.002, y + 0.006, 0, 1), solid_box(0.0055, 0.0075, y - 0.002, y + 0.005, 0, 1), solid(lambda s: s.cyl(None, (0, y - 0.008, 0), (0, y - 0.008, 1), 0.0025, n=10))]
+    body.solid("paint", cut(join([solid_box(-0.017, 0.017, -0.036, 0.036, -0.02, 0.008), solid_box(-0.017, 0.017, -0.036, 0.036, 0.008, 0.012)]), *slots))
+    m.part("yoke", "Mounting strap", "A metal strap behind the face. It is screwed to the box and bonded to ground.", move=(0, 0, -0.04), role="mounting").box("chrome", -0.01, 0.01, -0.052, 0.052, 0.0, 0.002)
+    term = m.part("terminals", "Terminal screws", "Screws on the sides, where the hot, the neutral and the ground wire are fixed.", concept="aeco-00828", move=(0.05, 0, 0), role="termination")
+    for y in (-0.015, 0.015):
+        for s in (-1, 1):
+            term.cyl("chrome", (s * 0.017, y, -0.01), (s * 0.021, y, -0.01), 0.004, n=8)
+    m.part("cover-plate", "Cover plate", "The plate on the wall around the outlets.", move=(0, 0, 0.1), role="cover").solid(
+        "plastic", cut(solid_box(-0.035, 0.035, -0.057, 0.057, 0.008, 0.011), solid_box(-0.0175, 0.0175, -0.0365, 0.0365, 0, 1)))
+
+
+def m_electric_motor(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("frame", "Frame", "A cast housing with cooling fins and feet.", move=(0, 0, 0), role="housing").solid(
+        "paint", cut(join([solid(lambda s: s.cyl(None, (-0.2, 0.16, 0), (0.2, 0.16, 0), 0.15, n=28)), solid_box(-0.15, 0.15, 0, 0.04, -0.14, 0.14)]),
+                     solid(lambda s: s.cyl(None, (-0.18, 0.16, 0), (0.18, 0.16, 0), 0.13, n=28)), solid(lambda s: s.cyl(None, (-1, 0.16, 0), (1, 0.16, 0), 0.02, n=12))))
+    m.part("stator", "Stator", "A ring of steel with coils of copper wire in it. It does not move. Current in the coils makes a magnetic field that turns round and round.",
+           concept="aeco-00828", move=(0, 0, 0), role="field").solid("chrome", cut(solid(lambda s: s.cyl(None, (-0.13, 0.16, 0), (0.13, 0.16, 0), 0.13, n=28)), solid(lambda s: s.cyl(None, (-1, 0.16, 0), (1, 0.16, 0), 0.085, n=28))))
+    m.part("rotor", "Rotor", "A steel drum on the shaft. The turning field of the stator drags it round.", move=(0.5, 0, 0), role="rotating part").cyl("steel", (-0.12, 0.16, 0), (0.12, 0.16, 0), 0.082, n=24)
+    m.part("shaft", "Shaft", "It carries the rotor and comes out at one end, where the fan, pump or gearbox is fixed to it.", move=(0.5, 0, 0), role="output").cyl("steel", (-0.26, 0.16, 0), (0.36, 0.16, 0), 0.018, n=12)
+    fan = m.part("fan-and-cover", "Fan and cover", "A small fan on the back of the shaft. It blows air over the fins.", move=(-0.3, 0, 0), role="cooling")
+    fan.solid("dark", cut(solid(lambda s: s.cyl(None, (-0.3, 0.16, 0), (-0.2, 0.16, 0), 0.15, n=28)), solid(lambda s: s.cyl(None, (-0.29, 0.16, 0), (-0.1, 0.16, 0), 0.14, n=28))))
+    fan.cyl("galvanized", (-0.26, 0.16, 0), (-0.23, 0.16, 0), 0.12, n=16)
+    m.part("terminal-box", "Terminal box", "The box where the supply cable is connected.", move=(0, 0.3, 0), role="connection").box("paint", -0.07, 0.07, 0.3, 0.38, -0.06, 0.06)
+
+
+def m_circuit_breaker(m):
+    m.cut = (-1, 0, 0, 0.0)
+    m.part("case", "Case", "A moulded plastic case.", move=(0, 0, 0), role="enclosure").solid(
+        "dark", cut(solid_box(-0.009, 0.009, 0, 0.09, 0, 0.07), solid_box(-0.007, 0.007, 0.004, 0.086, 0.004, 0.066), solid_box(-0.004, 0.004, 0.035, 0.055, 0.06, 1)))
+    m.part("handle", "Handle", "The switch. Up is on and down is off. After a trip it rests in the middle, and a person resets it by hand.", move=(0, 0, 0.05), role="operation").box("paint", -0.0035, 0.0035, 0.04, 0.05, 0.05, 0.082)
+    con = m.part("contacts", "Contacts", "A fixed and a moving piece of metal. Touching, they pass the current; pulled apart, they break the circuit.", move=(0, 0, 0), role="switching")
+    con.box("chrome", -0.004, 0.004, 0.062, 0.066, 0.03, 0.045)
+    con.bar("chrome", (0, 0.045, 0.045), (0, 0.062, 0.04), 0.006, 0.003, up=(1, 0, 0))
+    m.part("bimetal", "Bimetal strip", "A strip of two metals. A current that stays a little too high warms it until it bends and trips the latch.",
+           move=(0, 0, 0), role="trip", detects="overload").box("galvanized", -0.003, 0.003, 0.012, 0.04, 0.02, 0.022)
+    m.part("coil", "Magnetic coil", "A coil of thick wire. The sudden rush of a short circuit makes it a strong magnet, which trips the latch at once.",
+           move=(0, 0, 0), role="trip", detects="short circuit").cyl("chrome", (0, 0.012, 0.035), (0, 0.034, 0.035), 0.006, n=12)
+    m.part("arc-chute", "Arc chute", "A stack of small steel plates. When the contacts part, a spark jumps between them; the plates split it up and cool it until it goes out.",
+           move=(0, 0, 0), role="arc quenching").box("steel", -0.006, 0.006, 0.07, 0.084, 0.012, 0.03)
+    term = m.part("terminals", "Terminals", "A clip at one end grips the bus bar of the panel. A screw at the other end holds the wire of the circuit.", move=(0, 0.02, 0), role="connection")
+    term.box("chrome", -0.005, 0.005, 0.0, 0.01, 0.006, 0.016)
+    term.box("chrome", -0.005, 0.005, 0.08, 0.09, 0.006, 0.016)
+
+
+def m_sprinkler_head(m):
+    m.part("pipe", "Branch pipe", "A piece of the pipe that feeds the sprinkler. It is always full of water under pressure.", concept="aeco-00813", move=(0, 0.04, 0), role="supply").cyl("steel", (-0.1, 0.045, 0), (0.1, 0.045, 0), 0.017, n=16)
+    m.part("body", "Body", "A threaded brass fitting with a hole of about 12 mm, the orifice.", move=(0, 0, 0), role="nozzle").solid(
+        "chrome", cut(join([solid(lambda s: s.cyl(None, (0, 0.0, 0), (0, 0.03, 0), 0.011, n=16)), solid(lambda s: s.hex_prism(None, (0, -0.008, 0), 0.014, 0.008))]),
+                      solid(lambda s: s.cyl(None, (0, -0.1, 0), (0, 0.1, 0), 0.006, n=12))))
+    m.part("cap", "Cap", "A small plug that holds the water back.", move=(0, -0.02, 0.03), role="closure").cyl("chrome", (0, -0.012, 0), (0, -0.008, 0), 0.007, n=12)
+    m.part("bulb", "Glass bulb", "A thin glass bulb full of liquid. At about 68 °C the liquid has swelled enough to burst the glass; the cap falls away and the water flows. Only the heads near the fire open.",
+           move=(0, -0.025, 0.06), role="heat-sensitive element").cyl("glass", (0, -0.036, 0), (0, -0.012, 0), 0.0025, r1=0.0035, n=10)
+    arms = m.part("frame-arms", "Frame arms", "Two arms that reach from the body down to the deflector and hold the bulb in place.", move=(0, 0, 0), role="frame")
+    for s in (-1, 1):
+        arms.tube("chrome", [(s * 0.011, -0.006, 0), (s * 0.016, -0.02, 0), (s * 0.012, -0.034, 0), (s * 0.003, -0.04, 0)], 0.0022, n=8)
+    m.part("deflector", "Deflector", "A toothed disc. The jet of water strikes it and breaks into a wide umbrella of drops.", move=(0, -0.04, 0), role="spray pattern").solid(
+        "chrome", cut(solid(lambda s: s.cyl(None, (0, -0.043, 0), (0, -0.04, 0), 0.02, n=24)),
+                      *[solid_box(-0.0015, 0.0015, -0.1, 0.1, 0.012, 0.03).rotate((0, 30 * i, 0)) for i in range(12)]))
+
+
+def m_fire_extinguisher(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("cylinder", "Cylinder", "A steel bottle that holds the agent under pressure.", move=(0, 0, 0), role="vessel").solid(
+        "paint", cut(solid_loft([ellipse((0, y, 0), r, r, n=24) for y, r in ((0, 0.07), (0.01, 0.08), (0.38, 0.08), (0.43, 0.06), (0.46, 0.025))]),
+                     solid_loft([ellipse((0, y, 0), r, r, n=24) for y, r in ((0.006, 0.07), (0.012, 0.076), (0.38, 0.076), (0.428, 0.056), (0.47, 0.018))])))
+    m.part("agent", "Agent", "Dry chemical powder, with nitrogen above it to push it out.", move=(0, 0, 0), role="content").cyl("gypsum", (0, 0.012, 0), (0, 0.3, 0), 0.075, n=24)
+    m.part("siphon-tube", "Siphon tube", "A tube from the valve down to the bottom, so that the powder is driven out and not only the gas.", move=(0, 0, 0), role="discharge").cyl("plastic", (0, 0.03, 0), (0, 0.47, 0), 0.008, n=10)
+    valve = m.part("valve-and-handle", "Valve and handle", "Squeezing the two levers together opens the valve. The lower lever is also the carrying handle.", concept="aeco-00814", move=(0, 0.15, 0), role="operation")
+    valve.cyl("chrome", (0, 0.46, 0), (0, 0.52, 0), 0.022, n=14)
+    valve.bar("dark", (-0.01, 0.5, 0), (-0.12, 0.5, 0), 0.025, 0.006)
+    valve.bar("dark", (-0.01, 0.53, 0), (-0.13, 0.56, 0), 0.025, 0.006)
+    m.part("safety-pin", "Safety pin", "A pin with a ring through the handle. It must be pulled out before the levers can be squeezed.", move=(0, 0.3, 0.1), role="safety").tube(
+        "steel", [(-0.04 + 0.015 * math.cos(math.pi / 6 * i), 0.515 + 0.015 * math.sin(math.pi / 6 * i), 0.03) for i in range(13)], 0.0018, n=6)
+    m.part("gauge", "Pressure gauge", "A small dial. The needle in the green says the extinguisher is charged.", move=(0, 0.15, 0.15), role="indicator").cyl("chrome", (0, 0.49, 0.02), (0, 0.49, 0.035), 0.016, n=14)
+    hose = m.part("hose", "Hose and nozzle", "The powder leaves through the hose. One aims it at the base of the fire.", move=(0.15, 0.1, 0), role="discharge")
+    hose.tube("dark", [(0.02, 0.49, 0), (0.07, 0.5, 0), (0.1, 0.45, 0), (0.1, 0.3, 0), (0.1, 0.2, 0)], 0.009, n=10)
+
+
+def m_smoke_detector(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("base", "Base", "A plate screwed to the ceiling. The wires of the alarm circuit end on it, and the head twists onto it.", move=(0, 0.06, 0), role="mounting").cyl("plastic", (0, 0.045, 0), (0, 0.055, 0), 0.052, n=28)
+    m.part("cover", "Cover", "The shell of the head, with slots all round that let the room air drift in.", move=(0, 0, 0), role="enclosure").solid(
+        "plastic", cut(solid_loft([ellipse((0, y, 0), r, r, n=28) for y, r in ((0, 0.03), (0.012, 0.048), (0.045, 0.05))]),
+                       solid_loft([ellipse((0, y, 0), r, r, n=28) for y, r in ((0.003, 0.027), (0.014, 0.045), (0.05, 0.047))]),
+                       *[solid_box(-0.06, 0.06, 0.016, 0.024, -0.004, 0.004).rotate((0, 30 * i, 0)) for i in range(6)]))
+    m.part("chamber", "Sensing chamber", "A small dark chamber. Smoke can get in but light cannot.", move=(0, -0.04, 0), role="sensing").solid(
+        "dark", cut(solid(lambda s: s.cyl(None, (0, 0.008, 0), (0, 0.03, 0), 0.025, n=20)), solid(lambda s: s.cyl(None, (0, 0.006, 0), (0, 0.028, 0), 0.023, n=20))))
+    m.part("light-source", "Light source", "A small LED that shines across the chamber, past the sensor and not at it.", move=(0, -0.04, 0), role="sensing").box("chrome", -0.02, -0.014, 0.014, 0.022, -0.004, 0.004)
+    m.part("photo-sensor", "Photo sensor", "It sits to one side of the beam and normally sees nothing. Smoke in the chamber scatters light onto it, and that sets off the alarm.",
+           move=(0, -0.04, 0), role="sensing").box("chrome", 0.004, 0.01, 0.014, 0.022, 0.012, 0.018)
+    m.part("circuit-board", "Circuit board", "The electronics that read the sensor and signal the fire alarm control panel.", concept="aeco-00832", move=(0, 0.03, 0), role="electronics").cyl("galvanized", (0, 0.032, 0), (0, 0.035, 0), 0.042, n=24)
+    m.part("indicator", "Indicator light", "A light that blinks to show the detector is working and stays on when it is in alarm.", move=(0, -0.03, 0.03), role="indicator").cyl("chrome", (0.02, -0.001, 0.015), (0.02, 0.004, 0.015), 0.003, n=8)
+
+
+def m_facp(m):
+    m.poster_pull = 1.0
+    m.part("cabinet", "Cabinet", "A locked steel cabinet on the wall, usually red.", move=(0, 0, -0.3), role="enclosure").solid("paint", cabinet(-0.25, 0.25, 0, 0.7, 0, 0.12, t=0.006))
+    m.part("main-board", "Main board", "The processor. It decides what an incoming signal means and what to do about it.", move=(0, 0, 0), role="logic").box("galvanized", -0.21, 0.05, 0.3, 0.66, 0.01, 0.02)
+    m.part("loop-cards", "Detector circuits", "Terminals for the circuits that run out to the detectors and manual pull stations.", concept="aeco-00831", move=(0.15, 0, 0), role="inputs").box("galvanized", 0.07, 0.21, 0.5, 0.66, 0.01, 0.025)
+    m.part("notification-circuits", "Notification circuits", "Terminals for the circuits that drive the horns and strobes.", concept="aeco-00833", move=(0.15, 0, 0), role="outputs").box("galvanized", 0.07, 0.21, 0.3, 0.46, 0.01, 0.025)
+    m.part("power-supply", "Power supply", "It turns mains power into the low voltage the system runs on, and charges the batteries.", move=(0, 0, 0.15), role="power").box("steel", -0.21, -0.02, 0.2, 0.28, 0.01, 0.06)
+    bat = m.part("batteries", "Standby batteries", "Two batteries that keep the whole system working for a day or more if the mains fails.", move=(0, 0, 0.3), role="power")
+    for x in (-0.2, 0.02):
+        bat.box("dark", x, x + 0.18, 0.01, 0.17, 0.01, 0.09)
+    door = m.part("door", "Door and display", "The door, with a display and keys behind a window. Here the fire service reads where the alarm is, and silences or resets it.", move=(0, 0, 0.6), role="operation")
+    door.box("paint", -0.26, 0.26, -0.01, 0.71, 0.12, 0.128)
+    door.box("dark", -0.18, 0.1, 0.45, 0.6, 0.128, 0.131)
+    door.box("glass", -0.18, 0.18, 0.3, 0.4, 0.128, 0.13)
+
+
+def m_notification_appliance(m):
+    m.part("back-box", "Back box", "A box in the wall where the alarm circuit ends.", move=(0, 0, -0.12), role="mounting").solid("galvanized", cabinet(-0.05, 0.05, -0.05, 0.05, -0.05, 0, t=0.002))
+    m.part("housing", "Housing", "A red or white plastic case on the wall, marked FIRE.", move=(0, 0, 0), role="enclosure").solid(
+        "paint", cut(solid_box(-0.06, 0.06, -0.07, 0.07, 0, 0.035), solid_box(-0.055, 0.055, -0.065, 0.065, -0.1, 0.03), solid_box(-0.04, 0.04, 0.0, 0.05, 0, 1),
+                     *[solid_box(-0.035, 0.035, -0.055 + 0.012 * i, -0.049 + 0.012 * i, 0, 1) for i in range(4)]))
+    m.part("strobe", "Strobe", "A flash tube behind a clear lens. It flashes about once a second, for people who cannot hear the horn.", move=(0, 0.02, 0.12), role="visible signal").solid(
+        "glass", solid_loft([[(-0.04, 0.0, 0.03), (0.04, 0.0, 0.03), (0.04, 0.05, 0.03), (-0.04, 0.05, 0.03)], [(-0.025, 0.01, 0.055), (0.025, 0.01, 0.055), (0.025, 0.04, 0.055), (-0.025, 0.04, 0.055)]]))
+    m.part("reflector", "Reflector and flash tube", "The tube that makes the flash, with a mirror behind it.", move=(0, 0.02, 0.06), role="visible signal").box("chrome", -0.038, 0.038, 0.002, 0.048, 0.02, 0.029)
+    m.part("horn", "Horn", "A sounder behind the slots. It makes the loud, patterned tone that means leave the building.", move=(0, -0.02, 0.06), role="audible signal").cyl("dark", (0, -0.035, 0.005), (0, -0.035, 0.028), 0.022, n=16)
+    m.part("circuit-board", "Circuit board", "The electronics, with a switch that sets how bright the flash is.", move=(0, 0, -0.05), role="electronics").box("galvanized", -0.05, 0.05, -0.06, 0.06, 0.0, 0.004)
+
+
+def m_network_switch(m):
+    m.poster_pull = 1.0
+    m.part("chassis", "Chassis", "A flat steel case, 440 mm wide and 44 mm high, one unit of a rack.", move=(0, 0, 0), role="enclosure").solid(
+        "paint", cut(solid_box(-0.22, 0.22, 0, 0.044, -0.13, 0.13), solid_box(-0.217, 0.217, 0.003, 0.2, -0.127, 0.127)))
+    m.part("lid", "Lid", "The top cover.", move=(0, 0.12, 0), role="enclosure").box("paint", -0.22, 0.22, 0.044, 0.046, -0.13, 0.13)
+    ports = m.part("ports", "Ports", "Twenty-four sockets for data cables. Each connects one computer, phone, camera or access point, and many also feed it power over the same cable.",
+                   move=(0, 0, 0.12), role="connection")
+    for i in range(12):
+        for y in (0.006, 0.024):
+            ports.box("dark", -0.2 + 0.027 * i, -0.2 + 0.027 * i + 0.022, y, y + 0.015, 0.11, 0.132)
+    up = m.part("uplinks", "Uplink ports", "Four faster ports for the fibre links to the rest of the network.", move=(0.06, 0, 0.12), role="connection")
+    for i in range(4):
+        up.box("chrome", 0.14 + 0.018 * i, 0.14 + 0.018 * i + 0.014, 0.012, 0.03, 0.11, 0.132)
+    m.part("main-board", "Main board", "The switching chip and its memory. It reads the address on each packet of data and sends it out of the right port only.",
+           move=(0, 0.06, 0), role="logic").box("galvanized", -0.2, 0.1, 0.006, 0.012, -0.11, 0.1)
+    m.part("power-supply", "Power supply", "It powers the switch and the devices fed through the ports.", move=(0.1, 0.06, 0), role="power").box("steel", 0.12, 0.21, 0.004, 0.04, -0.12, 0.05)
+    fans = m.part("fans", "Fans", "Small fans that pull air through the case.", move=(0, 0.06, -0.08), role="cooling")
+    for x in (-0.15, -0.09):
+        fans.box("dark", x, x + 0.04, 0.004, 0.04, -0.125, -0.11)
+    ears = m.part("rack-ears", "Rack ears", "Brackets that bolt the switch into an equipment rack.", move=(0, 0, 0.05), role="mounting")
+    for s in (-1, 1):
+        ears.box("steel", min(s * 0.22, s * 0.241), max(s * 0.22, s * 0.241), 0, 0.044, 0.127, 0.13)
+
+
+def m_wireless_access_point(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("bracket", "Mounting bracket", "A plate fixed to the ceiling. The unit clips onto it.", move=(0, 0.06, 0), role="mounting").box("steel", -0.06, 0.06, 0.04, 0.043, -0.06, 0.06)
+    m.part("cover", "Cover", "A smooth plastic shell. Radio waves pass through it.", move=(0, -0.05, 0), role="enclosure").solid(
+        "plastic", cut(solid_loft([ellipse((0, y, 0), r, r, n=32) for y, r in ((0, 0.085), (0.012, 0.1), (0.03, 0.1))]),
+                       solid_loft([ellipse((0, y, 0), r, r, n=32) for y, r in ((0.003, 0.082), (0.014, 0.097), (0.04, 0.097))])))
+    m.part("back-plate", "Back plate", "The metal back. It also carries away the heat of the electronics.", move=(0, 0.03, 0), role="enclosure").cyl("galvanized", (0, 0.03, 0), (0, 0.04, 0), 0.1, n=32)
+    m.part("circuit-board", "Circuit board", "The radios and the processor.", move=(0, 0, 0), role="electronics").cyl("galvanized", (0, 0.022, 0), (0, 0.025, 0), 0.085, n=24)
+    ant = m.part("antennas", "Antennas", "Small metal antennas around the edge of the board. They send and receive the Wi-Fi signals, several at once.", move=(0, -0.02, 0), role="radio")
+    for i in range(4):
+        a = math.pi / 2 * i + math.pi / 4
+        ant.bar("chrome", (0.07 * math.cos(a), 0.008, 0.07 * math.sin(a)), (0.07 * math.cos(a), 0.022, 0.07 * math.sin(a)), 0.02, 0.002, up=(math.cos(a), 0, math.sin(a)))
+    m.part("ethernet-port", "Data port", "One socket for the cable from the network switch. The same cable brings the power.", concept="aeco-00834", move=(0, 0.04, 0), role="connection").box("dark", -0.008, 0.008, 0.025, 0.038, 0.03, 0.05)
+    m.part("status-light", "Status light", "A small light that shows the unit is working.", move=(0, -0.07, 0), role="indicator").cyl("chrome", (0, -0.001, 0.06), (0, 0.004, 0.06), 0.004, n=8)
+
+
+def m_ip_camera(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("base", "Base", "The housing, fixed to a ceiling or a wall. The data cable comes in through its back.", move=(0, 0.05, 0), role="mounting").solid(
+        "paint", cut(solid(lambda s: s.cyl(None, (0, 0, 0), (0, 0.05, 0), 0.065, n=28)), solid(lambda s: s.cyl(None, (0, -0.01, 0), (0, 0.045, 0), 0.06, n=28))))
+    m.part("dome", "Dome", "A clear or smoked bubble. It protects the lens and hides which way it points.", move=(0, -0.06, 0), role="protection").solid(
+        "glass", cut(solid_loft([ellipse((0, -0.05 * math.sin(math.pi / 2 * i / 6), 0), 0.055 * math.cos(math.pi / 2 * i / 6) + 0.001, 0.055 * math.cos(math.pi / 2 * i / 6) + 0.001, n=24) for i in range(7)]),
+                     solid_loft([ellipse((0, 0.002 - 0.048 * math.sin(math.pi / 2 * i / 6), 0), 0.052 * math.cos(math.pi / 2 * i / 6) + 0.0005, 0.052 * math.cos(math.pi / 2 * i / 6) + 0.0005, n=24) for i in range(7)])))
+    m.part("gimbal", "Gimbal", "A cradle that lets the installer aim the camera and then holds it.", move=(0, 0, 0), role="aiming").solid(
+        "dark", cut(solid(lambda s: s.cyl(None, (-0.03, -0.012, 0), (0.03, -0.012, 0), 0.03, n=20)), solid(lambda s: s.cyl(None, (-0.024, -0.012, 0), (0.024, -0.012, 0), 0.035, n=20))))
+    m.part("lens", "Lens", "It gathers the light of the scene onto the sensor.", move=(0, -0.02, 0.03), role="optics").cyl("dark", (0, -0.012, 0), (0, -0.034, 0.022), 0.012, n=16)
+    m.part("image-sensor", "Image sensor and board", "A chip that turns the picture into data. The board compresses the video and sends it over the network.", move=(0, 0, 0), role="electronics").box("galvanized", -0.02, 0.02, -0.014, 0.01, -0.02, 0.0)
+    led = m.part("infrared-leds", "Infrared lights", "Small lamps that light the scene with light people cannot see, so that the camera sees in the dark.", move=(0, -0.01, 0), role="illumination")
+    for s in (-1, 1):
+        led.cyl("chrome", (s * 0.04, -0.006, 0.02), (s * 0.04, -0.001, 0.02), 0.005, n=8)
+    m.part("ethernet-port", "Data port", "One cable to the network switch carries the video out and the power in.", concept="aeco-00834", move=(0, 0.08, 0), role="connection").box("dark", -0.008, 0.008, 0.03, 0.045, -0.04, -0.02)
+
+
+def m_card_reader(m):
+    m.poster_pull = 1.0
+    m.part("back-box", "Back box", "A box in the wall beside the door, where the cable from the door controller ends.", move=(0, 0, -0.1), role="mounting").solid("galvanized", cabinet(-0.025, 0.025, -0.05, 0.05, -0.04, 0, t=0.002))
+    m.part("mounting-plate", "Mounting plate", "A plate screwed to the box. The reader hooks onto it.", move=(0, 0, -0.03), role="mounting").box("steel", -0.035, 0.035, -0.06, 0.06, 0, 0.002)
+    m.part("circuit-board", "Circuit board", "The electronics. They read the number that the card sends and pass it to the controller, which decides whether to open the door.",
+           concept="aeco-00640", move=(0, 0, 0.03), role="electronics").box("galvanized", -0.032, 0.032, -0.055, 0.055, 0.004, 0.007)
+    m.part("antenna", "Antenna coil", "A flat coil of wire. Its field powers the chip in a card held near it, and picks up the card's answer.", move=(0, 0, 0.06), role="radio").solid(
+        "chrome", frame_ring(-0.03, 0.03, -0.05, 0.05, 0.009, 0.011, 0.004))
+    m.part("cover", "Cover", "A sealed plastic face.", move=(0, 0, 0.1), role="enclosure").solid(
+        "dark", cut(solid_box(-0.04, 0.04, -0.065, 0.065, 0.002, 0.02), solid_box(-0.036, 0.036, -0.061, 0.061, -0.1, 0.016)))
+    m.part("status-light", "Status light", "A light bar: red for locked, green when the card is accepted. A beeper sounds with it.", move=(0, 0.02, 0.13), role="indicator").box("chrome", -0.02, 0.02, 0.045, 0.05, 0.02, 0.0215)
+
+
+def m_electrified_lock(m):
+    m.part("frame", "Door frame", "A piece of the jamb, cut out for the strike.", concept="aeco-00800", move=(-0.06, 0, 0), role="surround").solid(
+        "paint", cut(solid_box(-0.05, 0, -0.15, 0.15, -0.05, 0.05), solid_box(-0.03, 0.01, -0.08, 0.08, -0.016, 0.016)))
+    m.part("strike-body", "Strike body", "A case let into the jamb, in place of a plain strike plate.", move=(0, 0, 0), role="housing").solid(
+        "steel", cut(solid_box(-0.03, 0, -0.08, 0.08, -0.016, 0.016), solid_box(-0.025, 0.01, -0.03, 0.03, -0.012, 0.02)))
+    m.part("keeper", "Keeper", "A hinged gate at the front of the strike. It holds the latch bolt of the door. When it is released it swings out of the way, and the door can be pushed open without turning the handle.",
+           move=(0.04, 0, 0.04), role="release").box("chrome", -0.004, 0.0, -0.03, 0.03, 0.006, 0.016)
+    m.part("solenoid", "Solenoid", "An electromagnet. A signal from the access control system makes it pull back the pin that blocks the keeper.",
+           concept="aeco-00640", move=(0, -0.08, 0), role="actuation").cyl("chrome", (-0.015, -0.07, 0), (-0.015, -0.035, 0), 0.009, n=12)
+    m.part("faceplate", "Faceplate", "The plate that shows on the edge of the jamb.", move=(0.07, 0, 0), role="trim").solid(
+        "chrome", cut(solid_box(0, 0.003, -0.1, 0.1, -0.02, 0.02), solid_box(-0.01, 0.01, -0.03, 0.03, -0.012, 0.02)))
+    wires = m.part("wires", "Wires", "Two wires from the power supply and the door controller.", concept="aeco-00828", move=(-0.02, -0.12, 0), role="power")
+    for z in (-0.004, 0.004):
+        wires.cyl("dark", (-0.015, -0.14, z), (-0.015, -0.07, z), 0.002, n=6)
+    latch = m.part("latch-bolt", "Latch bolt", "The bolt of the lock in the door, shown where it sits when the door is shut.", concept="aeco-00803", move=(0.12, 0, 0), role="locking")
+    latch.box("chrome", -0.018, 0.03, -0.012, 0.012, -0.008, 0.005)
+    latch.box("wood", 0.012, 0.09, -0.12, 0.12, -0.022, 0.022)
+
+
 MODELS = [
     # code, builder, created, caption, description, what the drawing shows
     ("aeco-01008", m_beam, "2026-12-16", "A generic steel wide-flange beam, 3 m long.",
@@ -1976,6 +2515,66 @@ MODELS = [
      "A stud with a cone at its end and an expansion sleeve, set in a drilled hole, holding a steel plate with a washer and nut. The concrete is cut away to show it.", "a wedge anchor in a cut-away block of concrete"),
     ("aeco-00840", m_prefab_wall_panel, "2026-12-17", "A prefabricated wall panel with its window.",
      "A wood frame with insulation, sheathing and a window fitted in the factory, and two lifting loops on top.", "a factory-built wall panel"),
+    ("aeco-00812", m_water_heater, "2026-12-17", "An electric storage water heater.",
+     "A glass-lined tank in an insulated jacket with two heating elements, cold inlet, hot outlet and a relief valve. Cut it in half to see inside.", "a storage water heater"),
+    ("aeco-00814", m_valve, "2026-12-17", "A flanged gate valve with a handwheel.",
+     "A body with two flanges, a gate that a stem raises and lowers, a bonnet and a handwheel. Cut it in half to see the gate in the bore.", "a gate valve with a handwheel"),
+    ("aeco-00970", m_pump, "2026-12-17", "An end-suction centrifugal pump with its motor.",
+     "A volute casing with an impeller inside, a suction inlet, a discharge on top, and a motor coupled to the shaft, on one base frame.", "a centrifugal pump and its motor"),
+    ("aeco-00815", m_chiller, "2026-12-17", "A water-cooled chiller.",
+     "Two shell-and-tube vessels, the evaporator and the condenser, with a compressor above them and a control panel.", "a water-cooled chiller"),
+    ("aeco-00816", m_boiler, "2026-12-17", "A gas-fired hot water boiler.",
+     "A burner fires into a combustion chamber; the hot gases pass a bank of water tubes and leave by the flue. Cut it in half to see inside.", "a hot water boiler"),
+    ("aeco-00819", m_fan_coil_unit, "2026-12-17", "A fan coil unit that stands under a window.",
+     "A casing with a filter, a fan, a coil over a drain pan and a grille on top. Cut it in half to see the path of the air.", "a fan coil unit"),
+    ("aeco-00820", m_vav_box, "2026-12-17", "A variable air volume box with a reheat coil.",
+     "A round inlet with a damper and its actuator, an insulated casing, a reheat coil and the outlet. Cut it in half to see the damper.", "a variable air volume box"),
+    ("aeco-00821", m_heat_pump, "2026-12-17", "The outdoor unit of an air-source heat pump.",
+     "A cabinet with an outdoor coil, a fan behind a guard, a compressor, a reversing valve and two refrigerant lines, on a pad.", "the outdoor unit of a heat pump"),
+    ("aeco-00971", m_air_terminal, "2026-12-17", "A square ceiling diffuser, 600 mm.",
+     "A round neck, a back pan, three nested cones and a frame that lies in the ceiling grid. Cut it in half to see the cones.", "a square ceiling diffuser"),
+    ("aeco-00823", m_switchboard, "2026-12-17", "A switchboard in three sections, without its doors.",
+     "A main section with the main breaker and meters, and two distribution sections of feeder breakers, joined by bus bars along the top.", "a switchboard in three sections"),
+    ("aeco-00824", m_panelboard, "2026-12-17", "A panelboard with 24 branch breakers.",
+     "An enclosure with bus bars, a main breaker, two columns of branch breakers, neutral and ground bars, a dead front and a door.", "a panelboard, taken apart"),
+    ("aeco-00825", m_transformer, "2026-12-17", "A dry-type three-phase transformer.",
+     "A steel core with three legs, each with a secondary winding inside a primary winding, in a ventilated enclosure. Cut it in half to see the coils.", "a dry-type transformer"),
+    ("aeco-00826", m_generator, "2026-12-17", "A diesel standby generator set.",
+     "An engine and an alternator on a base with a fuel tank, with a radiator, an exhaust silencer, a control panel and a starting battery.", "a diesel generator set"),
+    ("aeco-00827", m_luminaire, "2026-12-17", "A recessed LED luminaire, 600 mm square.",
+     "A housing with LED boards, a diffuser, a frame and a driver on the back. Cut it in half to see the layers.", "a recessed LED luminaire"),
+    ("aeco-00828", m_wire_and_cable, "2026-12-17", "A power cable with its layers stripped back.",
+     "Three insulated copper conductors and a bare ground wire in one jacket.", "a cable with its layers stripped back"),
+    ("aeco-00972", m_ups, "2026-12-17", "An uninterruptible power supply, its door open.",
+     "A cabinet with a rectifier, an inverter, a bypass switch and three shelves of batteries.", "an uninterruptible power supply"),
+    ("aeco-01065", m_conduit, "2026-12-17", "A run of steel conduit with a bend, into a box.",
+     "A thin-walled steel tube with a coupling, two straps and a 90 degree bend, ending in a junction box, with three wires in it.", "a run of conduit with a bend"),
+    ("aeco-01066", m_receptacle, "2026-12-17", "A duplex receptacle with its box and cover plate.",
+     "A receptacle with two outlets on a mounting strap, terminal screws at its sides, a device box behind and a cover plate in front.", "a duplex receptacle"),
+    ("aeco-01067", m_electric_motor, "2026-12-17", "A three-phase induction motor.",
+     "A finned frame with the stator in it, a rotor on a shaft, a fan under a cover and a terminal box. Cut it in half to see the rotor inside the stator.", "an electric motor"),
+    ("aeco-01068", m_circuit_breaker, "2026-12-17", "A miniature circuit breaker, 18 mm wide.",
+     "A case with a handle, contacts, a bimetal strip, a magnetic coil, an arc chute and two terminals. Cut it in half to see the mechanism.", "a miniature circuit breaker"),
+    ("aeco-00829", m_sprinkler_head, "2026-12-17", "A pendent sprinkler head on its pipe.",
+     "A body with an orifice, closed by a cap that a glass bulb holds in place, with two frame arms and a deflector below.", "a pendent sprinkler head"),
+    ("aeco-00830", m_fire_extinguisher, "2026-12-17", "A dry chemical fire extinguisher.",
+     "A cylinder of powder with a siphon tube, a valve with two levers, a safety pin, a pressure gauge and a hose. Cut it in half to see inside.", "a fire extinguisher"),
+    ("aeco-00831", m_smoke_detector, "2026-12-17", "A photoelectric smoke detector.",
+     "A base, a slotted cover, a dark sensing chamber with a light source and a photo sensor, and a circuit board. Cut it in half to see the chamber.", "a smoke detector"),
+    ("aeco-00832", m_facp, "2026-12-17", "A fire alarm control panel.",
+     "A wall cabinet with a main board, terminals for detector and notification circuits, a power supply, two standby batteries and a door with a display.", "a fire alarm control panel"),
+    ("aeco-00833", m_notification_appliance, "2026-12-17", "A wall-mounted horn strobe.",
+     "A housing with a strobe behind a clear lens and a horn behind slots, on a back box.", "a horn strobe"),
+    ("aeco-00834", m_network_switch, "2026-12-17", "A 24-port network switch for a rack.",
+     "A flat chassis with 24 ports and four uplink ports on the front, a main board, a power supply and fans inside, and rack ears.", "a rack-mounted network switch"),
+    ("aeco-00835", m_wireless_access_point, "2026-12-17", "A ceiling-mounted wireless access point.",
+     "A round unit with a plastic cover, a circuit board with four antennas, a metal back plate with one data port, on a mounting bracket.", "a wireless access point"),
+    ("aeco-00836", m_ip_camera, "2026-12-17", "A dome IP camera.",
+     "A base with a clear dome, and inside it a lens on a gimbal, an image sensor and two infrared lights. Cut it in half to see inside.", "a dome camera"),
+    ("aeco-00837", m_card_reader, "2026-12-17", "A card reader beside a door.",
+     "A cover with a status light, an antenna coil and a circuit board, on a mounting plate over a back box.", "a card reader"),
+    ("aeco-00838", m_electrified_lock, "2026-12-17", "An electric strike in a door frame.",
+     "A strike body in the jamb with a keeper that a solenoid releases, a faceplate, and the latch bolt of the door in it.", "an electric strike with a latch bolt"),
 ]
 
 

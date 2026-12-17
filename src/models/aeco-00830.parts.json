@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00830",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "vessel",
+   "content",
+   "discharge",
+   "operation",
+   "safety",
+   "indicator"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "cylinder",
+   "label": "Cylinder",
+   "note": "A steel bottle that holds the agent under pressure.",
+   "concept": null,
+   "params": {
+    "role": "vessel"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "agent",
+   "label": "Agent",
+   "note": "Dry chemical powder, with nitrogen above it to push it out.",
+   "concept": null,
+   "params": {
+    "role": "content"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "siphon-tube",
+   "label": "Siphon tube",
+   "note": "A tube from the valve down to the bottom, so that the powder is driven out and not only the gas.",
+   "concept": null,
+   "params": {
+    "role": "discharge"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "valve-and-handle",
+   "label": "Valve and handle",
+   "note": "Squeezing the two levers together opens the valve. The lower lever is also the carrying handle.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "safety-pin",
+   "label": "Safety pin",
+   "note": "A pin with a ring through the handle. It must be pulled out before the levers can be squeezed.",
+   "concept": null,
+   "params": {
+    "role": "safety"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.1
+   ]
+  },
+  {
+   "id": "gauge",
+   "label": "Pressure gauge",
+   "note": "A small dial. The needle in the green says the extinguisher is charged.",
+   "concept": null,
+   "params": {
+    "role": "indicator"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.15
+   ]
+  },
+  {
+   "id": "hose",
+   "label": "Hose and nozzle",
+   "note": "The powder leaves through the hose. One aims it at the base of the fire.",
+   "concept": null,
+   "params": {
+    "role": "discharge"
+   },
+   "move": [
+    0.15,
+    0.1,
+    0.0
+   ]
+  }
+ ]
+}

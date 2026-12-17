@@ -1,0 +1,113 @@
+{
+ "concept": "aeco-00824",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "conductor",
+   "protection",
+   "termination",
+   "cover"
+  ]
+ },
+ "parts": [
+  {
+   "id": "enclosure",
+   "label": "Enclosure",
+   "note": "A steel box fixed to the wall, with knockouts for the conduits.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Bus bars",
+   "note": "Copper bars down the middle. The breakers clip onto them.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "main-breaker",
+   "label": "Main breaker",
+   "note": "It switches the whole panel off, and trips if the panel draws too much.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.3
+   ]
+  },
+  {
+   "id": "branch-breakers",
+   "label": "Branch breakers",
+   "note": "Two columns of small breakers. Each protects one branch circuit to lights, receptacles or a machine.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "neutral-and-ground",
+   "label": "Neutral and ground bars",
+   "note": "Two bars with screws, where the neutral and the ground wires of every circuit end.",
+   "concept": null,
+   "params": {
+    "role": "termination"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "dead-front",
+   "label": "Dead front",
+   "note": "A cover over everything live. Only the breaker handles come through it.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "A hinged door with the circuit directory inside.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.9
+   ]
+  }
+ ]
+}

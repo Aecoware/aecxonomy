@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00970",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "casing",
+   "inlet",
+   "rotor",
+   "drive"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base frame",
+   "note": "A steel frame that holds the pump and the motor in line.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "casing",
+   "label": "Volute casing",
+   "note": "A snail-shaped shell around the impeller. It collects the water thrown outwards and turns its speed into pressure.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "suction",
+   "label": "Suction inlet",
+   "note": "The water enters here, at the centre of the impeller.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "impeller",
+   "label": "Impeller",
+   "note": "A wheel with curved vanes that the motor spins. It flings the water outwards. It is inside the casing; hide the casing to see it.",
+   "concept": null,
+   "params": {
+    "role": "rotor"
+   },
+   "move": [
+    -0.3,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "coupling",
+   "label": "Shaft and coupling",
+   "note": "The shaft of the pump joined to the shaft of the motor.",
+   "concept": null,
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "motor",
+   "label": "Motor",
+   "note": "An electric motor that turns the impeller.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

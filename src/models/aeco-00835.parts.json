@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00835",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "mounting",
+   "enclosure",
+   "electronics",
+   "radio",
+   "connection",
+   "indicator"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "bracket",
+   "label": "Mounting bracket",
+   "note": "A plate fixed to the ceiling. The unit clips onto it.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "cover",
+   "label": "Cover",
+   "note": "A smooth plastic shell. Radio waves pass through it.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "back-plate",
+   "label": "Back plate",
+   "note": "The metal back. It also carries away the heat of the electronics.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.03,
+    0.0
+   ]
+  },
+  {
+   "id": "circuit-board",
+   "label": "Circuit board",
+   "note": "The radios and the processor.",
+   "concept": null,
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "antennas",
+   "label": "Antennas",
+   "note": "Small metal antennas around the edge of the board. They send and receive the Wi-Fi signals, several at once.",
+   "concept": null,
+   "params": {
+    "role": "radio"
+   },
+   "move": [
+    0.0,
+    -0.02,
+    0.0
+   ]
+  },
+  {
+   "id": "ethernet-port",
+   "label": "Data port",
+   "note": "One socket for the cable from the network switch. The same cable brings the power.",
+   "concept": "aeco-00834",
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "status-light",
+   "label": "Status light",
+   "note": "A small light that shows the unit is working.",
+   "concept": null,
+   "params": {
+    "role": "indicator"
+   },
+   "move": [
+    0.0,
+    -0.07,
+    0.0
+   ]
+  }
+ ]
+}

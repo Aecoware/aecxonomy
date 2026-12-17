@@ -1,0 +1,76 @@
+{
+ "concept": "aeco-00971",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "inlet",
+   "casing",
+   "air pattern",
+   "frame"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "neck",
+   "label": "Neck",
+   "note": "A round collar on top. The duct from the system connects to it.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "plenum",
+   "label": "Back pan",
+   "note": "A shallow pan that spreads the air from the neck to the whole face.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "id": "cones",
+   "label": "Cones",
+   "note": "Nested square cones in the face. They turn the air sideways, so that it runs along the ceiling and mixes with the room air before it reaches people.",
+   "concept": null,
+   "params": {
+    "role": "air pattern"
+   },
+   "move": [
+    0.0,
+    -0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "A flat border, 600 mm square, that lies in the ceiling grid like a tile.",
+   "concept": "aeco-00805",
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

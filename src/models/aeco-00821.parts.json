@@ -1,0 +1,130 @@
+{
+ "concept": "aeco-00821",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "casing",
+   "heat exchange",
+   "air mover",
+   "guard",
+   "drive",
+   "control",
+   "piping"
+  ]
+ },
+ "parts": [
+  {
+   "id": "pad",
+   "label": "Pad",
+   "note": "A concrete pad outside the building.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "cabinet",
+   "label": "Cabinet",
+   "note": "The outdoor unit of a split heat pump.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "outdoor-coil",
+   "label": "Outdoor coil",
+   "note": "Finned tubes at the back. In winter the refrigerant takes heat from the outside air here; in summer it gives heat off here.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.7
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "note": "It draws outside air through the coil.",
+   "concept": null,
+   "params": {
+    "role": "air mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "fan-guard",
+   "label": "Fan guard",
+   "note": "A grille over the fan.",
+   "concept": null,
+   "params": {
+    "role": "guard"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "id": "compressor",
+   "label": "Compressor",
+   "note": "The pump of the refrigerant circuit. It raises the refrigerant to a pressure and temperature at which it gives up its heat.",
+   "concept": null,
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "reversing-valve",
+   "label": "Reversing valve",
+   "note": "A valve that swaps the direction of the refrigerant. It is what lets one machine both heat and cool.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.5,
+    0.4,
+    0.3
+   ]
+  },
+  {
+   "id": "refrigerant-lines",
+   "label": "Refrigerant lines",
+   "note": "Two copper pipes to the indoor unit.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "piping"
+   },
+   "move": [
+    0.7,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

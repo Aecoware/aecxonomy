@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00833",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "mounting",
+   "enclosure",
+   "visible signal",
+   "audible signal",
+   "electronics"
+  ]
+ },
+ "parts": [
+  {
+   "id": "back-box",
+   "label": "Back box",
+   "note": "A box in the wall where the alarm circuit ends.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.12
+   ]
+  },
+  {
+   "id": "housing",
+   "label": "Housing",
+   "note": "A red or white plastic case on the wall, marked FIRE.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strobe",
+   "label": "Strobe",
+   "note": "A flash tube behind a clear lens. It flashes about once a second, for people who cannot hear the horn.",
+   "concept": null,
+   "params": {
+    "role": "visible signal"
+   },
+   "move": [
+    0.0,
+    0.02,
+    0.12
+   ]
+  },
+  {
+   "id": "reflector",
+   "label": "Reflector and flash tube",
+   "note": "The tube that makes the flash, with a mirror behind it.",
+   "concept": null,
+   "params": {
+    "role": "visible signal"
+   },
+   "move": [
+    0.0,
+    0.02,
+    0.06
+   ]
+  },
+  {
+   "id": "horn",
+   "label": "Horn",
+   "note": "A sounder behind the slots. It makes the loud, patterned tone that means leave the building.",
+   "concept": null,
+   "params": {
+    "role": "audible signal"
+   },
+   "move": [
+    0.0,
+    -0.02,
+    0.06
+   ]
+  },
+  {
+   "id": "circuit-board",
+   "label": "Circuit board",
+   "note": "The electronics, with a switch that sets how bright the flash is.",
+   "concept": null,
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.05
+   ]
+  }
+ ]
+}

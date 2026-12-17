@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00837",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "mounting",
+   "electronics",
+   "radio",
+   "enclosure",
+   "indicator"
+  ]
+ },
+ "parts": [
+  {
+   "id": "back-box",
+   "label": "Back box",
+   "note": "A box in the wall beside the door, where the cable from the door controller ends.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "id": "mounting-plate",
+   "label": "Mounting plate",
+   "note": "A plate screwed to the box. The reader hooks onto it.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.03
+   ]
+  },
+  {
+   "id": "circuit-board",
+   "label": "Circuit board",
+   "note": "The electronics. They read the number that the card sends and pass it to the controller, which decides whether to open the door.",
+   "concept": "aeco-00640",
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.03
+   ]
+  },
+  {
+   "id": "antenna",
+   "label": "Antenna coil",
+   "note": "A flat coil of wire. Its field powers the chip in a card held near it, and picks up the card's answer.",
+   "concept": null,
+   "params": {
+    "role": "radio"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.06
+   ]
+  },
+  {
+   "id": "cover",
+   "label": "Cover",
+   "note": "A sealed plastic face.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "id": "status-light",
+   "label": "Status light",
+   "note": "A light bar: red for locked, green when the card is accepted. A beeper sounds with it.",
+   "concept": null,
+   "params": {
+    "role": "indicator"
+   },
+   "move": [
+    0.0,
+    0.02,
+    0.13
+   ]
+  }
+ ]
+}
