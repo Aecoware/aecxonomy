@@ -101,7 +101,8 @@ scripts/
   taxo.py                    the checks, and maintainer tools
   build_site.py              builds the explorer, the concept pages and the merged data files
   concept_page.py            renders one concept page
-  make_models.py             builds the 3D models and their line drawings from primitives
+  make_models.py             builds the 3D models, their part descriptions and their line drawings
+  blender/                   the few models with curved bodies, shaped in Blender 5.3.1 (make_models.py --blender)
 site/
   template.html              the explorer source
   concept-template.html      the concept page source, with concept.css

@@ -73,8 +73,9 @@ __RAIL__
   </div>
 </footer>
 <script>
-/* The Data tabs, the copy buttons and the 3D viewer. The viewer, model-viewer 4.4.0, loads from jsDelivr, pinned and
-   with an integrity hash, only when someone presses Open in 3D. A page with no model never loads it. */
+/* The Data tabs, the copy buttons and the 3D viewer. A viewer loads from jsDelivr, pinned and with an integrity hash,
+   only when someone presses Open in 3D; a page with no model never loads one. A model made of parts opens in
+   model-parts.js, which draws with three.js 0.170.0. A model of one piece still opens in model-viewer 4.4.0. */
 (() => {
   'use strict';
   const VIEWER = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
@@ -96,8 +97,27 @@ __RAIL__
       document.head.appendChild(s);
     });
   }
+  const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+  const THREE_HASH = 'sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28';
+  let three;
+  /* The script tag checks three.js against the hash. model-parts.js then imports the same address and gets that copy. */
+  const loadThree = () => three || (three = new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = THREE_URL; s.integrity = THREE_HASH; s.crossOrigin = 'anonymous';
+    s.addEventListener('load', ok);
+    s.addEventListener('error', () => { three = null; s.remove(); fail(); });
+    document.head.appendChild(s);
+  }));
   const fig = document.getElementById('model');
-  if (fig) {
+  if (fig && fig.classList.contains('parts')) {
+    const b = fig.querySelector('.open3d'), back = fig.querySelector('.close3d');
+    let viewer = null;
+    b.addEventListener('click', () => {
+      b.disabled = true; b.textContent = 'Loading the viewer…';
+      loadThree().then(() => import(fig.dataset.viewer)).then(m => m.open(fig)).then(v => { viewer = v; }, () => { b.disabled = false; b.textContent = 'The viewer did not load. Try again'; });
+    });
+    back.addEventListener('click', () => { if (viewer) viewer.close(); viewer = null; b.disabled = false; b.textContent = 'Open in 3D'; });
+  } else if (fig) {
     const stage = fig.querySelector('.stage3d'), still = stage.innerHTML;
     const open = () => {
       const b = stage.querySelector('.open3d'); b.disabled = true; b.textContent = 'Loading the viewer…';

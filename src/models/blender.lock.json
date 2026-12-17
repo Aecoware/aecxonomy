@@ -1,0 +1,10 @@
+{
+ "blender": "5.3.1",
+ "models": {
+  "aeco-00810": {
+   "script": "scripts/blender/water_closet.py",
+   "sources": "fdc38ba4c7a9133f194038a7f524180bcaef1a54f683652946c310518e096620",
+   "geometry": "66ba4be834f79f416a53c6c9ec0aedc7347131fdc6d6ee5a19a6b6af903ee227"
+  }
+ }
+}

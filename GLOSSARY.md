@@ -38,8 +38,28 @@ A family of contracts, codes or regulations that a concept applies under, for ex
 _Avoid_: Standard, regime
 
 **3D model**:
-An optional glTF file that shows a physical concept, listed in `src/models.ttl` with the file in `src/models/`. Shown on the concept page in a viewer that loads only on request.
+An optional glTF file that shows a physical concept, listed in `src/models.ttl` with the file in `src/models/`. Shown on the concept page in a viewer that loads only on request. A model that explains how the thing is put together is made of parts.
 _Avoid_: Object, asset, BIM object
+
+**Part**:
+A named piece of a 3D model, such as the studs of a wall. It is one node in the model file and one row in the list on the concept page. A part is not a concept; it may point at the concept it is an instance of.
+_Avoid_: Component, element, layer, sub-model
+
+**Part description**:
+The file beside a model, `src/models/<code>.parts.json`, that says what each part is: its label, a note, its parameters, the concept it points at and how far it moves when the parts are pulled apart.
+_Avoid_: Manifest, metadata, schema
+
+**Parameter**:
+A word about a part in one model, such as `side: exterior` or `role: frame`. It lives in the part description and never in the taxonomy.
+_Avoid_: Property, attribute, tag
+
+**Kit**:
+The shapes `scripts/make_models.py` builds models from: boxes, profiles, bars, cylinders, cut-outs and lofts. Used for assemblies and systems.
+_Avoid_: Library, primitives (on its own)
+
+**Line drawing**:
+The still picture of a model, `src/models/<code>.svg`, shown on the concept page until someone opens the viewer.
+_Avoid_: Poster, thumbnail, preview
 
 **Example**:
 An outside work that shows a concept, linked from its page with its title, maker and terms, never copied. Listed in `src/examples/`, at most five per concept.
@@ -78,6 +98,14 @@ _Avoid_: Facet
 **Concept page**:
 The page of one concept, `site/c/<code>.html`, at the address its IRI resolves to in a browser. A reference entry: the article on the left, the rail of facts on the right.
 _Avoid_: Panel, detail view
+
+**Viewer**:
+The part of a concept page that draws the 3D model once someone presses Open in 3D. For a model of parts it can highlight a part, show or hide it, pull the parts apart and cut the model in half.
+_Avoid_: Player, canvas, 3D widget
+
+**Pull apart**:
+To move every part of a model away from the others by its own distance, so that each part shows.
+_Avoid_: Explode, exploded view
 
 **Rail**:
 The column on the right of a concept page: the contents list, the 5W1H tags and the facts. It stays in view as the article scrolls.

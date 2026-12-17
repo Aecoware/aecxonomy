@@ -1,0 +1,177 @@
+{
+ "concept": "aeco-00595",
+ "engine": "kit",
+ "params": {
+  "side": [
+   "exterior",
+   "core",
+   "interior"
+  ],
+  "role": [
+   "face",
+   "barrier",
+   "sheathing",
+   "frame",
+   "infill",
+   "opening"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  1.8
+ ],
+ "parts": [
+  {
+   "id": "cladding",
+   "label": "Lap siding",
+   "note": "The exterior face. It sheds rain and takes sun and impact. Each board laps over the one below.",
+   "concept": null,
+   "params": {
+    "side": "exterior",
+    "role": "face"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.05
+   ]
+  },
+  {
+   "id": "air-barrier",
+   "label": "Air and water barrier",
+   "note": "A membrane behind the cladding. It stops air and liquid water and lets vapor out.",
+   "concept": "aeco-00797",
+   "params": {
+    "side": "exterior",
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "id": "sheathing",
+   "label": "Sheathing",
+   "note": "Panels nailed to the frame. They brace the wall against racking and back the barrier.",
+   "concept": "aeco-00790",
+   "params": {
+    "side": "exterior",
+    "role": "sheathing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "id": "plates",
+   "label": "Plates",
+   "note": "One bottom plate and a double top plate. They tie the studs together and pass their load to the floor.",
+   "concept": "aeco-00786",
+   "params": {
+    "side": "core",
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "studs",
+   "label": "Studs",
+   "note": "Vertical members at 400 mm centres. They carry the floors and the roof above and hold both faces.",
+   "concept": "aeco-00786",
+   "params": {
+    "side": "core",
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "opening-framing",
+   "label": "Opening framing",
+   "note": "King and jack studs, a header, a sill and cripple studs. They carry the load around the window.",
+   "concept": "aeco-00786",
+   "params": {
+    "side": "core",
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Cavity insulation",
+   "note": "Batts that fill the space between the studs and slow the flow of heat.",
+   "concept": "aeco-00732",
+   "params": {
+    "side": "core",
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.35
+   ]
+  },
+  {
+   "id": "vapor-retarder",
+   "label": "Vapor retarder",
+   "note": "A sheet on the warm side. It keeps indoor moisture out of the cavity.",
+   "concept": "aeco-00796",
+   "params": {
+    "side": "interior",
+    "role": "barrier"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.7
+   ]
+  },
+  {
+   "id": "gypsum-board",
+   "label": "Gypsum board",
+   "note": "The interior face. A finish surface that also gives fire resistance.",
+   "concept": "aeco-00789",
+   "params": {
+    "side": "interior",
+    "role": "face"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.05
+   ]
+  },
+  {
+   "id": "window",
+   "label": "Window",
+   "note": "It sits in the framed opening. Its frame is sealed to the barrier on the outside.",
+   "concept": "aeco-00597",
+   "params": {
+    "side": "core",
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  }
+ ]
+}

@@ -103,9 +103,9 @@ Some concepts carry a tag that names a US family of contract documents, codes or
 
 `src/models.ttl` lists a 3D model for some physical concepts, with the model files in `src/models/`. Each entry names who made the model and its licence, and the concept page shows the same credit under the viewer.
 
-Every model there, from the beam (`aeco-01008`) to the tower crane (`aeco-00843`), was made by Aecoware for the taxonomy with `scripts/make_models.py`, from primitives: boxes, extruded profiles and swept bars. No outside model was used. All of them are CC BY 4.0.
+Every model there was made by Aecoware for the taxonomy, and no outside model was used. All of them are CC BY 4.0. Most are built by `scripts/make_models.py` from primitives: boxes, extruded profiles, swept bars, cut-outs and lofts. A few with curved bodies, such as the water closet (`aeco-00810`), are shaped in Blender by a script in `scripts/blender/`; `dct:source` on each entry says which.
 
-The concept pages show a model with `<model-viewer>` (Apache License 2.0, Copyright 2019 Google LLC), loaded from jsDelivr only when someone opens the viewer. It is not redistributed.
+The concept pages show a model made of parts with three.js (MIT License, Copyright 2010-2024 three.js authors), and a model in one piece with `<model-viewer>` (Apache License 2.0, Copyright 2019 Google LLC). Each loads from jsDelivr only when someone opens the viewer. Neither is redistributed.
 
 ## Examples
 
@@ -126,7 +126,7 @@ The taxonomy is written in SKOS and Turtle, with a JSON-LD export, and checked w
 ## Explorer and tools
 
 - The explorer in `site/` loads D3 (ISC licence, Copyright 2010-2023 Mike Bostock) and the Newsreader, Inter and Geist Mono fonts (SIL Open Font License 1.1, Copyright the Newsreader Project Authors, the Inter Project Authors and the Geist Project Authors) when it runs. It does not redistribute them.
-- `scripts/` uses rdflib (BSD 3-Clause) and pySHACL (Apache License 2.0) as installed dependencies. It does not redistribute them.
+- `scripts/` uses rdflib (BSD 3-Clause), pySHACL (Apache License 2.0) and manifold3d (Apache License 2.0) as installed dependencies, and Blender (GNU GPL) as a separate program that an author runs to shape a few models. It does not redistribute them. A model file is the output of our own scripts and is not covered by the licence of the tool that computed it.
 
 ## No endorsement
 
