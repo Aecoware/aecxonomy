@@ -85,18 +85,25 @@ export async function open(fig) {
 
   /* ---- The camera: it turns about the middle of the model. It starts where the drawing was made from. ---- */
   const view = { turn: THREE.MathUtils.degToRad(38), tilt: THREE.MathUtils.degToRad(24), zoom: 1 };
-  let radius = 1, dirty = true, pointed = null, chosen = null;
+  let dirty = true, pointed = null, chosen = null;
   const place = () => {
-    const f = pull.value / 100, at = new THREE.Vector3();
-    radius = 0;
-    for (const [corner, move] of corners) radius = Math.max(radius, at.copy(move).multiplyScalar(f).add(corner).distanceTo(centre));
-    const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92 / Math.min(1, camera.aspect) * view.zoom;
-    camera.position.set(Math.sin(view.turn) * Math.cos(view.tilt), Math.sin(view.tilt), Math.cos(view.turn) * Math.cos(view.tilt)).multiplyScalar(dist).add(centre);
-    camera.near = Math.max(dist - radius * 1.5, dist / 500);
-    camera.far = dist + radius * 1.5;
+    // The camera steps back just far enough to hold every corner of every part, wherever the parts have been pulled to.
+    const f = pull.value / 100, at = new THREE.Vector3(), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const out = new THREE.Vector3(Math.sin(view.turn) * Math.cos(view.tilt), Math.sin(view.tilt), Math.cos(view.turn) * Math.cos(view.tilt));
+    const right = new THREE.Vector3(Math.cos(view.turn), 0, -Math.sin(view.turn)), up = new THREE.Vector3().crossVectors(out, right);
+    let dist = 0, reach = 0;
+    for (const [corner, move] of corners) {
+      at.copy(move).multiplyScalar(f).add(corner).sub(centre);
+      dist = Math.max(dist, at.dot(out) + Math.max(Math.abs(at.dot(up)) / t, Math.abs(at.dot(right)) / (t * camera.aspect)));
+      reach = Math.max(reach, at.length());
+    }
+    dist *= 1.12 * view.zoom;
+    camera.position.copy(out).multiplyScalar(dist).add(centre);
+    camera.near = Math.max(dist - reach * 1.5, dist / 500);
+    camera.far = dist + reach * 1.5;
     camera.lookAt(centre);
     camera.updateProjectionMatrix();
-    sun.position.copy(camera.position).add(new THREE.Vector3(-radius, radius * 2, 0));
+    sun.position.copy(camera.position).add(new THREE.Vector3(-reach, reach * 2, 0));
   };
 
   /* ---- The look: every colour comes from the figure's style sheet, so light and dark are two sets of variables. ---- */
