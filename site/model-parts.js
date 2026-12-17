@@ -68,7 +68,8 @@ export async function open(fig) {
       const front = new THREE.Mesh(piece.geometry, new THREE.MeshLambertMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
       front.userData = { part: node.id, tone: piece.tone, alpha: piece.alpha };
       // What a cut opens: the back of each face, drawn flat in one tone, so a cut solid reads as a filled section.
-      const back = new THREE.Mesh(piece.geometry, new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true }));
+      // It is set back by as much as the fronts are, or the back of a thin sheet would show through its own front.
+      const back = new THREE.Mesh(piece.geometry, new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
       const edge = new THREE.LineSegments(new THREE.EdgesGeometry(piece.geometry, CREASE), new THREE.LineBasicMaterial({ transparent: true }));
       group.add(back, front, edge);
       faces.push(front); inside.push(back); lines.push(edge); pickable.push(front);
