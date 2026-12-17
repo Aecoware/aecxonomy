@@ -16,6 +16,11 @@ import math
 import pathlib
 import struct
 import sys
+from fractions import Fraction
+
+# Nothing here may depend on the platform or the Python version: the committed files must be what any machine makes.
+# So coordinates are rounded to the micrometre, and nothing sums floats with sum(), which Python 3.12 made more exact
+# than the loop below and so orders tied faces differently from Python 3.9.
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "models"
@@ -79,7 +84,9 @@ def newell(pts):
 
 def ccw(profile):
     """The profile with counter-clockwise winding, whichever way it was written."""
-    area = sum(u0 * v1 - u1 * v0 for (u0, v0), (u1, v1) in zip(profile, profile[1:] + profile[:1]))
+    area = 0.0
+    for (u0, v0), (u1, v1) in zip(profile, profile[1:] + profile[:1]):
+        area += u0 * v1 - u1 * v0
     return list(profile) if area > 0 else list(reversed(profile))
 
 
@@ -92,7 +99,9 @@ def triangulate(pts):
     drop = max(range(3), key=lambda i: abs(normal[i]))
     keep = [i for i in range(3) if i != drop]
     p2 = [(p[keep[0]], p[keep[1]]) for p in pts]
-    area = sum(p2[i][0] * p2[(i + 1) % n][1] - p2[(i + 1) % n][0] * p2[i][1] for i in range(n))
+    area = 0.0
+    for i in range(n):
+        area += p2[i][0] * p2[(i + 1) % n][1] - p2[(i + 1) % n][0] * p2[i][1]
     idx = list(range(n)) if area > 0 else list(range(n))[::-1]
 
     def turn(a, b, c):
@@ -866,9 +875,12 @@ def svg(shape, label, w=600, h=400):
         if proj(n)[2] <= 0:
             continue
         pp = [proj(p) for p in pts]
-        vis.append((round(sum(p[2] for p in pp) / len(pp), 6), len(vis), mat, pp))
-    # Far faces first. The depth is rounded and ties go by the order the faces were made, so the drawing comes out the
-    # same on every platform: raw floats differ in their last digits between libms, and that must not reorder faces.
+        depth = Fraction(0)
+        for p in pp:
+            depth += Fraction(round(p[2] * 1e6))
+        vis.append((depth / len(pp), len(vis), mat, pp))
+    # Far faces first. The depth is an exact mean of micrometres and ties go by the order the faces were made, so the
+    # drawing comes out the same on every platform and Python version.
     vis.sort(key=lambda f: (f[0], f[1]))
     xs = [p[0] for _, _, _, pts in vis for p in pts]
     ys = [p[1] for _, _, _, pts in vis for p in pts]
