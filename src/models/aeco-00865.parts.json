@@ -1,0 +1,100 @@
+{
+ "concept": "aeco-00865",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "electronics",
+   "reception",
+   "mounting",
+   "operation",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "pole",
+   "label": "Pole",
+   "note": "A pole 2 m long with a point at the bottom, set on the spot to be measured. A small bubble level shows when it is upright.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "receiver",
+   "label": "Receiver",
+   "note": "The housing with the electronics, the battery and a radio.",
+   "concept": null,
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "antenna",
+   "label": "Antenna",
+   "note": "A flat antenna under the dome. It picks up the signals of many satellites at once; from the time each signal took, the receiver works out where it is.",
+   "concept": null,
+   "params": {
+    "role": "reception"
+   },
+   "move": [
+    0.0,
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "id": "bracket",
+   "label": "Bracket",
+   "note": "A clamp on the pole for the controller.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "controller",
+   "label": "Controller",
+   "note": "A handheld computer. It shows the position, and guides the user to a point from the design that must be set out on the ground.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "mark",
+   "label": "Survey mark",
+   "note": "The point on the ground.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  }
+ ]
+}

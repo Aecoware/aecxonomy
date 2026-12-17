@@ -1,0 +1,144 @@
+{
+ "concept": "aeco-00847",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "travel",
+   "chassis",
+   "slewing",
+   "operation",
+   "stability",
+   "reach",
+   "digging",
+   "hydraulics"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tracks",
+   "label": "Tracks",
+   "note": "Two crawler tracks. They spread the weight over soft ground.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "undercarriage",
+   "label": "Undercarriage",
+   "note": "The frame between the tracks, with the slewing ring on top.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "house",
+   "label": "House",
+   "note": "The upper body. It turns full circle on the undercarriage, and holds the engine and the hydraulic pumps.",
+   "concept": null,
+   "params": {
+    "role": "slewing"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Cab",
+   "note": "The operator works the boom, the stick and the bucket with two levers.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    1.0,
+    -0.8
+   ]
+  },
+  {
+   "id": "counterweight",
+   "label": "Counterweight",
+   "note": "A cast block at the back that balances the digging arm.",
+   "concept": null,
+   "params": {
+    "role": "stability"
+   },
+   "move": [
+    -0.8,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "boom",
+   "label": "Boom",
+   "note": "The first, bent arm, hinged on the house.",
+   "concept": null,
+   "params": {
+    "role": "reach"
+   },
+   "move": [
+    0.5,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "stick",
+   "label": "Stick",
+   "note": "The second arm, hinged at the end of the boom. Pulling it in is the digging stroke.",
+   "concept": null,
+   "params": {
+    "role": "reach"
+   },
+   "move": [
+    1.5,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bucket",
+   "label": "Bucket",
+   "note": "A toothed scoop, hinged at the end of the stick.",
+   "concept": null,
+   "params": {
+    "role": "digging"
+   },
+   "move": [
+    2.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cylinders",
+   "label": "Hydraulic cylinders",
+   "note": "Oil under pressure pushes these rods out and in. They move the boom, the stick and the bucket.",
+   "concept": null,
+   "params": {
+    "role": "hydraulics"
+   },
+   "move": [
+    0.5,
+    0.5,
+    0.8
+   ]
+  }
+ ]
+}

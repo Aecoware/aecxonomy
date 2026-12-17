@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00852",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chassis",
+   "travel",
+   "lifting",
+   "hydraulics",
+   "work surface",
+   "fall protection",
+   "operation"
+  ]
+ },
+ "parts": [
+  {
+   "id": "chassis",
+   "label": "Chassis",
+   "note": "A heavy base with the batteries and the hydraulic pump. Its weight keeps the lift steady.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "wheels",
+   "label": "Wheels",
+   "note": "Four small solid wheels, for a hard, level floor.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "scissor-arms",
+   "label": "Scissor arms",
+   "note": "Pairs of crossed steel arms, pinned in the middle and at the ends. When the cylinder pushes them, they close up like scissors and the stack grows taller.",
+   "concept": null,
+   "params": {
+    "role": "lifting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lift-cylinder",
+   "label": "Lift cylinder",
+   "note": "A hydraulic cylinder between the arms.",
+   "concept": null,
+   "params": {
+    "role": "hydraulics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "platform",
+   "label": "Platform",
+   "note": "The deck that the workers stand on. An extension slides out at one end.",
+   "concept": null,
+   "params": {
+    "role": "work surface"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "guardrails",
+   "label": "Guardrails",
+   "note": "A top rail, a mid rail and a toe board all round, with a gate.",
+   "concept": "aeco-00861",
+   "params": {
+    "role": "fall protection"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "controls",
+   "label": "Platform controls",
+   "note": "A box with a joystick. The workers drive and lift from up here.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.5,
+    1.2,
+    0.3
+   ]
+  }
+ ]
+}

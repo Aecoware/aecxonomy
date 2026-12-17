@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00853",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "guide",
+   "drive",
+   "work surface",
+   "fall protection",
+   "anchorage",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base",
+   "note": "A chassis with outriggers on the ground.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "mast",
+   "label": "Mast",
+   "note": "A lattice tower with a toothed rack, tied to the building as it rises.",
+   "concept": null,
+   "params": {
+    "role": "guide"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "drive",
+   "label": "Drive unit",
+   "note": "Motors with pinions that climb the rack and carry the deck up with them.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "deck",
+   "label": "Deck",
+   "note": "A long working deck across the face of the building. It carries the crew and their materials, such as pallets of brick, at the height of the work.",
+   "concept": null,
+   "params": {
+    "role": "work surface"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.8
+   ]
+  },
+  {
+   "id": "guardrails",
+   "label": "Guardrails",
+   "note": "Rails on the outer side and the ends. The side towards the wall is open, to work on the wall.",
+   "concept": "aeco-00861",
+   "params": {
+    "role": "fall protection"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "wall-ties",
+   "label": "Wall ties",
+   "note": "Arms that anchor the mast to the building.",
+   "concept": null,
+   "params": {
+    "role": "anchorage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Building wall",
+   "note": "A piece of the wall being built, for scale.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -2.0
+   ]
+  }
+ ]
+}

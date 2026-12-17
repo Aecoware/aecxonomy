@@ -1,0 +1,128 @@
+{
+ "concept": "aeco-00866",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "airframe",
+   "propulsion",
+   "landing",
+   "power",
+   "stabilization",
+   "capture"
+  ]
+ },
+ "parts": [
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "The shell with the flight controller, the radio and a satellite receiver.",
+   "concept": "aeco-00865",
+   "params": {
+    "role": "airframe"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "arms",
+   "label": "Arms",
+   "note": "Four arms that carry the motors.",
+   "concept": null,
+   "params": {
+    "role": "airframe"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "motors",
+   "label": "Motors",
+   "note": "Four electric motors. The drone steers by running some faster than others.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "propulsion"
+   },
+   "move": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "propellers",
+   "label": "Propellers",
+   "note": "Four propellers; neighbours turn in opposite directions.",
+   "concept": null,
+   "params": {
+    "role": "propulsion"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "landing-gear",
+   "label": "Landing gear",
+   "note": "Legs that keep the camera off the ground.",
+   "concept": null,
+   "params": {
+    "role": "landing"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "battery",
+   "label": "Battery",
+   "note": "A battery pack that slides into the back. It gives about half an hour in the air.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    -0.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gimbal",
+   "label": "Gimbal",
+   "note": "A small motorized cradle under the nose. It keeps the camera steady and level while the drone tilts and shakes.",
+   "concept": null,
+   "params": {
+    "role": "stabilization"
+   },
+   "move": [
+    0.1,
+    -0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "camera",
+   "label": "Camera",
+   "note": "The camera, which can look ahead or straight down. Its overlapping photos are made into maps and 3D models of the site.",
+   "concept": null,
+   "params": {
+    "role": "capture"
+   },
+   "move": [
+    0.2,
+    -0.08,
+    0.0
+   ]
+  }
+ ]
+}

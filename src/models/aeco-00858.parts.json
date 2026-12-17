@@ -1,0 +1,163 @@
+{
+ "concept": "aeco-00858",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "support",
+   "enclosure",
+   "opening",
+   "access",
+   "fit-out",
+   "services"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  2.0
+ ],
+ "parts": [
+  {
+   "id": "chassis",
+   "label": "Chassis",
+   "note": "A steel frame. The unit is brought on a truck and lifted off by its corners, or towed on its own wheels.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "supports",
+   "label": "Supports",
+   "note": "Blocks under the frame that level the unit on the ground.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Floor",
+   "note": "An insulated floor.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "walls",
+   "label": "Walls",
+   "note": "Insulated panel walls with openings for a door and windows.",
+   "concept": "aeco-00793",
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roof",
+   "label": "Roof",
+   "note": "A roof with a slight fall.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "The entrance.",
+   "concept": "aeco-00799",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "windows",
+   "label": "Windows",
+   "note": "Two windows on the long side.",
+   "concept": "aeco-00801",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "steps",
+   "label": "Steps",
+   "note": "Steps up to the door.",
+   "concept": null,
+   "params": {
+    "role": "access"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.4
+   ]
+  },
+  {
+   "id": "furniture",
+   "label": "Desks",
+   "note": "Desks for the site team. Take off the roof or cut the model to see them.",
+   "concept": null,
+   "params": {
+    "role": "fit-out"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hvac",
+   "label": "Wall air conditioner",
+   "note": "A unit on the end wall that heats and cools.",
+   "concept": null,
+   "params": {
+    "role": "services"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

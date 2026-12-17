@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00849",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "travel",
+   "chassis",
+   "operation",
+   "pushing",
+   "hydraulics",
+   "ripping"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tracks",
+   "label": "Tracks",
+   "note": "Two long crawler tracks with deep cleats. They give the grip to push.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "body",
+   "label": "Body",
+   "note": "The frame with the engine at the front.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Cab",
+   "note": "The cab, with a strong frame over it in case the machine rolls over.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "blade",
+   "label": "Blade",
+   "note": "A wide curved steel plate. The machine pushes soil ahead of it, and spreads and levels it. The curve makes the soil roll forwards.",
+   "concept": null,
+   "params": {
+    "role": "pushing"
+   },
+   "move": [
+    1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "push-arms",
+   "label": "Push arms",
+   "note": "Two arms from the track frames to the blade. They carry the push.",
+   "concept": null,
+   "params": {
+    "role": "pushing"
+   },
+   "move": [
+    0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lift-cylinders",
+   "label": "Lift cylinders",
+   "note": "Hydraulic cylinders that raise and lower the blade.",
+   "concept": null,
+   "params": {
+    "role": "hydraulics"
+   },
+   "move": [
+    0.6,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "ripper",
+   "label": "Ripper",
+   "note": "A steel tooth at the back. It is lowered into hard ground and dragged, to break it up.",
+   "concept": null,
+   "params": {
+    "role": "ripping"
+   },
+   "move": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

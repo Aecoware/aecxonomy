@@ -1,0 +1,97 @@
+{
+ "concept": "aeco-00859",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "head protection",
+   "eye protection",
+   "visibility",
+   "hand protection",
+   "foot protection"
+  ],
+  "protects": [
+   "head",
+   "eyes",
+   "whole body",
+   "hands",
+   "feet"
+  ]
+ },
+ "parts": [
+  {
+   "id": "hard-hat",
+   "label": "Hard hat",
+   "note": "A rigid shell on a webbing cradle. The gap between shell and head takes up the blow of a falling object.",
+   "concept": null,
+   "params": {
+    "role": "head protection",
+    "protects": "head"
+   },
+   "move": [
+    -0.3,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "safety-glasses",
+   "label": "Safety glasses",
+   "note": "Impact-resistant lenses with side shields, against flying chips and dust.",
+   "concept": null,
+   "params": {
+    "role": "eye protection",
+    "protects": "eyes"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.25
+   ]
+  },
+  {
+   "id": "high-visibility-vest",
+   "label": "High-visibility vest",
+   "note": "A bright vest with reflective bands, so that drivers and machine operators see the worker by day and by night.",
+   "concept": null,
+   "params": {
+    "role": "visibility",
+    "protects": "whole body"
+   },
+   "move": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gloves",
+   "label": "Gloves",
+   "note": "Gloves chosen for the task: against cuts, abrasion, chemicals or heat.",
+   "concept": null,
+   "params": {
+    "role": "hand protection",
+    "protects": "hands"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "safety-boots",
+   "label": "Safety boots",
+   "note": "Boots with a steel or composite toe cap and a sole that a nail cannot go through.",
+   "concept": null,
+   "params": {
+    "role": "foot protection",
+    "protects": "feet"
+   },
+   "move": [
+    0.3,
+    0.1,
+    0.4
+   ]
+  }
+ ]
+}

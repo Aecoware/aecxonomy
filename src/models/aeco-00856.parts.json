@@ -1,0 +1,126 @@
+{
+ "concept": "aeco-00856",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "load",
+   "formwork",
+   "support",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "slab",
+   "label": "Fresh slab",
+   "note": "The concrete that has just been placed. Until it is strong enough to carry itself, all its weight goes down through the shores.",
+   "concept": "aeco-00783",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "form-panel",
+   "label": "Form panel",
+   "note": "Plywood sheets that the concrete is placed on.",
+   "concept": null,
+   "params": {
+    "role": "formwork"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "joists",
+   "label": "Joists",
+   "note": "Small timber beams close together under the plywood.",
+   "concept": null,
+   "params": {
+    "role": "formwork"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "stringers",
+   "label": "Stringers",
+   "note": "Larger beams under the joists. They gather the load onto the heads of the posts.",
+   "concept": null,
+   "params": {
+    "role": "formwork"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "posts",
+   "label": "Adjustable posts",
+   "note": "Steel props of two tubes, one sliding in the other. A pin sets the rough height and a threaded collar the exact height.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "heads",
+   "label": "Fork heads",
+   "note": "A U-shaped head on each post that holds the stringer.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "base-plates",
+   "label": "Base plates",
+   "note": "Plates that spread the load of each post on the floor below.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Floor below",
+   "note": "The slab that the shores stand on.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  }
+ ]
+}
