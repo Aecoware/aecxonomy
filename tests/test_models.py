@@ -52,22 +52,29 @@ def test_each_model_file_is_a_valid_glb_with_a_mesh_and_its_drawing_is_svg(model
         assert acc["count"] > 0
     bin_len, bin_type = struct.unpack("<II", data[20 + json_len:28 + json_len])
     assert bin_type == 0x004E4942 and bin_len == doc["buffers"][0]["byteLength"]
-    assert len(data) <= (300_000 if parts_name else 200_000), f"{glb_name} is {len(data)} bytes; keep a model small"
+    assert parts_name, f"{model} has no description of its parts"
+    assert len(data) <= 300_000, f"{glb_name} is {len(data)} bytes; keep a model small"
     svg = ET.parse(MODELS / svg_name).getroot()
     assert svg.tag.endswith("svg") and svg.get("viewBox") == "0 0 600 400" and svg.get("aria-label", "").startswith("Line drawing of")
-    if parts_name:
-        assert len(svg.find("{http://www.w3.org/2000/svg}path").get("d")) > 500
-    else:
-        assert len(list(svg.iter("{http://www.w3.org/2000/svg}polygon"))) >= 3
+    assert len(svg.find("{http://www.w3.org/2000/svg}path").get("d")) > 150
 
 
 # ---- Models made of parts: docs/adr/0004-model-parts.md ----
 PARTED = sorted(m for m, e in entries().items() if e[2])
 
 
-def test_the_first_models_made_of_parts_are_there():
+def test_every_model_is_made_of_parts():
+    assert len(PARTED) == len(entries()) >= 50
     about = {m.replace("model-", "aeco-") for m in PARTED}
-    assert {"aeco-00595", "aeco-00810", "aeco-00457"} <= about
+    assert {"aeco-00595", "aeco-00810", "aeco-00457", "aeco-01008", "aeco-01009", "aeco-00843"} <= about
+
+
+def test_a_builder_that_names_no_part_stops_the_build(monkeypatch):
+    def one_piece(m):
+        m.box("steel", 0, 1, 0, 1, 0, 1)
+    monkeypatch.setattr(make_models, "MODELS", [("aeco-01008", one_piece, "2026-12-17", "A box.", "A box.", "a box")])
+    with pytest.raises(ValueError, match="named parts"):
+        make_models.files()
 
 
 @pytest.mark.parametrize("model", PARTED)

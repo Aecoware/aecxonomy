@@ -1,0 +1,54 @@
+{
+ "concept": "aeco-00854",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "section",
+   "footing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base-section",
+   "label": "Base section",
+   "note": "The lower section, which stands on the ground. Two rails with rungs at 300 mm centres.",
+   "concept": null,
+   "params": {
+    "role": "section"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "feet",
+   "label": "Feet",
+   "note": "Rubber shoes under the rails. They keep the ladder from slipping.",
+   "concept": null,
+   "params": {
+    "role": "footing"
+   },
+   "move": [
+    0.4,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "fly-section",
+   "label": "Fly section",
+   "note": "The upper section. It slides up along the base section, so that the ladder reaches 5.3 m.",
+   "concept": null,
+   "params": {
+    "role": "section"
+   },
+   "move": [
+    -0.4,
+    0.4,
+    0.0
+   ]
+  }
+ ]
+}

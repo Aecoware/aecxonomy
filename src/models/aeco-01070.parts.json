@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-01070",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "fastener",
+   "anchorage",
+   "bedding",
+   "connected part"
+  ]
+ },
+ "parts": [
+  {
+   "id": "concrete",
+   "label": "Concrete",
+   "note": "The foundation that the rod is cast into. Half of it is left out, so that the rod shows.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    -0.2
+   ]
+  },
+  {
+   "id": "rod",
+   "label": "Rod",
+   "note": "A threaded steel rod of 30 mm, set 500 mm deep in the concrete before it is poured.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "embedded-end",
+   "label": "Nut and plate at the bottom",
+   "note": "A nut and a plate on the buried end. They bear on the concrete, so the rod cannot be pulled out.",
+   "concept": null,
+   "params": {
+    "role": "anchorage"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "grout-pad",
+   "label": "Grout pad",
+   "note": "A bed of grout between the concrete and the plate. Half of it is left out.",
+   "concept": "aeco-01064",
+   "params": {
+    "role": "bedding"
+   },
+   "move": [
+    0.0,
+    0.1,
+    -0.2
+   ]
+  },
+  {
+   "id": "base-plate",
+   "label": "Base plate",
+   "note": "The steel plate at the foot of a column. The rod passes through a hole in it.",
+   "concept": null,
+   "params": {
+    "role": "connected part"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "washer-and-nut",
+   "label": "Washer and nut",
+   "note": "They hold the plate down on the rod.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  }
+ ]
+}

@@ -74,12 +74,10 @@ __RAIL__
 </footer>
 <script>
 /* The Data tabs, the copy buttons and the 3D viewer. A viewer loads from jsDelivr, pinned and with an integrity hash,
-   only when someone presses Open in 3D; a page with no model never loads one. A model made of parts opens in
-   model-parts.js, which draws with three.js 0.170.0. A model of one piece still opens in model-viewer 4.4.0. */
+   only when someone presses Open in 3D; a page with no model never loads one. A model opens in model-parts.js,
+   which draws with three.js 0.170.0. */
 (() => {
   'use strict';
-  const VIEWER = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
-  const VIEWER_HASH = 'sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p';
   const copied = (b, value) => navigator.clipboard.writeText(value).then(() => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => { b.textContent = t; }, 1400); }, () => { b.textContent = value; });
   document.querySelectorAll('.datasec').forEach(box => {
     const show = k => box.querySelectorAll('[data-k]').forEach(n => { if (n.matches('[role=tab]')) n.setAttribute('aria-selected', String(n.dataset.k === k)); else n.hidden = n.dataset.k !== k; });
@@ -87,16 +85,6 @@ __RAIL__
     box.querySelector('[data-copy-pre]').addEventListener('click', e => copied(e.target, box.querySelector('pre:not([hidden])').textContent));
   });
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copied(b, b.dataset.copy)));
-  function loadViewer() {
-    return new Promise((ok, fail) => {
-      if (customElements.get('model-viewer')) return ok();
-      const s = document.createElement('script');
-      s.type = 'module'; s.src = VIEWER; s.integrity = VIEWER_HASH; s.crossOrigin = 'anonymous';
-      s.addEventListener('load', () => customElements.whenDefined('model-viewer').then(ok));
-      s.addEventListener('error', fail);
-      document.head.appendChild(s);
-    });
-  }
   const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
   const THREE_HASH = 'sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28';
   let three;
@@ -109,7 +97,7 @@ __RAIL__
     document.head.appendChild(s);
   }));
   const fig = document.getElementById('model');
-  if (fig && fig.classList.contains('parts')) {
+  if (fig) {
     const b = fig.querySelector('.open3d'), back = fig.querySelector('.close3d');
     let viewer = null;
     b.addEventListener('click', () => {
@@ -117,23 +105,6 @@ __RAIL__
       loadThree().then(() => import(fig.dataset.viewer)).then(m => m.open(fig)).then(v => { viewer = v; }, () => { b.disabled = false; b.textContent = 'The viewer did not load. Try again'; });
     });
     back.addEventListener('click', () => { if (viewer) viewer.close(); viewer = null; b.disabled = false; b.textContent = 'Open in 3D'; });
-  } else if (fig) {
-    const stage = fig.querySelector('.stage3d'), still = stage.innerHTML;
-    const open = () => {
-      const b = stage.querySelector('.open3d'); b.disabled = true; b.textContent = 'Loading the viewer…';
-      loadViewer().then(() => {
-        const mv = document.createElement('model-viewer');
-        mv.setAttribute('src', fig.dataset.src); mv.setAttribute('alt', fig.dataset.alt);
-        mv.setAttribute('camera-controls', ''); mv.setAttribute('touch-action', 'pan-y'); mv.setAttribute('shadow-intensity', '0.6');
-        mv.setAttribute('exposure', '0.9'); mv.setAttribute('camera-orbit', '-40deg 70deg auto'); mv.setAttribute('interaction-prompt', 'none');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) mv.setAttribute('auto-rotate', '');
-        stage.replaceChildren(mv);
-        const close = document.createElement('button'); close.type = 'button'; close.className = 'btn outline small close3d'; close.textContent = 'Back to the drawing';
-        close.addEventListener('click', () => { stage.innerHTML = still; stage.querySelector('.open3d').addEventListener('click', open); });
-        stage.appendChild(close);
-      }, () => { b.disabled = false; b.textContent = 'The viewer did not load. Try again'; });
-    };
-    stage.querySelector('.open3d').addEventListener('click', open);
   }
 })();
 </script>

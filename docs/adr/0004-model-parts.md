@@ -46,7 +46,7 @@ The still picture is a line drawing with the hidden lines removed, made by `make
 
 ## Consequences
 
-- ADR 0003 rejected three.js as more code for a viewer of one small model. Showing parts needs what `<model-viewer>` cannot do, so that choice is reversed. While the first 47 models are still in one piece, a page shows them with `<model-viewer>`; when they are in parts too, `<model-viewer>` goes and the site has one viewer.
+- ADR 0003 rejected three.js as more code for a viewer of one small model. Showing parts needs what `<model-viewer>` cannot do, so that choice is reversed. The first 47 models were then put in parts too, `<model-viewer>` was removed, and the site has one viewer. A model in one piece is no longer built: every builder names its parts.
 - A GLB holds positions and normals only, in the writer's own layout. The viewer reads that layout directly; it is not a general glTF loader.
 - Authoring an organic model needs Blender 5.3.1 on the author's machine. Everything else, and every check in CI, runs without it.
-- A model of parts may be up to 300 KB; a model in one piece stays under 200 KB.
+- A model may be up to 300 KB. Most are far smaller: the 50 models together are about 1.2 MB.

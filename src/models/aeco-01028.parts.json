@@ -1,0 +1,54 @@
+{
+ "concept": "aeco-01028",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "infill"
+  ]
+ },
+ "parts": [
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "Uprights set in the ground. They hold the fence up against the wind.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "rails",
+   "label": "Rails",
+   "note": "Two horizontal members between the posts. The pickets are nailed to them.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pickets",
+   "label": "Pickets",
+   "note": "Vertical boards 90 mm wide at 140 mm centres. They are the face of the fence.",
+   "concept": null,
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  }
+ ]
+}

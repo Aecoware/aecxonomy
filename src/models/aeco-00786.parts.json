@@ -1,0 +1,40 @@
+{
+ "concept": "aeco-00786",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "product",
+   "spacer"
+  ]
+ },
+ "parts": [
+  {
+   "id": "boards",
+   "label": "Boards",
+   "note": "Twelve 2x6 boards, 38 by 140 mm and 2.4 m long, in three layers.",
+   "concept": null,
+   "params": {
+    "role": "product"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stickers",
+   "label": "Stickers",
+   "note": "Thin strips of wood laid across the stack between the layers. They leave gaps, so that air can move through and the boards dry evenly.",
+   "concept": null,
+   "params": {
+    "role": "spacer"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "concept": "aeco-00664",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "barrel",
+   "end wall"
+  ]
+ },
+ "parts": [
+  {
+   "id": "section-1",
+   "label": "Box section 1",
+   "note": "A precast concrete box, 2.4 m long, with an opening of 2.4 by 1.8 m. Sections are set end to end under the road.",
+   "concept": null,
+   "params": {
+    "role": "barrel"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "section-2",
+   "label": "Box section 2",
+   "note": "The next section. A joint between two sections is sealed.",
+   "concept": null,
+   "params": {
+    "role": "barrel"
+   },
+   "move": [
+    1.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "headwall",
+   "label": "Headwall",
+   "note": "A wall around the inlet. It holds back the road embankment above and beside the opening.",
+   "concept": null,
+   "params": {
+    "role": "end wall"
+   },
+   "move": [
+    -0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wingwalls",
+   "label": "Wingwalls",
+   "note": "Short walls at each side of the inlet. They guide the water in and keep the soil out.",
+   "concept": null,
+   "params": {
+    "role": "end wall"
+   },
+   "move": [
+    -1.6,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

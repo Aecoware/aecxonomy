@@ -1,0 +1,96 @@
+{
+ "concept": "aeco-00813",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "fitting",
+   "pipe"
+  ]
+ },
+ "parts": [
+  {
+   "id": "flange",
+   "label": "Flange",
+   "note": "A flat ring at the end of the pipe. It is bolted to the flange of the next pipe or of a valve.",
+   "concept": null,
+   "params": {
+    "role": "fitting"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pipe-run",
+   "label": "Pipe",
+   "note": "A straight length of 100 mm steel pipe.",
+   "concept": null,
+   "params": {
+    "role": "pipe"
+   },
+   "move": [
+    -0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "elbow",
+   "label": "Elbow",
+   "note": "A fitting that turns the run through 90 degrees. Its wall is thicker than the pipe's.",
+   "concept": null,
+   "params": {
+    "role": "fitting"
+   },
+   "move": [
+    0.15,
+    -0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "riser",
+   "label": "Riser",
+   "note": "The pipe that goes up from the elbow.",
+   "concept": null,
+   "params": {
+    "role": "pipe"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "id": "tee",
+   "label": "Tee",
+   "note": "A fitting with three openings. It splits the flow, or joins two flows into one.",
+   "concept": null,
+   "params": {
+    "role": "fitting"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "id": "branch",
+   "label": "Branch",
+   "note": "The pipe that leaves the tee sideways.",
+   "concept": null,
+   "params": {
+    "role": "pipe"
+   },
+   "move": [
+    0.3,
+    0.1,
+    0.0
+   ]
+  }
+ ]
+}

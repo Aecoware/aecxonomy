@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-01072",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "base",
+   "shear connector",
+   "connected part"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.06
+ ],
+ "parts": [
+  {
+   "id": "flange",
+   "label": "Beam flange",
+   "note": "The top flange of a steel beam.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "base"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "studs",
+   "label": "Headed studs",
+   "note": "Eight studs of 19 mm, welded to the flange. Concrete is cast around them; the shank resists sliding and the head keeps the slab from lifting, so slab and beam work as one.",
+   "concept": null,
+   "params": {
+    "role": "shear connector"
+   },
+   "move": [
+    0.0,
+    0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "slab",
+   "label": "Concrete slab",
+   "note": "The floor slab, cast on the beam and around the studs. Only half of it is drawn.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "connected part"
+   },
+   "move": [
+    0.0,
+    0.12,
+    -0.15
+   ]
+  }
+ ]
+}

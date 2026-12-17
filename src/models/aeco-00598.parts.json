@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-00598",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "seal",
+   "leaf",
+   "hardware"
+  ]
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "Two jambs and a head of steel, fixed in the wall opening. The leaf hangs from one jamb and closes against the stops.",
+   "concept": "aeco-00800",
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "threshold",
+   "label": "Threshold",
+   "note": "A strip of aluminium on the floor under the leaf. It closes the gap and sheds water to the outside.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "leaf",
+   "label": "Leaf",
+   "note": "The part that swings, 900 by 2,100 mm, with a glazed lite at eye height.",
+   "concept": "aeco-00799",
+   "params": {
+    "role": "leaf"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "handles",
+   "label": "Lever handles",
+   "note": "One on each side. They draw back the latch.",
+   "concept": "aeco-00803",
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.6
+   ]
+  }
+ ]
+}

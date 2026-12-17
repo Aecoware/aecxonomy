@@ -1,0 +1,40 @@
+{
+ "concept": "aeco-00788",
+ "engine": "kit",
+ "params": {
+  "material": [
+   "concrete",
+   "clay"
+  ]
+ },
+ "parts": [
+  {
+   "id": "concrete-block",
+   "label": "Concrete block",
+   "note": "A hollow block of 390 by 190 by 190 mm. The two cores make it lighter, and they can take reinforcing bars and grout.",
+   "concept": null,
+   "params": {
+    "material": "concrete"
+   },
+   "move": [
+    -0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bricks",
+   "label": "Clay bricks",
+   "note": "Two modular bricks of 190 by 90 by 57 mm, with the 10 mm joint between them left open.",
+   "concept": null,
+   "params": {
+    "material": "clay"
+   },
+   "move": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

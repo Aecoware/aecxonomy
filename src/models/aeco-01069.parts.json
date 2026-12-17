@@ -1,0 +1,89 @@
+{
+ "concept": "aeco-01069",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "connected parts",
+   "fastener",
+   "washer"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "plates",
+   "label": "Plates",
+   "note": "Two steel plates, 20 mm each, with a hole through both. The bolt clamps them together.",
+   "concept": null,
+   "params": {
+    "role": "connected parts"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bolt",
+   "label": "Bolt",
+   "note": "A hex head and a shank of 22 mm, threaded at the end. It is tightened until it is stretched, and that tension clamps the joint.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.09,
+    0.0
+   ]
+  },
+  {
+   "id": "washer-top",
+   "label": "Washer under the head",
+   "note": "A hardened ring. It spreads the clamping force on the plate.",
+   "concept": null,
+   "params": {
+    "role": "washer"
+   },
+   "move": [
+    0.0,
+    0.045,
+    0.0
+   ]
+  },
+  {
+   "id": "washer-bottom",
+   "label": "Washer under the nut",
+   "note": "A second hardened ring, under the part that is turned.",
+   "concept": null,
+   "params": {
+    "role": "washer"
+   },
+   "move": [
+    0.0,
+    -0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "nut",
+   "label": "Nut",
+   "note": "A heavy hex nut. Turning it stretches the bolt.",
+   "concept": null,
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  }
+ ]
+}

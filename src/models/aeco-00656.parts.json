@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-00656",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "wall",
+   "foundation",
+   "retained soil"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "stem",
+   "label": "Stem",
+   "note": "The upright wall. The soil pushes against its back, and it bends like a beam fixed at its foot.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    -0.6,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Base: toe and heel",
+   "note": "The footing. The heel reaches back under the soil, whose weight holds the wall down; the toe reaches forward and stops the wall from tipping.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "backfill",
+   "label": "Backfill",
+   "note": "The soil that the wall holds back. Only half of it is drawn, so that the heel shows.",
+   "concept": null,
+   "params": {
+    "role": "retained soil"
+   },
+   "move": [
+    0.8,
+    0.3,
+    0.0
+   ]
+  }
+ ]
+}

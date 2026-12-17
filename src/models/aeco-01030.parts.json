@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-01030",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "flange",
+   "web",
+   "stiffener"
+  ],
+  "side": [
+   "top",
+   "middle",
+   "bottom"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  1.0
+ ],
+ "parts": [
+  {
+   "id": "top-flange",
+   "label": "Top flange",
+   "note": "The upper plate. The bridge deck sits on it.",
+   "concept": null,
+   "params": {
+    "role": "flange",
+    "side": "top"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "web",
+   "label": "Web",
+   "note": "A deep, thin plate between the flanges. It carries the shear.",
+   "concept": null,
+   "params": {
+    "role": "web",
+    "side": "middle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bottom-flange",
+   "label": "Bottom flange",
+   "note": "The lower plate. It is stretched when traffic loads the span.",
+   "concept": null,
+   "params": {
+    "role": "flange",
+    "side": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "stiffeners",
+   "label": "Stiffeners",
+   "note": "Upright plates welded to both sides of the web every 2 m. They keep the thin web from buckling; the pair at each end stands over a bearing.",
+   "concept": null,
+   "params": {
+    "role": "stiffener",
+    "side": "middle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  }
+ ]
+}

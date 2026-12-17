@@ -38,7 +38,7 @@ A family of contracts, codes or regulations that a concept applies under, for ex
 _Avoid_: Standard, regime
 
 **3D model**:
-An optional glTF file that shows a physical concept, listed in `src/models.ttl` with the file in `src/models/`. Shown on the concept page in a viewer that loads only on request. A model that explains how the thing is put together is made of parts.
+An optional glTF file that shows a physical concept, listed in `src/models.ttl` with the file in `src/models/`. Shown on the concept page in a viewer that loads only on request. Every model is made of named parts, so that it shows how the thing is put together.
 _Avoid_: Object, asset, BIM object
 
 **Part**:

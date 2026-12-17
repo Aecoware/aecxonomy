@@ -1,0 +1,88 @@
+{
+ "concept": "aeco-00787",
+ "engine": "kit",
+ "params": {
+  "shape": [
+   "open",
+   "hollow"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "wide-flange",
+   "label": "Wide-flange",
+   "note": "An I shape: two flanges and a web. The usual shape for beams and columns.",
+   "concept": null,
+   "params": {
+    "shape": "open"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "channel",
+   "label": "Channel",
+   "note": "A C shape: a web with a flange on one side only. Used for stair stringers, frames and light beams.",
+   "concept": null,
+   "params": {
+    "shape": "open"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.15
+   ]
+  },
+  {
+   "id": "angle",
+   "label": "Angle",
+   "note": "An L shape: two legs at a right angle. Used for braces, lintels and connections.",
+   "concept": null,
+   "params": {
+    "shape": "open"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "square-hollow-section",
+   "label": "Square hollow section",
+   "note": "A closed square tube, 200 mm with a 12 mm wall. It is strong in both directions and in twisting.",
+   "concept": null,
+   "params": {
+    "shape": "hollow"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "round-hollow-section",
+   "label": "Round hollow section",
+   "note": "A closed round tube, 200 mm across with a 10 mm wall. Used for columns and braces.",
+   "concept": null,
+   "params": {
+    "shape": "hollow"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  }
+ ]
+}

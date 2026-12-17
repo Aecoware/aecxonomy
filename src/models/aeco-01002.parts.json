@@ -1,0 +1,46 @@
+{
+ "concept": "aeco-01002",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "bearing",
+   "wall"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "A long strip of concrete, wider than the wall. It spreads the load of the wall over the soil.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "stem-wall",
+   "label": "Stem wall",
+   "note": "The foundation wall that stands on the footing and carries the building wall above the ground.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  }
+ ]
+}

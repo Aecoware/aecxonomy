@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-01033",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "member",
+   "transfer",
+   "bearing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "A block of concrete in the ground. It spreads the load of the pier.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "column",
+   "label": "Column",
+   "note": "A round concrete column, 1.8 m across.",
+   "concept": null,
+   "params": {
+    "role": "member"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cap",
+   "label": "Hammerhead cap",
+   "note": "A wide beam on top of the column. It reaches out to both sides to carry all the girders.",
+   "concept": null,
+   "params": {
+    "role": "transfer"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "bearings",
+   "label": "Bearings",
+   "note": "Four pads on the cap, one under each girder. They pass the load down and let the span grow and shrink with heat.",
+   "concept": "aeco-01031",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    3.0,
+    0.0
+   ]
+  }
+ ]
+}

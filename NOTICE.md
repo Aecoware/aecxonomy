@@ -105,7 +105,7 @@ Some concepts carry a tag that names a US family of contract documents, codes or
 
 Every model there was made by Aecoware for the taxonomy, and no outside model was used. All of them are CC BY 4.0. Most are built by `scripts/make_models.py` from primitives: boxes, extruded profiles, swept bars, cut-outs and lofts. A few with curved bodies, such as the water closet (`aeco-00810`), are shaped in Blender by a script in `scripts/blender/`; `dct:source` on each entry says which.
 
-The concept pages show a model made of parts with three.js (MIT License, Copyright 2010-2024 three.js authors), and a model in one piece with `<model-viewer>` (Apache License 2.0, Copyright 2019 Google LLC). Each loads from jsDelivr only when someone opens the viewer. Neither is redistributed.
+The concept pages show a model with three.js (MIT License, Copyright 2010-2024 three.js authors). It loads from jsDelivr only when someone opens the viewer, and is not redistributed.
 
 ## Examples
 

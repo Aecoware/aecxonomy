@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-00587",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "layer"
+  ],
+  "order": [
+   "bottom",
+   "middle",
+   "top"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Gravel base",
+   "note": "A bed of compacted gravel on the ground. It gives the slab an even support and lets water drain.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "layer",
+    "order": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "vapor-retarder",
+   "label": "Vapor retarder",
+   "note": "A plastic sheet on the gravel. It keeps ground moisture out of the slab and the floor finish.",
+   "concept": "aeco-00796",
+   "params": {
+    "role": "layer",
+    "order": "middle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "slab",
+   "label": "Concrete slab",
+   "note": "The floor itself, 150 mm of concrete cast on the sheet. It carries the loads of the room to the ground.",
+   "concept": null,
+   "params": {
+    "role": "layer",
+    "order": "top"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  }
+ ]
+}

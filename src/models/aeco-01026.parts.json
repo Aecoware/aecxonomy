@@ -1,0 +1,76 @@
+{
+ "concept": "aeco-01026",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "edge",
+   "walking surface",
+   "road surface",
+   "road base"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "curb-and-gutter",
+   "label": "Curb and gutter",
+   "note": "One piece of concrete. The curb is the raised edge, 150 mm high; the gutter is the pan in front of it, which slopes to the curb and carries rainwater along the road.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "sidewalk",
+   "label": "Sidewalk",
+   "note": "The concrete slab behind the curb, where people walk.",
+   "concept": "aeco-01027",
+   "params": {
+    "role": "walking surface"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.6
+   ]
+  },
+  {
+   "id": "pavement",
+   "label": "Asphalt pavement",
+   "note": "The surface of the road, which meets the edge of the gutter.",
+   "concept": null,
+   "params": {
+    "role": "road surface"
+   },
+   "move": [
+    0.0,
+    0.2,
+    -0.6
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Gravel base",
+   "note": "Compacted gravel under the asphalt. It spreads wheel loads into the ground.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "road base"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    -0.6
+   ]
+  }
+ ]
+}

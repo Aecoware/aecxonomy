@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00851",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "bearing",
+   "structure",
+   "bracing",
+   "platform",
+   "edge protection"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base-plates",
+   "label": "Base plates",
+   "note": "A steel plate under each standard. It spreads the load on the ground.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "standards",
+   "label": "Standards",
+   "note": "The upright tubes. They carry the whole load down to the ground.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ledgers",
+   "label": "Ledgers",
+   "note": "Horizontal tubes along the scaffold, at each lift. They tie the standards together.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "transoms",
+   "label": "Transoms",
+   "note": "Horizontal tubes across the scaffold. The boards rest on them.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.6
+   ]
+  },
+  {
+   "id": "braces",
+   "label": "Braces",
+   "note": "Diagonal tubes on the face. They stop the scaffold from leaning sideways.",
+   "concept": null,
+   "params": {
+    "role": "bracing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "boards",
+   "label": "Boards",
+   "note": "Five wooden boards in each bay. They are the working platform.",
+   "concept": null,
+   "params": {
+    "role": "platform"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "guardrails",
+   "label": "Guardrails",
+   "note": "Two rails on the open side, at about 500 and 1,000 mm above the platform. They stop a person from falling.",
+   "concept": "aeco-00861",
+   "params": {
+    "role": "edge protection"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "toe-board",
+   "label": "Toe board",
+   "note": "A board on edge along the platform. It stops tools and materials from being kicked off.",
+   "concept": "aeco-00861",
+   "params": {
+    "role": "edge protection"
+   },
+   "move": [
+    0.0,
+    0.5,
+    -0.5
+   ]
+  }
+ ]
+}

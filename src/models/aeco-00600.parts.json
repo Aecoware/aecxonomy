@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-00600",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "upstand",
+   "glazing",
+   "frame"
+  ]
+ },
+ "parts": [
+  {
+   "id": "roof",
+   "label": "Roof slab",
+   "note": "The roof around the opening.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "curb",
+   "label": "Curb",
+   "note": "A raised frame around the opening, 350 mm high. It lifts the glass above water and snow on the roof.",
+   "concept": null,
+   "params": {
+    "role": "upstand"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "glazing",
+   "label": "Glazing",
+   "note": "Two sloping panes and two gable ends. The slope sheds rain.",
+   "concept": null,
+   "params": {
+    "role": "glazing"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "glazing-bars",
+   "label": "Ridge and rafters",
+   "note": "Aluminium bars at the ridge and along the sloping edges. They hold the panes.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  }
+ ]
+}
