@@ -1,0 +1,55 @@
+{
+ "concept": "aeco-01016",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "roof member",
+   "covering"
+  ]
+ },
+ "parts": [
+  {
+   "id": "frames",
+   "label": "Roof frames",
+   "note": "Two sloping steel rafters of the main frames, 3 m apart.",
+   "concept": "aeco-01015",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "purlins",
+   "label": "Purlins",
+   "note": "Light steel members that run across the frames, at about 1.2 m centres. The roof sheeting is fixed to them.",
+   "concept": null,
+   "params": {
+    "role": "roof member"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sheeting",
+   "label": "Roof sheeting",
+   "note": "Profiled metal sheets on the purlins. Only half of the roof is covered here, so that the purlins show.",
+   "concept": null,
+   "params": {
+    "role": "covering"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

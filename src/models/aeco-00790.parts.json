@@ -1,0 +1,90 @@
+{
+ "concept": "aeco-00790",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "ply"
+  ],
+  "grain": [
+   "along",
+   "across"
+  ]
+ },
+ "parts": [
+  {
+   "id": "face-ply",
+   "label": "Face ply",
+   "note": "The top sheet of veneer. Its grain runs along the panel.",
+   "concept": null,
+   "params": {
+    "role": "ply",
+    "grain": "along"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-ply-1",
+   "label": "Cross ply",
+   "note": "The next sheet, with its grain across the panel. Wood is strong along the grain and weak across it; crossing the sheets makes the panel strong both ways.",
+   "concept": null,
+   "params": {
+    "role": "ply",
+    "grain": "across"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "core-ply",
+   "label": "Core ply",
+   "note": "The middle sheet, grain along the panel again.",
+   "concept": null,
+   "params": {
+    "role": "ply",
+    "grain": "along"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cross-ply-2",
+   "label": "Cross ply",
+   "note": "A second sheet with its grain across.",
+   "concept": null,
+   "params": {
+    "role": "ply",
+    "grain": "across"
+   },
+   "move": [
+    0.0,
+    -0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "back-ply",
+   "label": "Back ply",
+   "note": "The bottom sheet, grain along. There is always an odd number of plies, so that the panel stays flat.",
+   "concept": null,
+   "params": {
+    "role": "ply",
+    "grain": "along"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  }
+ ]
+}

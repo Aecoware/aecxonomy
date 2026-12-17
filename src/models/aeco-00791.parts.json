@@ -1,0 +1,110 @@
+{
+ "concept": "aeco-00791",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "insulation",
+   "facing"
+  ],
+  "side": [
+   "top",
+   "bottom"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "core",
+   "label": "Foam core",
+   "note": "Stiff foam full of tiny closed cells of gas. The trapped gas is what slows the heat.",
+   "concept": null,
+   "params": {
+    "role": "insulation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "top-facer",
+   "label": "Top facer",
+   "note": "A thin sheet of foil or glass mat bonded to the foam. It protects the board and keeps the gas in.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "top"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "bottom-facer",
+   "label": "Bottom facer",
+   "note": "The same sheet on the other side.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "core-2",
+   "label": "Foam core, next board",
+   "note": "A second board. Its stepped edge laps over the first, so that no straight gap runs through the layer.",
+   "concept": null,
+   "params": {
+    "role": "insulation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "id": "top-facer-2",
+   "label": "Top facer, next board",
+   "note": "A thin sheet of foil or glass mat bonded to the foam. It protects the board and keeps the gas in.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "top"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.25
+   ]
+  },
+  {
+   "id": "bottom-facer-2",
+   "label": "Bottom facer, next board",
+   "note": "The same sheet on the other side.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.15,
+    0.25
+   ]
+  }
+ ]
+}

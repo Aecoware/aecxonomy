@@ -1,0 +1,85 @@
+{
+ "concept": "aeco-01027",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "base",
+   "walking surface",
+   "joint",
+   "edge",
+   "surround"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Gravel base",
+   "note": "Compacted gravel under the slabs. It drains, and it gives an even support.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "base"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "slabs",
+   "label": "Concrete slabs",
+   "note": "Panels of concrete 100 mm thick. The surface is brushed, so that it is not slippery when wet.",
+   "concept": null,
+   "params": {
+    "role": "walking surface"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "joints",
+   "label": "Joints",
+   "note": "A joint every 1.5 m or so. The concrete cracks there, in a straight line, and not at random.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "curb",
+   "label": "Curb",
+   "note": "The edge between the sidewalk and the road.",
+   "concept": "aeco-01026",
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "road",
+   "label": "Road",
+   "note": "The road surface, 150 mm lower.",
+   "concept": null,
+   "params": {
+    "role": "surround"
+   },
+   "move": [
+    0.0,
+    -0.2,
+    1.0
+   ]
+  }
+ ]
+}
