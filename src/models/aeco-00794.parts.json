@@ -1,0 +1,117 @@
+{
+ "concept": "aeco-00794",
+ "engine": "kit",
+ "params": {
+  "order": [
+   "1",
+   "2"
+  ],
+  "thickness_mm": [
+   "120.0",
+   "100.0",
+   "1.5"
+  ],
+  "role": [
+   "substrate",
+   "waterproofing",
+   "fixing",
+   "joint"
+  ],
+  "width_mm": [
+   "40"
+  ]
+ },
+ "parts": [
+  {
+   "id": "deck",
+   "label": "Roof deck",
+   "note": "The structure of the roof.",
+   "concept": null,
+   "params": {
+    "order": "1",
+    "thickness_mm": "120.0",
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Insulation",
+   "note": "Rigid boards under the membrane.",
+   "concept": "aeco-00791",
+   "params": {
+    "order": "2",
+    "thickness_mm": "100.0",
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "sheet-1",
+   "label": "Membrane sheet",
+   "note": "A sheet rolled out over the roof. It is the waterproof layer, and it lies open to sun, rain and foot traffic.",
+   "concept": null,
+   "params": {
+    "role": "waterproofing",
+    "thickness_mm": "1.5"
+   },
+   "move": [
+    0.0,
+    0.3,
+    -0.2
+   ]
+  },
+  {
+   "id": "sheet-2",
+   "label": "Next sheet",
+   "note": "The next sheet overlaps the first by about 120 mm.",
+   "concept": null,
+   "params": {
+    "role": "waterproofing",
+    "thickness_mm": "1.5"
+   },
+   "move": [
+    0.0,
+    0.45,
+    0.2
+   ]
+  },
+  {
+   "id": "fasteners",
+   "label": "Fasteners and plates",
+   "note": "Screws with wide plates along the edge of the lower sheet, through the insulation into the deck. The lap of the next sheet covers them.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.38,
+    0.0
+   ]
+  },
+  {
+   "id": "seam",
+   "label": "Welded seam",
+   "note": "The edge of the upper sheet is fused to the lower one with hot air. The two become one piece; a good seam is as strong as the sheet.",
+   "concept": null,
+   "params": {
+    "role": "joint",
+    "width_mm": "40"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

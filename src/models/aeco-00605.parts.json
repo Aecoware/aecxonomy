@@ -1,0 +1,131 @@
+{
+ "concept": "aeco-00605",
+ "engine": "kit",
+ "params": {
+  "order": [
+   "1",
+   "2",
+   "3"
+  ],
+  "thickness_mm": [
+   "150.0",
+   "20.0",
+   "5.0"
+  ],
+  "role": [
+   "substrate",
+   "levelling",
+   "bond",
+   "wearing surface",
+   "joint",
+   "context",
+   "edge"
+  ]
+ },
+ "parts": [
+  {
+   "id": "slab",
+   "label": "Structural slab",
+   "note": "The floor structure. The finish is everything above it.",
+   "concept": "aeco-01012",
+   "params": {
+    "order": "1",
+    "thickness_mm": "150.0",
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "underlayment",
+   "label": "Underlayment",
+   "note": "A thin levelling layer that makes the slab flat and smooth enough for the finish.",
+   "concept": null,
+   "params": {
+    "order": "2",
+    "thickness_mm": "20.0",
+    "role": "levelling"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "adhesive",
+   "label": "Adhesive",
+   "note": "A bed of mortar or glue that fixes the tiles.",
+   "concept": null,
+   "params": {
+    "order": "3",
+    "thickness_mm": "5.0",
+    "role": "bond"
+   },
+   "move": [
+    0.0,
+    0.24,
+    0.0
+   ]
+  },
+  {
+   "id": "tiles",
+   "label": "Tiles",
+   "note": "The wearing surface, here ceramic tiles 300 mm square.",
+   "concept": "aeco-00806",
+   "params": {
+    "role": "wearing surface"
+   },
+   "move": [
+    0.0,
+    0.36,
+    0.0
+   ]
+  },
+  {
+   "id": "grout",
+   "label": "Grout",
+   "note": "The filling of the joints between the tiles.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "A piece of wall, for the base.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Wall base",
+   "note": "A strip along the foot of the wall. It covers the edge of the floor finish and takes the knocks of cleaning.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.2,
+    -0.1
+   ]
+  }
+ ]
+}

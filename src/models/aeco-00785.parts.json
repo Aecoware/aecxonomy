@@ -1,0 +1,106 @@
+{
+ "concept": "aeco-00785",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "fine aggregate",
+   "coarse aggregate",
+   "detail",
+   "grading"
+  ],
+  "size": [
+   "0 to 5 mm",
+   "5 to 40 mm",
+   "5 to 60 mm"
+  ]
+ },
+ "parts": [
+  {
+   "id": "sand",
+   "label": "Sand",
+   "note": "Fine aggregate: grains smaller than about 5 mm. It goes into concrete and mortar, and under paving.",
+   "concept": null,
+   "params": {
+    "role": "fine aggregate",
+    "size": "0 to 5 mm"
+   },
+   "move": [
+    -0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gravel",
+   "label": "Gravel",
+   "note": "Coarse aggregate from a river or a pit. Water has rounded the stones. Rounded stones make concrete that flows easily.",
+   "concept": null,
+   "params": {
+    "role": "coarse aggregate",
+    "size": "5 to 40 mm"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "crushed-stone",
+   "label": "Crushed stone",
+   "note": "Coarse aggregate made by crushing quarried rock. The pieces are sharp-cornered and lock together, which is what a road base or a railway bed needs.",
+   "concept": null,
+   "params": {
+    "role": "coarse aggregate",
+    "size": "5 to 60 mm"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "gravel-stones",
+   "label": "Rounded stones",
+   "note": "A few stones of the gravel, larger than life.",
+   "concept": null,
+   "params": {
+    "role": "detail"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "crushed-pieces",
+   "label": "Angular pieces",
+   "note": "A few pieces of the crushed stone, larger than life.",
+   "concept": null,
+   "params": {
+    "role": "detail"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "sieves",
+   "label": "Test sieves",
+   "note": "A stack of sieves with ever smaller openings. Shaking a sample through them shows how much there is of each size; a good mix of sizes packs tightly.",
+   "concept": null,
+   "params": {
+    "role": "grading"
+   },
+   "move": [
+    0.0,
+    0.3,
+    -0.6
+   ]
+  }
+ ]
+}

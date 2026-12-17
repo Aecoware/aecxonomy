@@ -1,0 +1,99 @@
+{
+ "concept": "aeco-00650",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "support",
+   "comfort",
+   "seat",
+   "wayfinding"
+  ]
+ },
+ "parts": [
+  {
+   "id": "floor",
+   "label": "Stepped floor",
+   "note": "Two steps of a raked floor. Each row sits higher than the one in front, so that everyone sees.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "standards",
+   "label": "Standards",
+   "note": "Steel legs bolted to the floor. Neighbouring seats share one.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "armrests",
+   "label": "Armrests",
+   "note": "An armrest on top of each standard.",
+   "concept": null,
+   "params": {
+    "role": "comfort"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "seats",
+   "label": "Tip-up seats",
+   "note": "The seat swings up by itself when nobody sits on it. That leaves a clear way along the row.",
+   "concept": null,
+   "params": {
+    "role": "seat"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "backs",
+   "label": "Backs",
+   "note": "Upholstered backs, leaning a little.",
+   "concept": null,
+   "params": {
+    "role": "seat"
+   },
+   "move": [
+    0.0,
+    0.3,
+    -0.3
+   ]
+  },
+  {
+   "id": "row-letter",
+   "label": "Row end panel",
+   "note": "A panel at the aisle with the row letter and a low light.",
+   "concept": null,
+   "params": {
+    "role": "wayfinding"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

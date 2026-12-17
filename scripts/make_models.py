@@ -2766,6 +2766,519 @@ def m_drone(m):
     m.parts[-1].cyl("glass", (0.11, 0.078, 0), (0.125, 0.078, 0), 0.016, n=14)
 
 
+# ---- Batch 3, group 4: the remaining elements and products ----
+def stack(m, items, x0=-0.6, x1=0.6, z0=-0.4, z1=0.4, step=0.18, y=0.0):
+    """Sheets laid one on another, each cut back further than the one under it, so that all show.
+    items: (id, label, note, material, thickness, concept or None, params)."""
+    for i, (pid, label, note, mat, t, concept, params) in enumerate(items):
+        m.part(pid, label, note, concept=concept, move=(0, 0.12 * i, 0), order=str(i + 1), thickness_mm=str(round(t * 1000, 1)), **params).box(mat, x0, x1 - step * i, y, y + t, z0, z1)
+        y += t
+    return y
+
+
+def box_frame(part, mat, x0, x1, y0, y1, z0, z1, t):
+    """The twelve edges of a box as square members."""
+    for y in (y0, y1 - t):
+        for z in (z0, z1 - t):
+            part.box(mat, x0, x1, y, y + t, z, z + t)
+        for x in (x0, x1 - t):
+            part.box(mat, x, x + t, y, y + t, z0, z1)
+    for x in (x0, x1 - t):
+        for z in (z0, z1 - t):
+            part.box(mat, x, x + t, y0, y1, z, z + t)
+
+
+def m_floor_finish(m):
+    y = stack(m, [("slab", "Structural slab", "The floor structure. The finish is everything above it.", "concrete", 0.15, "aeco-01012", {"role": "substrate"}),
+                  ("underlayment", "Underlayment", "A thin levelling layer that makes the slab flat and smooth enough for the finish.", "gypsum", 0.02, None, {"role": "levelling"}),
+                  ("adhesive", "Adhesive", "A bed of mortar or glue that fixes the tiles.", "galvanized", 0.005, None, {"role": "bond"})], x0=-0.9, x1=0.9, z0=-0.6, z1=0.6, step=0.25)
+    tiles = m.part("tiles", "Tiles", "The wearing surface, here ceramic tiles 300 mm square.", concept="aeco-00806", move=(0, 0.36, 0), role="wearing surface")
+    for i in range(3):
+        for j in range(4):
+            tiles.box("ceramic", -0.9 + 0.3 * i + 0.002, -0.6 + 0.3 * i - 0.002, y, y + 0.009, -0.6 + 0.3 * j + 0.002, -0.3 + 0.3 * j - 0.002)
+    m.part("grout", "Grout", "The filling of the joints between the tiles.", move=(0, 0.3, 0), role="joint").box("dark", -0.9, 0.0, y, y + 0.007, -0.6, 0.6)
+    m.part("wall", "Wall", "A piece of wall, for the base.", move=(0, 0, -0.3), role="context").box("gypsum", -0.9, 0.9, 0.15, 0.6, -0.7, -0.6)
+    m.part("base", "Wall base", "A strip along the foot of the wall. It covers the edge of the floor finish and takes the knocks of cleaning.", move=(0, 0.2, -0.1), role="edge").box("wood", -0.9, 0.0, y, y + 0.1, -0.6, -0.585)
+
+
+def m_wall_finish(m):
+    m.part("studs", "Framing", "The studs of the wall.", move=(0, 0, -0.3), role="structure")
+    for x in (-0.6, -0.2, 0.2, 0.6):
+        m.parts[-1].box("galvanized", x - 0.02, x + 0.02, 0, 1.6, -0.09, 0)
+    m.part("board", "Gypsum board", "The substrate. The finish is what is put on its face.", concept="aeco-00789", move=(0, 0, -0.15), role="substrate").box("gypsum", -0.8, 0.8, 0, 1.6, 0, 0.0125)
+    m.part("primer", "Primer", "A first coat that seals the paper and the joint compound, so that the paint dries evenly.", move=(0, 0, 0), role="preparation").box("galvanized", -0.5, 0.8, 0.8, 1.6, 0.0125, 0.0135)
+    m.part("paint", "Paint", "Two finish coats.", concept="aeco-00809", move=(0, 0, 0.15), role="finish").box("paint", -0.2, 0.8, 0.8, 1.6, 0.0135, 0.015)
+    m.part("adhesive", "Tile adhesive", "A thin bed combed with a notched trowel.", move=(0, 0, 0.1), role="bond").box("galvanized", -0.5, 0.8, 0, 0.8, 0.0125, 0.0155)
+    tiles = m.part("tiles", "Wall tiles", "Ceramic tiles on the lower part of the wall, where it gets wet or knocked.", concept="aeco-00806", move=(0, 0, 0.3), role="finish")
+    for i in range(5):
+        for j in range(4):
+            tiles.box("ceramic", -0.2 + 0.2 * i + 0.002, 0.0 + 0.2 * i - 0.002, 0.2 * j + 0.002, 0.2 * j + 0.198, 0.0155, 0.0225)
+    m.part("trim", "Trim", "A strip that finishes the top edge of the tiling.", move=(0, 0.1, 0.3), role="edge").box("chrome", -0.2, 0.8, 0.8, 0.812, 0.0155, 0.024)
+
+
+def m_platform_lift(m):
+    m.part("lower-floor", "Lower floor", "The lower level.", move=(0, -0.3, 0), role="context").box("concrete", -1.6, 1.4, -0.15, 0, -1.0, 1.0)
+    m.part("upper-floor", "Upper floor", "The upper landing, 1.2 m higher.", move=(0.8, 0, 0), role="context").box("concrete", 0.75, 2.2, 0, 1.2, -1.0, 1.0)
+    tower = m.part("drive-tower", "Drive tower", "A column beside the deck with a screw or a hydraulic ram that raises it, and the guide rails.", concept="aeco-01067", move=(0, 0, -0.5), role="drive")
+    tower.box("paint", -0.7, 0.7, 0, 2.3, -0.9, -0.7)
+    m.part("deck", "Deck", "An open platform, large enough for a wheelchair and a companion. It has no car walls or roof.", move=(0, 0.2, 0), role="carrying").box("steel", -0.7, 0.7, 0.3, 0.36, -0.7, 0.55)
+    side = m.part("side-guards", "Side guards", "Panels about 1.1 m high on the open sides of the deck.", move=(0, 0.2, 0.5), role="protection")
+    side.box("glass", -0.7, 0.7, 0.36, 1.46, 0.52, 0.55)
+    gates = m.part("gates", "Gates", "A gate at each landing. A gate stays locked unless the deck is level with it.", move=(-0.5, 0, 0), role="protection")
+    gates.box("glass", -0.73, -0.7, 0.36, 1.46, -0.7, 0.55)
+    gates.box("glass", 0.75, 0.78, 1.2, 2.3, -0.7, 0.55)
+    m.part("controls", "Controls", "A button that must be held down all the way. Letting go stops the deck.", move=(0, 0.4, 0), role="operation").box("dark", -0.1, 0.1, 1.2, 1.4, -0.7, -0.67)
+    m.part("safety-edge", "Safety edge", "A pressure-sensitive skirt under the deck. If it touches anything, the lift stops.", move=(0, -0.1, 0), role="safety").solid("dark", frame_ring(-0.7, 0.7, -0.7, 0.55, 0, 0.04, 0.03).rotate((90, 0, 0)).translate((0, 0.3, 0)))
+
+
+def m_casework(m):
+    m.part("toe-kick", "Toe kick", "A recessed plinth, so that one can stand close to the counter.", move=(0, -0.2, 0), role="base").box("dark", -0.9, 0.9, 0, 0.1, -0.25, 0.25)
+    m.part("carcass", "Base cabinet carcass", "The box of the cabinet, of panels joined in the shop.", move=(0, 0, 0), role="body").solid("wood", cabinet(-0.9, 0.9, 0.1, 0.86, -0.3, 0.3, t=0.018))
+    m.part("divider", "Divider and shelf", "An upright that divides the cabinet, and an adjustable shelf.", move=(0, 0, 0.3), role="body").box("wood", -0.009, 0.009, 0.118, 0.842, -0.28, 0.29)
+    m.parts[-1].box("wood", -0.88, -0.01, 0.45, 0.468, -0.28, 0.27)
+    doors = m.part("doors", "Doors", "Two doors on concealed hinges.", move=(-0.3, 0, 0.6), role="front")
+    for x in (-0.898, -0.448):
+        doors.box("panel", x, x + 0.446, 0.1, 0.86, 0.3, 0.318)
+        doors.box("chrome", x + 0.2, x + 0.25, 0.75, 0.76, 0.318, 0.34)
+    dr = m.part("drawers", "Drawers", "Three drawers on metal slides.", move=(0.3, 0, 0.7), role="front")
+    for i in range(3):
+        y = 0.1 + 0.255 * i
+        dr.box("panel", 0.002, 0.898, y + 0.002, y + 0.251, 0.3, 0.318)
+        dr.box("chrome", 0.35, 0.55, y + 0.12, y + 0.13, 0.318, 0.34)
+        dr.solid("wood", cut(solid_box(0.03, 0.87, y + 0.02, y + 0.2, -0.25, 0.3), solid_box(0.042, 0.858, y + 0.032, y + 0.3, -0.238, 0.288)))
+    m.part("countertop", "Countertop", "The work surface. It overhangs the front a little.", move=(0, 0.4, 0), role="work surface").box("ceramic", -0.92, 0.92, 0.86, 0.9, -0.3, 0.34)
+    m.part("backsplash", "Backsplash", "A strip up the wall at the back of the counter.", move=(0, 0.4, -0.2), role="wall protection").box("ceramic", -0.92, 0.92, 0.9, 1.0, -0.3, -0.28)
+    wall = m.part("wall-cabinet", "Wall cabinet", "An upper cabinet hung on the wall.", move=(0, 0.8, 0), role="body")
+    wall.solid("wood", cabinet(-0.9, 0.9, 1.4, 2.1, -0.3, 0.05, t=0.018))
+    wall.box("wood", -0.88, 0.88, 1.74, 1.758, -0.28, 0.04)
+
+
+def m_fixed_seating(m):
+    m.part("floor", "Stepped floor", "Two steps of a raked floor. Each row sits higher than the one in front, so that everyone sees.", move=(0, -0.3, 0), role="context").box("concrete", -1.3, 1.3, -0.15, 0, -0.5, 1.0)
+    m.parts[-1].box("concrete", -1.3, 1.3, -0.15, 0.3, -1.4, -0.5)
+    st = m.part("standards", "Standards", "Steel legs bolted to the floor. Neighbouring seats share one.", move=(0, 0, 0), role="support")
+    arms = m.part("armrests", "Armrests", "An armrest on top of each standard.", move=(0, 0.2, 0), role="comfort")
+    for i in range(5):
+        x = -1.1 + 0.55 * i
+        st.box("dark", x - 0.02, x + 0.02, 0, 0.6, -0.05, 0.25)
+        st.box("dark", x - 0.06, x + 0.06, 0, 0.01, -0.1, 0.3)
+        arms.box("wood", x - 0.03, x + 0.03, 0.6, 0.63, -0.05, 0.3)
+    seats = m.part("seats", "Tip-up seats", "The seat swings up by itself when nobody sits on it. That leaves a clear way along the row.", move=(0, 0, 0.4), role="seat")
+    backs = m.part("backs", "Backs", "Upholstered backs, leaning a little.", move=(0, 0.3, -0.3), role="seat")
+    for i in range(4):
+        x = -1.08 + 0.55 * i
+        if i == 1:
+            seats.bar("panel", (x + 0.255, 0.42, 0.02), (x + 0.255, 0.82, 0.08), 0.47, 0.07, up=(1, 0, 0))
+        else:
+            seats.box("panel", x, x + 0.51, 0.4, 0.47, -0.0, 0.42)
+        backs.bar("panel", (x + 0.255, 0.4, -0.05), (x + 0.255, 0.95, -0.15), 0.5, 0.07, up=(1, 0, 0))
+    m.part("row-letter", "Row end panel", "A panel at the aisle with the row letter and a low light.", move=(0.4, 0, 0), role="wayfinding").box("wood", 1.12, 1.14, 0, 0.7, -0.15, 0.35)
+
+
+def m_loading_dock_equipment(m):
+    m.part("dock", "Dock platform", "The floor of the building, about 1.2 m above the yard, the height of a truck bed.", move=(-0.6, 0, 0), role="context").solid(
+        "concrete", cut(solid_box(-3.0, 0, 0, 1.2, -2.2, 2.2), solid_box(-2.4, 0.1, 0.7, 1.3, -1.0, 1.0)))
+    m.part("wall", "Wall and door opening", "The outside wall with the dock door.", move=(-0.2, 1.0, 0), role="context").solid(
+        "panel", cut(solid_box(-0.2, 0, 1.2, 5.0, -2.2, 2.2), solid_box(-1, 1, 1.2, 4.0, -1.3, 1.3)))
+    m.part("leveler-deck", "Dock leveler", "A hinged steel plate in a pit in the floor. It tilts up or down to bridge the difference in height between the dock and the truck bed.",
+           move=(0, 0.6, 0), role="bridge").extrude("steel", [(-2.4, 1.14), (0.0, 1.29), (0.0, 1.35), (-2.4, 1.2)], "z", -0.98, 0.98)
+    m.part("lip", "Lip", "A hinged flap at the front edge. It swings out and rests on the truck bed.", move=(0.4, 0.6, 0), role="bridge").extrude("steel", [(0.0, 1.31), (0.4, 1.31), (0.4, 1.35), (0.0, 1.35)], "z", -0.98, 0.98)
+    m.part("lift-cylinder", "Lift cylinder", "A hydraulic cylinder in the pit that raises the plate.", move=(0, 0, 0), role="hydraulics").cyl("chrome", (-1.6, 0.72, 0), (-0.6, 1.2, 0), 0.05, n=10)
+    bump = m.part("bumpers", "Bumpers", "Thick rubber blocks on the dock face. The truck backs up against them.", move=(0.4, 0, 0), role="impact protection")
+    for z in (-1.4, 1.4):
+        bump.box("dark", 0, 0.12, 0.7, 1.2, z - 0.15, z + 0.15)
+    seal = m.part("dock-seal", "Dock seal", "Foam pads round the door. The back of the truck presses into them and closes the gap, which keeps weather out and heat in.", move=(0.6, 1.0, 0), role="weather seal")
+    seal.box("membrane", 0, 0.3, 1.2, 4.3, -1.6, -1.3)
+    seal.box("membrane", 0, 0.3, 1.2, 4.3, 1.3, 1.6)
+    seal.box("membrane", 0, 0.3, 4.0, 4.3, -1.3, 1.3)
+    m.part("restraint", "Vehicle restraint", "A hook on the dock face that holds the rear bar of the truck, so that it cannot drive off while it is being loaded.", move=(0.5, -0.3, 0), role="safety").box("yellow", 0, 0.35, 0.3, 0.65, -0.15, 0.15)
+    m.part("yard", "Yard", "The pavement where the truck stands.", move=(0, -0.4, 0), role="context").box("asphalt", 0, 2.0, -0.1, 0, -2.2, 2.2)
+
+
+def m_site_lighting(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("ground", "Ground", "The pavement and the soil around the base.", move=(0, 0, 0), role="context").solid("gravel", cut(solid_box(-1.2, 1.2, -1.6, 0, -1.2, 1.2), solid(lambda s: s.cyl(None, (0, -1.5, 0), (0, 0.1, 0), 0.3, n=20))))
+    m.part("foundation", "Foundation", "A concrete pier in the ground, deep enough that the wind cannot push the pole over.", move=(0, -0.4, 0), role="support").cyl("concrete", (0, -1.5, 0), (0, 0.15, 0), 0.3, n=20)
+    bolts = m.part("anchor-bolts", "Anchor bolts", "Four bolts cast into the concrete. The base plate of the pole is set on nuts on them, which lets the pole be made exactly upright.", move=(0, 0.2, 0), role="fixing")
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            bolts.cyl("steel", (sx * 0.13, -0.5, sz * 0.13), (sx * 0.13, 0.25, sz * 0.13), 0.012, n=8)
+    m.part("conduit", "Underground conduit", "A buried tube that brings the cable into the base.", concept="aeco-01065", move=(-0.5, -0.2, 0), role="supply").tube(
+        "plastic", [(-1.2, -0.6, 0), (-0.3, -0.6, 0), (-0.05, -0.5, 0), (0, -0.2, 0), (0, 0.2, 0)], 0.03, n=10)
+    pole = m.part("pole", "Pole", "A tapered steel tube on a base plate, here 6 m high. A small door near the foot gives access to the wiring.", move=(0, 0.6, 0), role="support")
+    pole.box("galvanized", -0.18, 0.18, 0.18, 0.2, -0.18, 0.18)
+    pole.cyl("galvanized", (0, 0.2, 0), (0, 6.0, 0), 0.08, r1=0.04, n=16)
+    pole.box("dark", -0.03, 0.03, 0.5, 0.75, 0.07, 0.085)
+    m.part("arm", "Arm", "A short arm that holds the light out over the road.", move=(0.3, 1.2, 0), role="support").tube("galvanized", [(0, 5.9, 0), (0.1, 6.15, 0), (0.4, 6.25, 0), (0.9, 6.25, 0)], 0.03, n=10)
+    head = m.part("luminaire", "Luminaire", "A flat LED head that throws its light down and forwards, and none up into the sky.", concept="aeco-00827", move=(0.8, 1.2, 0), role="light source")
+    head.box("dark", 0.8, 1.5, 6.2, 6.3, -0.15, 0.15)
+    head.box("glass", 0.85, 1.45, 6.19, 6.2, -0.12, 0.12)
+
+
+def m_ready_mix_concrete(m):
+    y = 0
+    for pid, label, note, mat, h, extra in (
+            ("coarse-aggregate", "Coarse aggregate", "Gravel or crushed stone: about 40 parts in 100 by volume. It is the skeleton of the concrete, and the cheapest part.", "gravel", 0.40, {"concept": "aeco-00785"}),
+            ("fine-aggregate", "Fine aggregate", "Sand: about 28 parts. It fills the spaces between the stones.", "lumber", 0.28, {"concept": "aeco-00785"}),
+            ("water", "Water", "About 16 parts. It reacts with the cement, and makes the mix soft enough to place. More water than needed makes weaker concrete.", "water", 0.16, {}),
+            ("cement", "Cement", "About 11 parts. With the water it forms the paste that coats every grain and hardens into stone.", "galvanized", 0.11, {}),
+            ("air", "Air", "About 5 parts, as tiny bubbles, put in on purpose where the concrete must stand frost.", "glass", 0.05, {})):
+        m.part(pid, label, note, move=(-0.3, y * 0.6, 0), role="ingredient", share_by_volume=f"{round(h * 100)} %", **extra).box(mat, -1.3, -0.3, y, y + h, -0.5, 0.5)
+        y += h
+    m.part("admixtures", "Admixtures", "Small doses of chemicals that change how the mix behaves: they make it flow more easily, or set later, or set sooner.", move=(-0.3, 1.0, 0.4), role="ingredient").cyl("plastic", (-0.8, 1.0, 0.3), (-0.8, 1.12, 0.3), 0.04, n=12)
+    mix = m.part("fresh-concrete", "Fresh concrete", "One cubic metre of the mix as the truck delivers it: grey, soft, and ready to be placed and compacted within about an hour and a half.", move=(0.5, 0, 0), role="product")
+    mix.box("concrete", 0.3, 1.3, 0, 1.0, -0.5, 0.5)
+    stones = m.part("stones-in-the-mix", "Stones in the mix", "On a cut face one sees the stones, spread evenly through the paste.", move=(0.5, 0, 0.3), role="product")
+    for i in range(40):
+        u, v = (math.sin(i * 12.9898) * 43758.5453) % 1, (math.sin(i * 78.233) * 12543.123) % 1
+        r = 0.02 + 0.02 * ((i * 7) % 5) / 4
+        stones.cyl("gravel", (0.36 + 0.88 * u, 0.06 + 0.88 * v, 0.5), (0.36 + 0.88 * u, 0.06 + 0.88 * v, 0.503), r, n=6 + i % 3)
+
+
+def m_aggregate(m):
+    def pile(part, mat, cx, r, h, n=20):
+        part.cyl(mat, (cx, 0, 0), (cx, h, 0), r, r1=r * 0.15, n=n)
+    sand = m.part("sand", "Sand", "Fine aggregate: grains smaller than about 5 mm. It goes into concrete and mortar, and under paving.", move=(-0.4, 0, 0), role="fine aggregate", size="0 to 5 mm")
+    pile(sand, "lumber", -1.6, 0.6, 0.4, n=28)
+    gravel = m.part("gravel", "Gravel", "Coarse aggregate from a river or a pit. Water has rounded the stones. Rounded stones make concrete that flows easily.", move=(0, 0, 0), role="coarse aggregate", size="5 to 40 mm")
+    pile(gravel, "gravel", 0, 0.6, 0.45, n=28)
+    crushed = m.part("crushed-stone", "Crushed stone", "Coarse aggregate made by crushing quarried rock. The pieces are sharp-cornered and lock together, which is what a road base or a railway bed needs.",
+                     move=(0.4, 0, 0), role="coarse aggregate", size="5 to 60 mm")
+    pile(crushed, "concrete", 1.6, 0.6, 0.5, n=7)
+    gs = m.part("gravel-stones", "Rounded stones", "A few stones of the gravel, larger than life.", move=(0, 0, 0.5), role="detail")
+    cs = m.part("crushed-pieces", "Angular pieces", "A few pieces of the crushed stone, larger than life.", move=(0.4, 0, 0.5), role="detail")
+    for i in range(7):
+        a = 0.9 * i
+        gs.solid("gravel", solid_loft([ellipse((-0.4 + 0.13 * i, y, 0.85 + 0.08 * math.sin(a)), r, r * 0.8, n=10) for y, r in ((0, 0.02), (0.02, 0.05), (0.05, 0.05), (0.07, 0.02))]))
+        cs.solid("concrete", solid_box(-0.04, 0.04, 0, 0.07, -0.05, 0.05).rotate((20 * (i % 3), 37 * i, 15 * (i % 2))).translate((1.2 + 0.13 * i, 0.05, 0.85 + 0.08 * math.cos(a))))
+    sv = m.part("sieves", "Test sieves", "A stack of sieves with ever smaller openings. Shaking a sample through them shows how much there is of each size; a good mix of sizes packs tightly.", move=(0, 0.3, -0.6), role="grading")
+    for i in range(4):
+        sv.solid("galvanized", cut(solid(lambda s: s.cyl(None, (0, 0.1 * i, -1.2), (0, 0.1 * i + 0.09, -1.2), 0.15, n=24)), solid(lambda s: s.cyl(None, (0, 0.1 * i + 0.01, -1.2), (0, 0.1 * i + 0.2, -1.2), 0.142, n=24))))
+
+
+def m_cement_board(m):
+    m.part("studs", "Studs", "The wall framing.", move=(0, 0, -0.3), role="context")
+    for x in (-0.6, -0.2, 0.2, 0.6):
+        m.parts[-1].box("galvanized", x - 0.02, x + 0.02, 0, 1.2, -0.09, 0)
+    m.part("core", "Core", "Portland cement with light aggregate. Unlike gypsum board it does not soften or rot when it gets wet.", move=(0, 0, 0), role="body", thickness_mm="12.5").box("concrete", -0.8, 0.8, 0, 1.2, 0.001, 0.0115)
+    for pid, label, z0, mv in (("back-mesh", "Back mesh", 0.0, -0.12), ("face-mesh", "Face mesh", 0.0115, 0.12)):
+        mesh_part = m.part(pid, label, "A net of glass fibre in the surface. It holds the brittle core together and lets the board be cut by scoring and snapping.", move=(0, 0, mv), role="reinforcement")
+        for i in range(17):
+            mesh_part.box("plastic", -0.8 + 0.1 * i - 0.004, -0.8 + 0.1 * i + 0.004, 0, 1.2, z0, z0 + 0.001)
+        for j in range(13):
+            mesh_part.box("plastic", -0.8, 0.8, max(0.1 * j - 0.004, 0), min(0.1 * j + 0.004, 1.2), z0, z0 + 0.001)
+    sc = m.part("screws", "Screws", "Corrosion-resistant screws into the studs.", move=(0, 0, 0.25), role="fixing")
+    for x in (-0.6, -0.2, 0.2, 0.6):
+        for j in range(5):
+            sc.cyl("chrome", (x, 0.1 + 0.25 * j, 0.0125), (x, 0.1 + 0.25 * j, 0.014), 0.006, n=8)
+    m.part("joint-tape", "Joint tape", "Alkali-resistant mesh tape bedded in mortar over the joint between two boards.", move=(0, 0, 0.35), role="joint").box("plastic", -0.03, 0.03, 0, 1.2, 0.0125, 0.0135)
+    tiles = m.part("tile", "Tile", "The board is a base for tile in showers and other wet places.", concept="aeco-00806", move=(0, 0, 0.5), role="finish")
+    for i in range(3):
+        for j in range(3):
+            tiles.box("ceramic", 0.2 + 0.2 * i + 0.002, 0.4 + 0.2 * i - 0.002, 0.2 * j + 0.002, 0.2 * j + 0.198, 0.0155, 0.0225)
+
+
+def m_roofing_membrane(m):
+    y = stack(m, [("deck", "Roof deck", "The structure of the roof.", "concrete", 0.12, None, {"role": "substrate"}),
+                  ("insulation", "Insulation", "Rigid boards under the membrane.", "insulation", 0.1, "aeco-00791", {"role": "substrate"})], x0=-1.2, x1=1.2, z0=-0.8, z1=0.8, step=0.3)
+    m.part("sheet-1", "Membrane sheet", "A sheet rolled out over the roof. It is the waterproof layer, and it lies open to sun, rain and foot traffic.", move=(0, 0.3, -0.2), role="waterproofing", thickness_mm="1.5").box("membrane", -1.2, 0.5, y, y + 0.002, -0.8, 0.05)
+    m.part("sheet-2", "Next sheet", "The next sheet overlaps the first by about 120 mm.", move=(0, 0.45, 0.2), role="waterproofing", thickness_mm="1.5").box("membrane", -1.2, 0.5, y + 0.002, y + 0.004, -0.07, 0.8)
+    fp = m.part("fasteners", "Fasteners and plates", "Screws with wide plates along the edge of the lower sheet, through the insulation into the deck. The lap of the next sheet covers them.", move=(0, 0.38, 0), role="fixing")
+    for i in range(6):
+        fp.cyl("chrome", (-1.05 + 0.3 * i, y + 0.002, 0.0), (-1.05 + 0.3 * i, y + 0.0035, 0.0), 0.035, n=14)
+        fp.cyl("steel", (-1.05 + 0.3 * i, y - 0.15, 0.0), (-1.05 + 0.3 * i, y + 0.002, 0.0), 0.004, n=6)
+    m.part("seam", "Welded seam", "The edge of the upper sheet is fused to the lower one with hot air. The two become one piece; a good seam is as strong as the sheet.", move=(0, 0.6, 0), role="joint", width_mm="40").box("dark", -1.2, 0.5, y + 0.004, y + 0.005, -0.07, -0.03)
+
+
+def m_waterproofing_membrane(m):
+    m.part("footing", "Footing", "The base of the wall.", concept="aeco-01002", move=(0, -0.3, 0), role="context").box("concrete", -1.0, 1.0, -0.3, 0, -0.5, 0.4)
+    m.part("wall", "Foundation wall", "A concrete wall below ground. Water in the soil presses on it.", concept="aeco-00586", move=(0, 0, -0.3), role="substrate").box("concrete", -1.0, 1.0, 0, 2.0, -0.3, 0)
+    m.part("primer", "Primer", "A thin coat on the clean concrete that makes the membrane stick.", move=(0, 0, 0), role="preparation").box("dark", -0.7, 1.0, 0, 2.0, 0, 0.001)
+    m.part("fillet", "Fillet", "A rounded bead of mastic in the corner at the footing, so that the sheet is not bent sharply.", move=(0, 0, 0.1), role="detail").extrude("dark", swap([(0, 0), (0.05, 0), (0, 0.05)]), "x", -0.7, 1.0)
+    m.part("sheet-1", "Membrane sheet", "A self-adhesive sheet of rubberized bitumen. Pressed on, it forms a continuous skin that water cannot pass.", move=(0, 0, 0.2), role="waterproofing", thickness_mm="1.5").box("membrane", -0.4, 0.35, 0.0, 2.0, 0.001, 0.0025)
+    m.part("sheet-2", "Next sheet", "It overlaps the first by about 60 mm. The laps are rolled down hard.", move=(0, 0, 0.35), role="waterproofing", thickness_mm="1.5").box("membrane", 0.29, 1.0, 0.0, 2.0, 0.0025, 0.004)
+    m.part("protection-board", "Drainage and protection board", "A dimpled sheet in front of the membrane. It guards it against stones in the backfill and gives the water a way down to the drain.", move=(0, 0, 0.55), role="protection").box("plastic", 0.0, 1.0, 0.0, 1.9, 0.004, 0.014)
+    m.part("drain", "Footing drain", "A perforated pipe in gravel at the foot of the wall. It leads the water away, so that it does not stand against the wall.", move=(0, 0, 0.8), role="drainage").solid(
+        "plastic", cut(solid(lambda s: s.cyl(None, (-1.0, 0.08, 0.2), (1.0, 0.08, 0.2), 0.06, n=16)), solid(lambda s: s.cyl(None, (-1.1, 0.08, 0.2), (1.1, 0.08, 0.2), 0.052, n=16))))
+
+
+def m_vapor_retarder(m):
+    y = stack(m, [("subgrade", "Subgrade", "The compacted ground.", "gravel", 0.15, None, {"role": "context"}),
+                  ("base", "Granular base", "A layer of clean crushed stone. It breaks the rise of water from the ground.", "concrete", 0.1, "aeco-00785", {"role": "context"})], x0=-1.2, x1=1.2, z0=-0.8, z1=0.8, step=0.3)
+    m.part("sheet-1", "Vapor retarder sheet", "A tough plastic sheet under the slab. Liquid water does not get through it, and water vapour only very slowly. It keeps the moisture of the ground out of the slab and the flooring on it.",
+           move=(0, 0.3, -0.2), role="vapor control", thickness_mm="0.4").box("film", -1.2, 0.6, y, y + 0.001, -0.8, 0.1)
+    m.part("sheet-2", "Next sheet", "It overlaps the first by 150 mm.", move=(0, 0.42, 0.2), role="vapor control", thickness_mm="0.4").box("film", -1.2, 0.6, y + 0.001, y + 0.002, -0.05, 0.8)
+    m.part("tape", "Seam tape", "Tape along the lap, which makes the layer continuous.", move=(0, 0.54, 0), role="joint").box("dark", -1.2, 0.6, y + 0.002, y + 0.0028, -0.1, 0.0)
+    pen = m.part("pipe-boot", "Pipe and boot", "Where a pipe comes through, a collar of the same sheet is taped round it. A hole left open would undo the whole layer.", move=(0, 0.6, 0.3), role="penetration")
+    pen.cyl("plastic", (-0.6, y - 0.2, 0.45), (-0.6, y + 0.4, 0.45), 0.05, n=14)
+    pen.cyl("dark", (-0.6, y + 0.002, 0.45), (-0.6, y + 0.06, 0.45), 0.13, r1=0.055, n=14)
+    m.part("slab", "Slab on grade", "The concrete floor placed on top.", concept="aeco-01012", move=(0, 0.9, 0), role="context").solid(
+        "concrete", cut(solid_box(-1.2, 0.0, y + 0.002, y + 0.127, -0.8, 0.8), solid(lambda s: s.cyl(None, (-0.6, 0, 0.45), (-0.6, 1, 0.45), 0.052, n=14))))
+
+
+def m_air_barrier_membrane(m):
+    m.part("studs", "Framing", "The wall framing.", move=(0, 0, -0.3), role="context")
+    for x in (-0.8, -0.4, 0.4, 0.8):
+        m.parts[-1].box("lumber", x - 0.02, x + 0.02, 0, 1.8, -0.14, 0)
+    for y in (0.6, 1.3):
+        m.parts[-1].box("lumber", -0.4, 0.4, y - 0.04 * (y > 1), y + 0.04 * (y < 1), -0.14, 0)
+    opening = solid_box(-0.38, 0.38, 0.64, 1.26, -1, 1)
+    m.part("sheathing", "Sheathing", "Boards on the outside of the framing. The membrane goes on them.", concept="aeco-00790", move=(0, 0, -0.15), role="substrate").solid("lumber", cut(solid_box(-1.0, 1.0, 0, 1.8, 0, 0.012), opening))
+    m.part("lower-sheet", "Lower sheet", "A sheet that lets water vapour out but not air or rain in. It goes on from the bottom up.", move=(0, 0, 0.15), role="air and water control").solid("membrane", cut(solid_box(-1.0, 1.0, 0, 0.95, 0.012, 0.013), opening))
+    m.part("upper-sheet", "Upper sheet", "The sheet above laps over the one below, like shingles, so that water running down stays outside.", move=(0, 0, 0.3), role="air and water control").solid(
+        "membrane", cut(solid_box(-0.4, 1.0, 0.85, 1.8, 0.013, 0.014), opening))
+    m.part("seam-tape", "Seam tape", "Tape over the lap. Air leaks at joints, not through the sheet; the tape is what makes the layer airtight.", move=(0, 0, 0.45), role="joint").box("dark", 0.0, 1.0, 0.82, 0.88, 0.014, 0.0148)
+    fl = m.part("opening-flashing", "Flashing tape at the opening", "Tape that turns the membrane into the window opening: first the sill, then the sides, then the top.", move=(0, 0, 0.55), role="joint")
+    fl.solid("dark", cut(solid_box(-0.46, 0.46, 0.56, 1.34, 0.014, 0.015), opening))
+    fl.box("dark", -0.38, 0.38, 0.64, 0.642, -0.1, 0.014)
+    fs = m.part("fasteners", "Cap fasteners", "Nails with wide plastic caps hold the sheet until the cladding is on.", move=(0, 0, 0.65), role="fixing")
+    for x in (-0.8, 0.8):
+        for j in range(4):
+            fs.cyl("plastic", (x, 0.2 + 0.45 * j, 0.014), (x, 0.2 + 0.45 * j, 0.016), 0.012, n=10)
+
+
+def m_sealant(m):
+    m.cut = (-1, 0, 0, 0.0)
+    for pid, label, s in (("panel-left", "Panel", -1), ("panel-right", "Panel", 1)):
+        m.part(pid, label, "One of the two building parts that meet at the joint. They move towards and away from each other as they warm and cool.", move=(0, 0, s * 0.03), role="substrate").box(
+            "concrete", -0.2, 0.2, 0, 0.06, min(s * 0.01, s * 0.15), max(s * 0.01, s * 0.15))
+    m.part("primer", "Primer", "A coat on the joint faces that helps the sealant stick, where the maker asks for it.", move=(0, 0.02, 0), role="adhesion").box("dark", -0.2, 0.2, 0.035, 0.06, -0.01, -0.0095)
+    m.parts[-1].box("dark", -0.2, 0.2, 0.035, 0.06, 0.0095, 0.01)
+    m.part("backer-rod", "Backer rod", "A foam cord pushed into the joint first. It sets the depth of the sealant, and the sealant does not stick to it.", move=(0, -0.03, 0), role="backing").cyl("plastic", (-0.2, 0.036, 0), (0.2, 0.036, 0), 0.012, n=14)
+    m.part("sealant", "Sealant bead", "The sealant, gunned in and tooled. It sticks to the two sides only, and it is thinner in the middle than at the sides, like an hourglass. That shape lets it stretch and squeeze without tearing.",
+           move=(0, 0.05, 0), role="seal", width_mm="20", depth_mm="10").extrude("membrane", swap([(-0.0095, 0.058), (0, 0.055), (0.0095, 0.058), (0.0095, 0.04), (0.005, 0.047), (0, 0.048), (-0.005, 0.047), (-0.0095, 0.04)]), "x", -0.2, 0.2)
+
+
+def m_lockset(m):
+    m.part("door", "Door", "A piece of the door, with a hole through the face and one in from the edge.", concept="aeco-00799", move=(0, 0, 0), role="context").solid(
+        "wood", cut(solid_box(-0.3, 0, -0.2, 0.2, -0.022, 0.022), solid(lambda s: s.cyl(None, (-0.07, 0, -1), (-0.07, 0, 1), 0.027, n=20)), solid(lambda s: s.cyl(None, (-0.07, 0, 0), (0.01, 0, 0), 0.0125, n=14))))
+    m.part("chassis", "Lock body", "The mechanism in the hole through the door. It turns the movement of the lever into the pulling back of the latch.", move=(0, 0.15, 0), role="mechanism").cyl("steel", (-0.07, 0, -0.022), (-0.07, 0, 0.022), 0.025, n=16)
+    m.part("latch", "Latch bolt", "A spring bolt with a sloped face. It slides back by itself when the door is pushed shut, and springs out into the strike.", move=(0.1, 0, 0), role="latching").cyl("chrome", (-0.06, 0, 0), (0.012, 0, 0), 0.011, n=12)
+    m.part("faceplate", "Latch faceplate", "The plate on the edge of the door.", move=(0.05, 0, 0), role="trim").box("chrome", 0, 0.002, -0.028, 0.028, -0.0125, 0.0125)
+    for pid, label, s, note in (("outside-lever", "Outside lever", 1, "The handle on the outside, with the key cylinder in it."), ("inside-lever", "Inside lever", -1, "The handle on the inside. It always opens the door, locked or not, so that nobody is shut in.")):
+        lev = m.part(pid, label, note, move=(0, 0, s * 0.12), role="operation")
+        lev.cyl("chrome", (-0.07, 0, s * 0.022), (-0.07, 0, s * 0.03), 0.035, n=20)
+        lev.cyl("chrome", (-0.07, 0, s * 0.03), (-0.07, 0, s * 0.065), 0.011, n=12)
+        lev.tube("chrome", [(-0.07, 0, s * 0.06), (-0.09, 0, s * 0.065), (-0.19, 0, s * 0.065)], 0.009, n=10)
+    m.part("cylinder", "Key cylinder", "A plug that only the right key can turn. Pins of different lengths block it until the cuts of the key line them up.", move=(0, 0.1, 0.2), role="security").cyl("galvanized", (-0.07, 0, 0.06), (-0.07, 0, 0.072), 0.007, n=10)
+    m.part("strike", "Strike plate", "A plate on the frame with a hole that the latch springs into.", concept="aeco-00800", move=(0.15, 0, 0), role="keeper").solid(
+        "chrome", cut(solid_box(0.006, 0.008, -0.03, 0.03, -0.014, 0.02), solid_box(0, 1, -0.012, 0.012, -0.009, 0.009)))
+
+
+def m_exit_device(m):
+    m.part("door", "Door", "A door on an exit route. It opens in the direction of escape.", concept="aeco-00799", move=(0, 0, -0.1), role="context").box("paint", -0.45, 0.45, -0.3, 0.3, -0.045, 0)
+    m.part("housing", "Housing", "A rail across the door at waist height.", move=(0, 0, 0), role="body").solid("galvanized", cut(solid_box(-0.42, 0.42, -0.04, 0.04, 0, 0.05), solid_box(-0.3, 0.2, -0.03, 0.03, 0.02, 1)))
+    m.part("push-pad", "Push pad", "The part that people push. The weight of a body leaning on it, without any knowledge of the lock and in the dark or in a crowd, is enough to open the door.",
+           move=(0, 0, 0.1), role="operation").box("chrome", -0.3, 0.2, -0.028, 0.028, 0.03, 0.065)
+    m.part("mechanism", "Linkage", "A bar inside the rail that carries the push along to the latch.", move=(0, 0.1, 0), role="mechanism").box("steel", -0.3, 0.38, -0.006, 0.006, 0.006, 0.018)
+    m.part("latch", "Latch bolt", "A bolt at the lock edge of the door. It pulls back when the pad is pushed.", move=(0.12, 0, 0), role="latching").box("chrome", 0.42, 0.455, -0.015, 0.015, 0.01, 0.035)
+    m.part("end-cap", "End cap", "The cover at the hinge end.", move=(-0.1, 0, 0), role="trim").box("dark", -0.44, -0.42, -0.04, 0.04, 0, 0.05)
+    m.part("strike", "Strike", "A stop on the frame that the latch catches behind.", concept="aeco-00800", move=(0.25, 0, 0), role="keeper").box("chrome", 0.46, 0.49, -0.03, 0.03, 0.0, 0.03)
+    m.part("dogging", "Dogging key hole", "A small key that holds the latch back, so that the door swings free during the hours the building is open.", move=(0, 0.1, 0.1), role="hold-open").cyl("dark", (0.3, 0, 0.05), (0.3, 0, 0.052), 0.008, n=10)
+
+
+def m_ceramic_tile(m):
+    m.cut = (0, 0, -1, 0.0)
+    m.part("body", "Body", "Clay pressed into shape and fired. In porcelain the body is so dense that it takes up almost no water.", move=(0, 0, 0), role="body", thickness_mm="8").box("ceramic", -0.15, 0.15, 0.002, 0.0095, -0.15, 0.15)
+    m.part("glaze", "Glaze", "A thin layer of glass fused onto the face. It gives the colour and the pattern, and keeps stains out.", move=(0, 0.06, 0), role="surface", thickness_mm="0.5").box("glass", -0.15, 0.15, 0.0095, 0.01, -0.15, 0.15)
+    ribs = m.part("back-ribs", "Back pattern", "A raised pattern on the back. It gives the adhesive something to grip.", move=(0, -0.06, 0), role="bond")
+    for i in range(7):
+        ribs.box("ceramic", -0.14, 0.14, 0, 0.002, -0.13 + 0.04 * i, -0.11 + 0.04 * i)
+    m.part("adhesive", "Adhesive bed", "Mortar combed into ridges on the floor. The tile is pressed into it until the ridges flatten.", move=(0, -0.12, 0), role="context").box("galvanized", -0.2, 0.36, -0.005, 0, -0.2, 0.2)
+    m.part("neighbour", "Next tile", "A second tile, a joint's width away.", move=(0.1, 0, 0), role="context").box("ceramic", 0.155, 0.36, 0, 0.01, -0.15, 0.15)
+    m.part("grout", "Grout joint", "The joint between two tiles, filled with grout. It takes up small differences in the size of the tiles.", move=(0.05, 0.08, 0), role="joint", width_mm="5").box("dark", 0.15, 0.155, 0, 0.009, -0.15, 0.15)
+
+
+def m_carpet_tile(m):
+    y = stack(m, [("secondary-backing", "Backing", "A heavy, stiff layer. It makes the tile lie flat by its own weight and keep its square shape.", "dark", 0.004, None, {"role": "stability"}),
+                  ("glass-scrim", "Glass fleece", "A thin sheet of glass fibre in the backing. It stops the tile from shrinking or growing.", "plastic", 0.0005, None, {"role": "stability"}),
+                  ("precoat", "Precoat", "A coat of latex that locks the tufts into the cloth.", "galvanized", 0.001, None, {"role": "bond"}),
+                  ("primary-backing", "Primary backing", "The cloth that the yarn is tufted through.", "gypsum", 0.001, None, {"role": "carrier"})], x0=-0.25, x1=0.25, z0=-0.25, z1=0.25, step=0.08)
+    pile = m.part("pile", "Pile", "Loops of yarn, usually nylon. It is the face that one sees and walks on.", move=(0, 0.48, 0), role="wearing surface", height_mm="4")
+    for j in range(16):
+        pile.cyl("panel", (-0.25, y + 0.004, -0.235 + 0.031 * j), (0.01, y + 0.004, -0.235 + 0.031 * j), 0.011, n=8)
+    m.part("floor", "Floor", "The subfloor. Tiles are laid loose or on a tacky glue, so that one worn tile can be lifted and replaced.", move=(0, -0.12, 0), role="context").box("concrete", -0.35, 0.35, -0.03, 0, -0.35, 0.35)
+
+
+def m_resilient_floor_tile(m):
+    y = stack(m, [("backing", "Backing", "A balancing layer on the underside, which keeps the tile flat.", "dark", 0.001, None, {"role": "stability"}),
+                  ("core", "Core", "The body of the tile: vinyl with mineral filler. It is firm, yet gives a little underfoot; that give is what resilient means.", "galvanized", 0.003, None, {"role": "body"}),
+                  ("print-layer", "Print layer", "A printed film with the picture of wood or stone.", "wood", 0.0003, None, {"role": "appearance"}),
+                  ("wear-layer", "Wear layer", "A clear, hard film on top. Its thickness decides how long the floor lasts.", "glass", 0.0007, None, {"role": "wearing surface"})], x0=-0.45, x1=0.45, z0=-0.09, z1=0.09, step=0.15)
+    m.part("adhesive", "Adhesive", "A thin spread of glue on the subfloor.", move=(0, -0.06, 0), role="bond").box("plastic", -0.5, 0.5, -0.0005, 0, -0.2, 0.2)
+    m.part("subfloor", "Subfloor", "A smooth, dry, level floor. Every bump shows through a thin tile.", move=(0, -0.12, 0), role="context").box("concrete", -0.5, 0.5, -0.03, -0.0005, -0.2, 0.2)
+    m.part("neighbour", "Next plank", "The plank beside it, butted tight.", move=(0, 0, 0.1), role="context").box("wood", -0.45, 0.45, 0, y, 0.0905, 0.27)
+
+
+def m_paint(m):
+    can = m.part("can", "Can of paint", "Paint as it is bought: a liquid of pigment, binder and a thinner, which is water in most wall paints.", move=(-0.3, 0, 0), role="product")
+    can.solid("galvanized", cut(solid(lambda s: s.cyl(None, (-0.5, 0, 0), (-0.5, 0.2, 0), 0.085, n=24)), solid(lambda s: s.cyl(None, (-0.5, 0.004, 0), (-0.5, 0.3, 0), 0.082, n=24))))
+    can.tube("steel", [(-0.5 + 0.09 * math.cos(math.pi / 8 * i), 0.17 + 0.1 * math.sin(math.pi / 8 * i), 0.0) for i in range(9)], 0.003, n=6)
+    m.part("liquid", "Liquid paint", "Pigment gives the colour and hides what is underneath. Binder is the glue that becomes the film. The thinner only makes it spreadable, and evaporates.",
+           move=(-0.3, 0.15, 0), role="product").cyl("paint", (-0.5, 0.004, 0), (-0.5, 0.17, 0), 0.081, n=24)
+    m.part("substrate", "Wall", "The surface to be painted, here gypsum board.", concept="aeco-00789", move=(0, 0, -0.1), role="substrate").box("gypsum", -0.2, 0.8, 0, 0.6, -0.0125, 0)
+    m.part("primer", "Primer", "The first coat. It soaks in a little, seals the surface and gives the next coats an even ground to stick to.", move=(0, 0, 0.05), role="coat", order="1").box("galvanized", 0.0, 0.8, 0, 0.6, 0, 0.0008)
+    m.part("first-coat", "First coat", "The first coat of the finish paint.", move=(0, 0, 0.1), role="coat", order="2").box("lumber", 0.2, 0.8, 0, 0.6, 0.0008, 0.0016)
+    m.part("finish-coat", "Finish coat", "The second coat. Two thin coats cover better and last longer than one thick one. Dry, the whole film is about a tenth of a millimetre thick.",
+           move=(0, 0, 0.15), role="coat", order="3").box("paint", 0.4, 0.8, 0, 0.6, 0.0016, 0.0024)
+    roller = m.part("roller", "Roller", "A roller for the wide faces.", move=(0, 0.1, 0.25), role="tool")
+    roller.cyl("panel", (0.45, 0.4, 0.03), (0.68, 0.4, 0.03), 0.025, n=16)
+    roller.tube("steel", [(0.68, 0.4, 0.03), (0.72, 0.4, 0.03), (0.72, 0.3, 0.05), (0.57, 0.3, 0.05), (0.57, 0.15, 0.08)], 0.004, n=6)
+    roller.cyl("dark", (0.57, 0.15, 0.08), (0.57, 0.02, 0.1), 0.012, n=8)
+
+
+def m_wash_basin(m):
+    m.cut = (-1, 0, 0, 0.0)
+    m.part("wall", "Wall", "The wall behind the basin.", move=(0, 0, -0.2), role="context").box("ceramic", -0.45, 0.45, 0.2, 1.3, -0.05, 0)
+    bowl_out = solid_loft([ellipse((0, y, 0.24), a, b, n=28) for y, a, b in ((0.7, 0.12, 0.1), (0.76, 0.24, 0.2), (0.85, 0.28, 0.23))])
+    bowl_in = solid_loft([ellipse((0, y, 0.25), a, b, n=28) for y, a, b in ((0.715, 0.1, 0.08), (0.77, 0.22, 0.17), (0.9, 0.255, 0.2))])
+    drain_hole = solid(lambda s: s.cyl(None, (0, 0.6, 0.25), (0, 0.8, 0.25), 0.02, n=12))
+    m.part("bowl", "Bowl", "A basin of glazed vitreous china, fixed to the wall. The back ledge carries the faucet.", move=(0, 0, 0), role="vessel").solid(
+        "ceramic", cut(join([bowl_out, solid_box(-0.28, 0.28, 0.79, 0.85, 0, 0.1)]), bowl_in, drain_hole, solid(lambda s: s.cyl(None, (0, 0.82, 0.02), (0, 0.82, 0.12), 0.006, n=8))))
+    m.part("overflow", "Overflow", "A hole near the rim, with a channel in the china down to the drain. If the tap is left on with the plug in, the water goes down here and not onto the floor.",
+           move=(0, 0.1, -0.05), role="safety").cyl("dark", (0, 0.82, 0.045), (0, 0.82, 0.052), 0.008, n=10)
+    f = m.part("faucet", "Faucet", "It mixes hot and cold water and controls the flow.", concept="aeco-00814", move=(0, 0.25, 0), role="supply")
+    f.cyl("chrome", (0, 0.85, 0.05), (0, 0.9, 0.05), 0.022, n=14)
+    f.tube("chrome", [(0, 0.9, 0.05), (0, 0.97, 0.06), (0, 0.98, 0.12), (0, 0.95, 0.17)], 0.011, n=10)
+    f.bar("chrome", (0, 0.985, 0.03), (0, 1.0, 0.1), 0.02, 0.008, up=(1, 0, 0))
+    m.part("drain", "Drain", "The outlet in the bottom of the bowl, with a plug.", move=(0, -0.08, 0), role="waste").solid(
+        "chrome", cut(solid(lambda s: s.cyl(None, (0, 0.6, 0.25), (0, 0.716, 0.25), 0.02, n=12)), solid(lambda s: s.cyl(None, (0, 0.5, 0.25), (0, 0.8, 0.25), 0.016, n=12))))
+    m.part("trap", "Trap", "A U-shaped bend in the waste pipe that always stays full of water. The water blocks the smell of the sewer from coming up into the room.", concept="aeco-00813", move=(0, -0.2, 0), role="waste").tube(
+        "chrome", [(0, 0.6, 0.25), (0, 0.5, 0.25), (0, 0.46, 0.22), (0, 0.46, 0.17), (0, 0.5, 0.14), (0, 0.55, 0.14), (0, 0.57, 0.1), (0, 0.57, 0.0)], 0.018, n=12)
+    m.part("trap-water", "Water seal", "The water that stands in the trap.", move=(0, -0.2, 0.15), role="waste").tube("water", [(0, 0.5, 0.25), (0, 0.46, 0.22), (0, 0.46, 0.17), (0, 0.5, 0.14)], 0.015, n=10)
+    sup = m.part("supplies", "Supply pipes and stops", "A hot and a cold pipe from the wall, each with a small valve to shut off this basin alone.", concept="aeco-00813", move=(0, -0.1, 0.2), role="supply")
+    for x in (-0.08, 0.08):
+        sup.tube("chrome", [(x, 0.5, 0.0), (x, 0.5, 0.05), (x, 0.55, 0.06), (x * 0.3, 0.84, 0.06)], 0.006, n=8)
+        sup.cyl("chrome", (x, 0.5, 0.0), (x, 0.5, 0.03), 0.012, n=8)
+    br = m.part("brackets", "Wall hanger", "A steel bracket bolted to the wall that carries the basin.", move=(0, -0.05, -0.1), role="support")
+    br.box("steel", -0.2, 0.2, 0.76, 0.8, 0, 0.012)
+
+
+def m_modular_unit(m):
+    m.cut = (0, -1, 0, 1.3)
+    frame = m.part("frame", "Steel frame", "A welded frame of hollow sections. It carries the unit when a crane lifts it, and carries the units stacked on top of it.", move=(0, 0, 0), role="structure")
+    box_frame(frame, "steel", -3.0, 3.0, 0, 3.0, -1.5, 1.5, 0.12)
+    m.part("floor", "Floor cassette", "Joists, insulation and a deck, finished in the factory.", move=(0, -0.5, 0), role="enclosure").box("wood", -2.88, 2.88, 0.02, 0.22, -1.38, 1.38)
+    m.part("ceiling", "Ceiling cassette", "The lid of the unit. A gap is left between it and the floor of the unit above.", move=(0, 0.8, 0), role="enclosure").box("gypsum", -2.88, 2.88, 2.8, 2.98, -1.38, 1.38)
+    m.part("walls", "Wall panels", "Framed, insulated and lined walls with a window and a door opening.", concept="aeco-00840", move=(0, 0, 0), role="enclosure").solid(
+        "panel", cut(solid_box(-2.88, 2.88, 0.22, 2.8, -1.38, 1.38), solid_box(-2.76, 2.76, 0.2, 2.9, -1.26, 1.26), solid_box(-1.0, 1.0, 1.0, 2.4, 1, 2), solid_box(-2.2, -1.3, 0.22, 2.3, -2, -1)))
+    m.part("window", "Window", "Fitted in the factory.", concept="aeco-00801", move=(0, 0, 0.6), role="opening").box("glass", -1.0, 1.0, 1.0, 2.4, 1.3, 1.33)
+    m.part("partition", "Partition", "An inner wall that closes off the bathroom.", move=(0, 0, 0), role="interior").box("gypsum", 1.2, 1.3, 0.22, 2.8, -1.26, 1.26)
+    fit = m.part("fit-out", "Fit-out", "Finishes, a bed, a desk and bathroom fixtures, all installed before the unit leaves the factory.", concept="aeco-00842", move=(0, 0, 0), role="interior")
+    fit.box("panel", -2.7, -0.7, 0.22, 0.7, 0.2, 1.2)
+    fit.box("wood", -0.4, 1.0, 0.95, 1.0, 0.7, 1.26)
+    fit.box("ceramic", 1.6, 2.1, 0.22, 0.65, -1.2, -0.6)
+    fit.box("ceramic", 2.2, 2.7, 0.9, 1.0, 0.5, 1.0)
+    lugs = m.part("corner-fittings", "Corner fittings", "Strong blocks at the eight corners. The crane hooks onto the top ones, and the units are bolted to each other through them.", move=(0, 0.5, 0), role="connection")
+    for x in (-3.0, 2.85):
+        for z in (-1.5, 1.35):
+            for y in (-0.03, 2.95):
+                lugs.box("yellow", x, x + 0.15, y, y + 0.08, z, z + 0.15)
+    m.part("service-riser", "Service connections", "Pipes and cables brought to one point at the back, to be joined on site to the risers of the building.", concept="aeco-00813", move=(0.5, 0, -0.4), role="services").box("dark", 2.3, 2.7, 0.3, 2.7, -1.6, -1.5)
+
+
+def m_mep_rack(m):
+    frame = m.part("frame", "Frame", "A welded steel frame, typically 6 m long, which carries everything. It is lifted into the ceiling of the corridor in one piece.", move=(0, 0, 0), role="structure")
+    for x in (-2.8, 0, 2.8):
+        for z in (-0.75, 0.75):
+            frame.box("galvanized", x - 0.03, x + 0.03, 0, 1.0, z - 0.03, z + 0.03)
+        for y in (0.0, 0.5):
+            frame.box("galvanized", x - 0.03, x + 0.03, y, y + 0.06, -0.75, 0.75)
+    for z in (-0.75, 0.75):
+        frame.box("galvanized", -2.8, 2.8, 0.94, 1.0, z - 0.03, z + 0.03)
+    hang = m.part("hangers", "Hanger rods", "Threaded rods from the frame to anchors in the slab above.", move=(0, 0.5, 0), role="support")
+    for x in (-2.8, 0, 2.8):
+        for z in (-0.75, 0.75):
+            hang.cyl("steel", (x, 1.0, z), (x, 1.5, z), 0.01, n=6)
+    m.part("duct", "Duct", "The supply air duct, on the lower tier because it is the largest.", move=(0, -0.4, 0), role="air").solid(
+        "galvanized", cut(solid_box(-3.0, 3.0, 0.06, 0.46, -0.65, 0.05), solid_box(-3.1, 3.1, 0.065, 0.455, -0.645, 0.045)))
+    pipes = m.part("pipes", "Pipes", "Chilled water and heating pipes with their insulation, and a sprinkler main.", concept="aeco-00813", move=(0, 0.3, -0.4), role="water")
+    for z, r, mat in ((-0.55, 0.07, "insulation"), (-0.35, 0.07, "insulation"), (-0.15, 0.05, "insulation"), (0.02, 0.05, "insulation"), (0.2, 0.04, "paint")):
+        pipes.cyl(mat, (-3.0, 0.56 + r, z), (3.0, 0.56 + r, z), r, n=14)
+    tray = m.part("cable-tray", "Cable tray", "An open tray for power and data cables.", concept="aeco-00828", move=(0, 0.3, 0.4), role="power and data")
+    tray.solid("galvanized", cut(solid_box(-3.0, 3.0, 0.56, 0.64, 0.33, 0.67), solid_box(-3.1, 3.1, 0.565, 0.7, 0.335, 0.665)))
+    for i in range(5):
+        tray.cyl("dark", (-3.0, 0.58, 0.38 + 0.06 * i), (3.0, 0.58, 0.38 + 0.06 * i), 0.012, n=6)
+    cond = m.part("conduits", "Conduits", "Conduits for the fire alarm and emergency circuits, kept apart from the other cables.", concept="aeco-01065", move=(0, -0.3, 0.4), role="power and data")
+    for z in (0.3, 0.4, 0.5):
+        cond.cyl("steel", (-3.0, 0.08, z), (3.0, 0.08, z), 0.014, n=8)
+    m.part("couplings", "End connections", "Flanges and couplings at the ends, where one rack is joined to the next on site.", move=(0.5, 0, 0), role="connection").solid(
+        "steel", cut(solid_box(3.0, 3.03, 0.03, 0.49, -0.68, 0.08), solid_box(2.9, 3.1, 0.065, 0.455, -0.645, 0.045)))
+
+
+def m_bathroom_pod(m):
+    m.cut = (0, -1, 0, 1.2)
+    m.part("floor-tray", "Floor tray", "A one-piece waterproof floor with the falls and the drain formed in it.", move=(0, -0.4, 0), role="enclosure").solid(
+        "ceramic", cut(solid_box(-1.1, 1.1, 0, 0.12, -0.8, 0.8), solid_box(-1.04, 1.04, 0.08, 0.2, -0.74, 0.74)))
+    m.part("walls", "Wall panels", "Light steel frames with boards and tiles, joined and sealed in the factory.", move=(0, 0, 0), role="enclosure").solid(
+        "panel", cut(solid_box(-1.1, 1.1, 0.12, 2.4, -0.8, 0.8), solid_box(-1.04, 1.04, 0.1, 2.5, -0.74, 0.74), solid_box(-0.9, -0.1, 0.12, 2.1, 0.7, 0.9)))
+    m.part("ceiling", "Ceiling", "A ceiling panel with the light and the extract fan in it.", move=(0, 0.6, 0), role="enclosure").box("gypsum", -1.1, 1.1, 2.4, 2.46, -0.8, 0.8)
+    m.part("door", "Door", "The door, hung and locked shut for transport.", concept="aeco-00603", move=(0, 0, 0.5), role="opening").box("wood", -0.9, -0.1, 0.12, 2.1, 0.76, 0.8)
+    wc = m.part("water-closet", "Water closet", "Fixed and connected in the factory.", concept="aeco-00810", move=(0, 0, 0), role="fixture")
+    wc.solid("ceramic", solid_loft([ellipse((0.7, y, -0.35), a, b, n=20) for y, a, b in ((0.08, 0.12, 0.2), (0.3, 0.17, 0.26), (0.48, 0.19, 0.28))]))
+    wc.box("ceramic", 0.5, 0.9, 0.48, 0.9, -0.74, -0.58)
+    basin = m.part("wash-basin", "Wash basin", "A basin with its faucet and a mirror over it.", concept="aeco-00811", move=(0, 0, 0), role="fixture")
+    basin.box("ceramic", -0.4, 0.2, 0.8, 0.9, -0.74, -0.35)
+    basin.box("glass", -0.4, 0.2, 1.1, 1.8, -0.74, -0.73)
+    sh = m.part("shower", "Shower", "A glass screen, a shower head and a mixer valve.", concept="aeco-00814", move=(0, 0, 0), role="fixture")
+    sh.box("glass", 0.2, 0.21, 0.08, 2.0, 0.0, 0.74)
+    sh.tube("chrome", [(1.03, 1.1, 0.4), (1.03, 2.0, 0.4), (0.85, 2.05, 0.4)], 0.012, n=8)
+    sh.cyl("chrome", (0.85, 2.02, 0.4), (0.85, 2.05, 0.4), 0.07, n=14)
+    m.part("services", "Service connections", "Water, waste, power and extract air are brought to one place on the outside. On site the pod is slid into position and these few connections are made.",
+           concept="aeco-00813", move=(0.4, 0, 0), role="services").box("dark", 1.1, 1.2, 0.2, 2.2, -0.6, -0.2)
+    lift = m.part("lifting-points", "Lifting points", "Eyes on the top for the crane.", move=(0, 0.9, 0), role="handling")
+    for x in (-0.95, 0.95):
+        for z in (-0.65, 0.65):
+            lift.cyl("yellow", (x, 2.46, z), (x, 2.56, z), 0.03, n=8)
+
+
+def conveyor(m, rise, steps_note, tread_label):
+    """What an escalator and a moving walk share: truss, balustrades, handrails, landings and drive."""
+    run = 6.0
+    ang = math.atan2(rise, run)
+    def at(x, dy=0.0):
+        t = min(max((x + run / 2) / run, 0), 1)
+        return rise * t + dy
+    truss = m.part("truss", "Truss", "A steel frame that spans from one landing to the other and carries everything else. It rests only on its two ends.", move=(0, -0.6, 0), role="structure")
+    truss.extrude("steel", [(-4.2, -0.9), (-3.0, -0.9), (3.0, rise - 0.9), (4.2, rise - 0.9), (4.2, rise - 0.05), (3.0, rise - 0.05), (-3.0, -0.05), (-4.2, -0.05)], "z", -0.65, -0.6)
+    truss.extrude("steel", [(-4.2, -0.9), (-3.0, -0.9), (3.0, rise - 0.9), (4.2, rise - 0.9), (4.2, rise - 0.05), (3.0, rise - 0.05), (-3.0, -0.05), (-4.2, -0.05)], "z", 0.6, 0.65)
+    truss.extrude("steel", [(-4.2, -0.9), (-3.0, -0.9), (3.0, rise - 0.9), (4.2, rise - 0.9), (4.2, rise - 0.85), (3.0, rise - 0.85), (-3.0, -0.85), (-4.2, -0.85)], "z", -0.6, 0.6)
+    treads = m.part("steps" if rise > 1 else "pallets", tread_label, steps_note, move=(0, 0.3, 0), role="carrying")
+    n = 15
+    for i in range(n):
+        x = -run / 2 + run * (i + 0.5) / n
+        if rise > 1:
+            treads.box("aluminium", x - 0.2, x + 0.2, at(x) - 0.2, at(x) + 0.0, -0.5, 0.5)
+        else:
+            treads.bar("aluminium", (x - 0.19 * math.cos(ang), at(x - 0.19) - 0.03, 0), (x + 0.19 * math.cos(ang), at(x + 0.19) - 0.03, 0), 1.0, 0.05, up=(0, 0, 1))
+    land = m.part("landing-plates", "Landing and comb plates", "Flat plates at each end. Their teeth mesh with the grooves of the moving surface, so that nothing is drawn into the gap.", move=(0, 0.5, 0), role="transition")
+    land.box("galvanized", -4.2, -3.0, -0.05, 0, -0.5, 0.5)
+    land.box("galvanized", 3.0, 4.2, rise - 0.05, rise, -0.5, 0.5)
+    bal = m.part("balustrades", "Balustrades", "Glass sides that stand on the truss.", move=(0, 0.4, 0.5), role="guarding")
+    rail = m.part("handrails", "Handrails", "Moving rubber belts on top of the balustrades. They run at the same speed as the steps.", move=(0, 0.9, 0.5), role="support for passengers")
+    for z in (-0.55, 0.55):
+        bal.extrude("glass", [(-3.9, 0), (-3.0, 0), (3.0, rise), (3.9, rise), (3.9, rise + 0.9), (3.0, rise + 0.9), (-3.0, 0.9), (-3.9, 0.9)], "z", z - 0.006, z + 0.006)
+        rail.tube("dark", [(-3.9, 0.3, z), (-4.1, 0.6, z), (-3.9, 0.92, z), (-3.0, 0.92, z), (3.0, rise + 0.92, z), (3.9, rise + 0.92, z), (4.1, rise + 0.6, z), (3.9, rise + 0.3, z)], 0.035, n=10)
+    sk = m.part("skirt-panels", "Skirt panels", "Smooth steel panels beside the moving surface, with a brush that keeps feet away from the gap.", move=(0, 0, 0.9), role="guarding")
+    for z in (-0.52, 0.5):
+        sk.extrude("galvanized", [(-3.0, 0), (3.0, rise), (3.0, rise + 0.2), (-3.0, 0.2)], "z", z, z + 0.02)
+    drive = m.part("drive", "Drive machine", "A motor and gearbox in the upper end of the truss. It pulls the chain that the steps are fixed to, and drives the handrails.", concept="aeco-01067", move=(0.6, -0.3, 0), role="drive")
+    drive.cyl("dark", (3.3, rise - 0.45, -0.3), (3.3, rise - 0.45, 0.2), 0.25, n=20)
+    drive.cyl("steel", (3.9, rise - 0.45, -0.55), (3.9, rise - 0.45, 0.55), 0.3, n=20)
+    m.part("return", "Return run", "The steps come back underneath, upside down, in an endless loop.", move=(0, -0.3, 0), role="carrying").bar("aluminium", (-3.0, -0.6, 0), (3.0, rise - 0.6, 0), 1.0, 0.1, up=(0, 0, 1))
+    fl = m.part("floors", "Floors", "The two landings.", concept="aeco-01012", move=(0, 0, 0), role="context")
+    fl.box("concrete", -5.4, -4.2, -0.3, 0, -1.0, 1.0)
+    fl.box("concrete", 4.2, 5.4, rise - 0.3, rise, -1.0, 1.0)
+
+
+def m_escalator(m):
+    conveyor(m, 3.46, "Steps on a chain. On the slope they form a stair; at the two ends they flatten out level with the floor, so that one can walk on and off.", "Steps")
+
+
+def m_moving_walk(m):
+    conveyor(m, 0.0, "Flat plates on a chain, or one belt. They carry people along without their walking, at about the pace of a slow walk.", "Pallets")
+
+
 MODELS = [
     # code, builder, created, caption, description, what the drawing shows
     ("aeco-01008", m_beam, "2026-12-16", "A generic steel wide-flange beam, 3 m long.",
@@ -3035,6 +3548,60 @@ MODELS = [
      "A receiver with its antenna on top of a 2 m pole, and a controller on a bracket.", "a receiver on a pole"),
     ("aeco-00866", m_drone, "2026-12-17", "A quadcopter drone with a camera.",
      "A body with four arms, each with a motor and a propeller, landing gear, a battery, and a camera on a gimbal.", "a quadcopter drone"),
+    ("aeco-00605", m_floor_finish, "2026-12-17", "A tiled floor finish, in layers.",
+     "A slab, an underlayment, adhesive, ceramic tiles with grout, and a base along the wall, each layer cut back to show the one under it.", "a floor finish in layers"),
+    ("aeco-00606", m_wall_finish, "2026-12-17", "Two wall finishes on one wall: paint above, tile below.",
+     "Gypsum board on framing with primer and paint on the upper half, and adhesive, tiles and a trim on the lower half.", "paint and tile on a wall"),
+    ("aeco-00611", m_platform_lift, "2026-12-17", "A platform lift between two levels.",
+     "An open deck with side guards and a safety edge rises along a drive tower, between a gate at the lower floor and a gate at the upper one.", "a platform lift between two levels"),
+    ("aeco-00647", m_casework, "2026-12-17", "A base cabinet with a countertop, and a wall cabinet.",
+     "A carcass on a toe kick with a divider and shelf, two doors and three drawers, a countertop with a backsplash, and a wall cabinet above.", "a base cabinet and a wall cabinet"),
+    ("aeco-00650", m_fixed_seating, "2026-12-17", "A row of four fixed seats.",
+     "Standards bolted to a stepped floor carry tip-up seats, backs and armrests; one seat is shown tipped up.", "a row of four fixed seats"),
+    ("aeco-00651", m_loading_dock_equipment, "2026-12-17", "The equipment of one loading dock position.",
+     "A dock leveler with its lip and lift cylinder in a pit, two bumpers, a dock seal round the door and a vehicle restraint.", "one loading dock position"),
+    ("aeco-00657", m_site_lighting, "2026-12-17", "A pole light with its foundation.",
+     "A concrete foundation with anchor bolts and a buried conduit, a tapered pole, an arm and a luminaire. Cut it in half to see the foundation in the ground.", "a pole light and its foundation"),
+    ("aeco-00783", m_ready_mix_concrete, "2026-12-17", "One cubic metre of concrete, and what it is made of.",
+     "Coarse aggregate, fine aggregate, water, cement and air, stacked by their share of the volume, with admixtures, beside a cube of the fresh mix.", "what a cubic metre of concrete is made of"),
+    ("aeco-00785", m_aggregate, "2026-12-17", "Sand, gravel and crushed stone.",
+     "Three piles: sand, rounded gravel and angular crushed stone, with a few stones larger than life and a stack of test sieves.", "sand, gravel and crushed stone"),
+    ("aeco-00792", m_cement_board, "2026-12-17", "Cement board on studs, as a base for tile.",
+     "A cement core with a glass mesh in each face, screwed to studs, with joint tape and some tiles on it.", "cement board on studs"),
+    ("aeco-00794", m_roofing_membrane, "2026-12-17", "Two sheets of a single-ply roofing membrane and their seam.",
+     "A deck and insulation, a membrane sheet fixed with fasteners and plates along its edge, and the next sheet lapped over them and welded.", "two membrane sheets and their seam"),
+    ("aeco-00795", m_waterproofing_membrane, "2026-12-17", "A sheet waterproofing membrane on a foundation wall.",
+     "A foundation wall on its footing with primer, a fillet, two lapped membrane sheets, a drainage and protection board and a footing drain.", "a membrane on a foundation wall"),
+    ("aeco-00796", m_vapor_retarder, "2026-12-17", "A vapor retarder under a slab on grade.",
+     "Subgrade and a granular base, two lapped and taped sheets with a boot round a pipe, and the slab on top.", "a vapor retarder under a slab"),
+    ("aeco-00797", m_air_barrier_membrane, "2026-12-17", "A sheet air barrier on a framed wall with a window opening.",
+     "Sheathing on framing, a lower and an upper sheet lapped like shingles, seam tape, flashing tape at the opening and cap fasteners.", "an air barrier on a framed wall"),
+    ("aeco-00798", m_sealant, "2026-12-17", "A sealant joint between two panels.",
+     "Two panels with a 20 mm joint, primer on its faces, a backer rod and an hourglass-shaped sealant bead. Cut it to see the section.", "a sealant joint in section"),
+    ("aeco-00803", m_lockset, "2026-12-17", "A lever lockset in a door.",
+     "A lock body in the door with a latch bolt and faceplate, an outside lever with a key cylinder, an inside lever, and a strike plate.", "a lever lockset"),
+    ("aeco-00804", m_exit_device, "2026-12-17", "A touch-pad exit device on a door.",
+     "A housing across the door with a push pad, a linkage, a latch bolt and an end cap, and a strike on the frame.", "an exit device on a door"),
+    ("aeco-00806", m_ceramic_tile, "2026-12-17", "A ceramic tile, 300 mm square, on its bed.",
+     "A fired body with a glaze on its face and a pattern on its back, on an adhesive bed beside a second tile and a grout joint. Cut it to see the layers.", "a ceramic tile on its bed"),
+    ("aeco-00807", m_carpet_tile, "2026-12-17", "A carpet tile, in layers.",
+     "A backing with a glass fleece, a precoat, a primary backing and a loop pile, each layer cut back to show the one under it.", "a carpet tile in layers"),
+    ("aeco-00808", m_resilient_floor_tile, "2026-12-17", "A vinyl floor plank, in layers.",
+     "A backing, a core, a print layer and a wear layer, each cut back to show the one under it, on adhesive on a subfloor. The thicknesses are drawn larger than life.", "a vinyl plank in layers"),
+    ("aeco-00809", m_paint, "2026-12-17", "Paint in the can and on the wall.",
+     "A can of liquid paint and a roller, and a wall with primer, a first coat and a finish coat, each cut back to show the one under it.", "paint in the can and on the wall"),
+    ("aeco-00811", m_wash_basin, "2026-12-17", "A wall-hung wash basin.",
+     "A china bowl with an overflow, a faucet, a drain and a trap with its water seal, two supply pipes with stops, and a wall hanger. Cut it in half to see the trap.", "a wall-hung wash basin"),
+    ("aeco-00839", m_modular_unit, "2026-12-17", "A modular unit: one room, built in a factory.",
+     "A steel frame with corner fittings, a floor and a ceiling cassette, wall panels with a window, a partition, the fit-out and the service connections. Cut it to look in from above.", "a modular room unit"),
+    ("aeco-00841", m_mep_rack, "2026-12-17", "A prefabricated MEP rack for a corridor.",
+     "A steel frame on hanger rods carries a duct and conduits on its lower tier and pipes and a cable tray on its upper tier.", "a prefabricated rack of ducts and pipes"),
+    ("aeco-00842", m_bathroom_pod, "2026-12-17", "A bathroom pod.",
+     "A floor tray, wall panels, a ceiling and a door enclose a water closet, a wash basin and a shower; the service connections are on the outside. Cut it to look in from above.", "a bathroom pod"),
+    ("aeco-01024", m_escalator, "2026-12-17", "An escalator between two floors.",
+     "A truss between two landings carries steps on a chain, landing plates, glass balustrades with moving handrails, skirt panels and a drive machine at the top.", "an escalator between two floors"),
+    ("aeco-01025", m_moving_walk, "2026-12-17", "A level moving walk.",
+     "A truss carries pallets on a chain, landing plates, glass balustrades with moving handrails, skirt panels and a drive machine at one end.", "a level moving walk"),
 ]
 
 

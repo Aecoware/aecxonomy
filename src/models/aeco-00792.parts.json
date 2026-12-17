@@ -1,0 +1,118 @@
+{
+ "concept": "aeco-00792",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "body",
+   "reinforcement",
+   "fixing",
+   "joint",
+   "finish"
+  ],
+  "thickness_mm": [
+   "12.5"
+  ]
+ },
+ "parts": [
+  {
+   "id": "studs",
+   "label": "Studs",
+   "note": "The wall framing.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "note": "Portland cement with light aggregate. Unlike gypsum board it does not soften or rot when it gets wet.",
+   "concept": null,
+   "params": {
+    "role": "body",
+    "thickness_mm": "12.5"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "back-mesh",
+   "label": "Back mesh",
+   "note": "A net of glass fibre in the surface. It holds the brittle core together and lets the board be cut by scoring and snapping.",
+   "concept": null,
+   "params": {
+    "role": "reinforcement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.12
+   ]
+  },
+  {
+   "id": "face-mesh",
+   "label": "Face mesh",
+   "note": "A net of glass fibre in the surface. It holds the brittle core together and lets the board be cut by scoring and snapping.",
+   "concept": null,
+   "params": {
+    "role": "reinforcement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.12
+   ]
+  },
+  {
+   "id": "screws",
+   "label": "Screws",
+   "note": "Corrosion-resistant screws into the studs.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "id": "joint-tape",
+   "label": "Joint tape",
+   "note": "Alkali-resistant mesh tape bedded in mortar over the joint between two boards.",
+   "concept": null,
+   "params": {
+    "role": "joint"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "id": "tile",
+   "label": "Tile",
+   "note": "The board is a base for tile in showers and other wet places.",
+   "concept": "aeco-00806",
+   "params": {
+    "role": "finish"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ]
+}

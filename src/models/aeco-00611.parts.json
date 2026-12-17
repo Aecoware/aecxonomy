@@ -1,0 +1,128 @@
+{
+ "concept": "aeco-00611",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "drive",
+   "carrying",
+   "protection",
+   "operation",
+   "safety"
+  ]
+ },
+ "parts": [
+  {
+   "id": "lower-floor",
+   "label": "Lower floor",
+   "note": "The lower level.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "upper-floor",
+   "label": "Upper floor",
+   "note": "The upper landing, 1.2 m higher.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drive-tower",
+   "label": "Drive tower",
+   "note": "A column beside the deck with a screw or a hydraulic ram that raises it, and the guide rails.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "id": "deck",
+   "label": "Deck",
+   "note": "An open platform, large enough for a wheelchair and a companion. It has no car walls or roof.",
+   "concept": null,
+   "params": {
+    "role": "carrying"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "side-guards",
+   "label": "Side guards",
+   "note": "Panels about 1.1 m high on the open sides of the deck.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "gates",
+   "label": "Gates",
+   "note": "A gate at each landing. A gate stays locked unless the deck is level with it.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    -0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "controls",
+   "label": "Controls",
+   "note": "A button that must be held down all the way. Letting go stops the deck.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "safety-edge",
+   "label": "Safety edge",
+   "note": "A pressure-sensitive skirt under the deck. If it touches anything, the lift stops.",
+   "concept": null,
+   "params": {
+    "role": "safety"
+   },
+   "move": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  }
+ ]
+}

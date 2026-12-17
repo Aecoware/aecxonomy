@@ -1,0 +1,136 @@
+{
+ "concept": "aeco-00783",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "ingredient",
+   "product"
+  ],
+  "share_by_volume": [
+   "40 %",
+   "28 %",
+   "16 %",
+   "11 %",
+   "5 %"
+  ]
+ },
+ "parts": [
+  {
+   "id": "coarse-aggregate",
+   "label": "Coarse aggregate",
+   "note": "Gravel or crushed stone: about 40 parts in 100 by volume. It is the skeleton of the concrete, and the cheapest part.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "ingredient",
+    "share_by_volume": "40 %"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fine-aggregate",
+   "label": "Fine aggregate",
+   "note": "Sand: about 28 parts. It fills the spaces between the stones.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "ingredient",
+    "share_by_volume": "28 %"
+   },
+   "move": [
+    -0.3,
+    0.24,
+    0.0
+   ]
+  },
+  {
+   "id": "water",
+   "label": "Water",
+   "note": "About 16 parts. It reacts with the cement, and makes the mix soft enough to place. More water than needed makes weaker concrete.",
+   "concept": null,
+   "params": {
+    "role": "ingredient",
+    "share_by_volume": "16 %"
+   },
+   "move": [
+    -0.3,
+    0.40800000000000003,
+    0.0
+   ]
+  },
+  {
+   "id": "cement",
+   "label": "Cement",
+   "note": "About 11 parts. With the water it forms the paste that coats every grain and hardens into stone.",
+   "concept": null,
+   "params": {
+    "role": "ingredient",
+    "share_by_volume": "11 %"
+   },
+   "move": [
+    -0.3,
+    0.504,
+    0.0
+   ]
+  },
+  {
+   "id": "air",
+   "label": "Air",
+   "note": "About 5 parts, as tiny bubbles, put in on purpose where the concrete must stand frost.",
+   "concept": null,
+   "params": {
+    "role": "ingredient",
+    "share_by_volume": "5 %"
+   },
+   "move": [
+    -0.3,
+    0.5700000000000001,
+    0.0
+   ]
+  },
+  {
+   "id": "admixtures",
+   "label": "Admixtures",
+   "note": "Small doses of chemicals that change how the mix behaves: they make it flow more easily, or set later, or set sooner.",
+   "concept": null,
+   "params": {
+    "role": "ingredient"
+   },
+   "move": [
+    -0.3,
+    1.0,
+    0.4
+   ]
+  },
+  {
+   "id": "fresh-concrete",
+   "label": "Fresh concrete",
+   "note": "One cubic metre of the mix as the truck delivers it: grey, soft, and ready to be placed and compacted within about an hour and a half.",
+   "concept": null,
+   "params": {
+    "role": "product"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stones-in-the-mix",
+   "label": "Stones in the mix",
+   "note": "On a cut face one sees the stones, spread evenly through the paste.",
+   "concept": null,
+   "params": {
+    "role": "product"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.3
+   ]
+  }
+ ]
+}

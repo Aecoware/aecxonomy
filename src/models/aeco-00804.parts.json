@@ -1,0 +1,130 @@
+{
+ "concept": "aeco-00804",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "body",
+   "operation",
+   "mechanism",
+   "latching",
+   "trim",
+   "keeper",
+   "hold-open"
+  ]
+ },
+ "parts": [
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "A door on an exit route. It opens in the direction of escape.",
+   "concept": "aeco-00799",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "id": "housing",
+   "label": "Housing",
+   "note": "A rail across the door at waist height.",
+   "concept": null,
+   "params": {
+    "role": "body"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "push-pad",
+   "label": "Push pad",
+   "note": "The part that people push. The weight of a body leaning on it, without any knowledge of the lock and in the dark or in a crowd, is enough to open the door.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "id": "mechanism",
+   "label": "Linkage",
+   "note": "A bar inside the rail that carries the push along to the latch.",
+   "concept": null,
+   "params": {
+    "role": "mechanism"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "id": "latch",
+   "label": "Latch bolt",
+   "note": "A bolt at the lock edge of the door. It pulls back when the pad is pushed.",
+   "concept": null,
+   "params": {
+    "role": "latching"
+   },
+   "move": [
+    0.12,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "end-cap",
+   "label": "End cap",
+   "note": "The cover at the hinge end.",
+   "concept": null,
+   "params": {
+    "role": "trim"
+   },
+   "move": [
+    -0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strike",
+   "label": "Strike",
+   "note": "A stop on the frame that the latch catches behind.",
+   "concept": "aeco-00800",
+   "params": {
+    "role": "keeper"
+   },
+   "move": [
+    0.25,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "dogging",
+   "label": "Dogging key hole",
+   "note": "A small key that holds the latch back, so that the door swings free during the hours the building is open.",
+   "concept": null,
+   "params": {
+    "role": "hold-open"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.1
+   ]
+  }
+ ]
+}
