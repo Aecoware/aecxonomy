@@ -1,0 +1,116 @@
+{
+ "concept": "aeco-01022",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "seal",
+   "infill",
+   "clamp",
+   "trim"
+  ],
+  "side": [
+   "interior",
+   "left",
+   "right",
+   "exterior"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  0.6
+ ],
+ "parts": [
+  {
+   "id": "mullion",
+   "label": "Mullion",
+   "note": "A hollow aluminium box, 60 by 150 mm. It stands inside the building, behind the glass, and carries the wind load on the glass to the floors.",
+   "concept": null,
+   "params": {
+    "role": "frame",
+    "side": "interior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.25
+   ]
+  },
+  {
+   "id": "gaskets",
+   "label": "Gaskets",
+   "note": "Rubber strips on both sides of the glass. They seal it and let it move a little.",
+   "concept": null,
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "id": "glass-left",
+   "label": "Glass, left",
+   "note": "The edge of an insulating glass unit. It is clamped between the mullion and the pressure plate.",
+   "concept": "aeco-01023",
+   "params": {
+    "role": "infill",
+    "side": "left"
+   },
+   "move": [
+    -0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "glass-right",
+   "label": "Glass, right",
+   "note": "The edge of an insulating glass unit. It is clamped between the mullion and the pressure plate.",
+   "concept": "aeco-01023",
+   "params": {
+    "role": "infill",
+    "side": "right"
+   },
+   "move": [
+    0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pressure-plate",
+   "label": "Pressure plate",
+   "note": "A flat bar screwed to the mullion from outside. It clamps the glass on both sides.",
+   "concept": null,
+   "params": {
+    "role": "clamp",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "cover-cap",
+   "label": "Cover cap",
+   "note": "A cap that snaps over the pressure plate and hides the screws. It is what one sees from outside.",
+   "concept": null,
+   "params": {
+    "role": "trim",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "concept": "aeco-00784",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "main reinforcement",
+   "deformation",
+   "shear reinforcement"
+  ]
+ },
+ "parts": [
+  {
+   "id": "bars",
+   "label": "Longitudinal bars",
+   "note": "Four bars along the member. They take the tension that concrete cannot.",
+   "concept": null,
+   "params": {
+    "role": "main reinforcement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ribs",
+   "label": "Ribs",
+   "note": "Ridges rolled onto the bar. They grip the concrete, so that bar and concrete work as one.",
+   "concept": null,
+   "params": {
+    "role": "deformation"
+   },
+   "move": [
+    0.0,
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "id": "stirrups",
+   "label": "Stirrups",
+   "note": "Thinner bars bent into closed loops around the main bars. They hold the cage together and resist shear.",
+   "concept": null,
+   "params": {
+    "role": "shear reinforcement"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ]
+}

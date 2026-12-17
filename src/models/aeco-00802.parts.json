@@ -1,0 +1,81 @@
+{
+ "concept": "aeco-00802",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "pane",
+   "spacer",
+   "seal"
+  ],
+  "side": [
+   "exterior",
+   "interior"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  0.5
+ ],
+ "parts": [
+  {
+   "id": "outer-pane",
+   "label": "Outer pane",
+   "note": "A sheet of glass, 6 mm. A thin metal coating on its inner face lets light through and turns heat back.",
+   "concept": null,
+   "params": {
+    "role": "pane",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "id": "spacer",
+   "label": "Spacer",
+   "note": "A hollow bar all round the edge. It holds the panes 16 mm apart, and the drying agent inside it keeps the gap free of mist.",
+   "concept": null,
+   "params": {
+    "role": "spacer"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "edge-seal",
+   "label": "Edge seal",
+   "note": "Sealant around the spacer. It glues the unit together and keeps the gas in and the water out.",
+   "concept": "aeco-00798",
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "inner-pane",
+   "label": "Inner pane",
+   "note": "The second sheet of glass. The gap between the two is filled with argon, which carries heat less well than air.",
+   "concept": null,
+   "params": {
+    "role": "pane",
+    "side": "interior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.25
+   ]
+  }
+ ]
+}

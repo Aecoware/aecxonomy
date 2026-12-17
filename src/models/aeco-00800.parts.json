@@ -1,0 +1,110 @@
+{
+ "concept": "aeco-00800",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "jamb",
+   "head",
+   "hardware",
+   "anchor"
+  ],
+  "side": [
+   "hinge",
+   "strike"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.05
+ ],
+ "parts": [
+  {
+   "id": "hinge-jamb",
+   "label": "Hinge jamb",
+   "note": "The upright that the door hangs from. Steel plates inside it take the hinge screws.",
+   "concept": null,
+   "params": {
+    "role": "jamb",
+    "side": "hinge"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strike-jamb",
+   "label": "Strike jamb",
+   "note": "The upright that the latch closes into.",
+   "concept": null,
+   "params": {
+    "role": "jamb",
+    "side": "strike"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "head",
+   "label": "Head",
+   "note": "The piece across the top, with the same section as the jambs.",
+   "concept": null,
+   "params": {
+    "role": "head"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "hinges",
+   "label": "Hinges",
+   "note": "Three hinges, each with one leaf let into the jamb.",
+   "concept": "aeco-00739",
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "strike",
+   "label": "Strike plate",
+   "note": "A plate with a hole on the strike jamb. The latch bolt of the lock shoots into it.",
+   "concept": null,
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "wall-anchors",
+   "label": "Wall anchors",
+   "note": "Steel straps on the back of each jamb. They are built into the wall and hold the frame.",
+   "concept": null,
+   "params": {
+    "role": "anchor"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  }
+ ]
+}

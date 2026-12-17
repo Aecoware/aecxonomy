@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-01015",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "roof member",
+   "tie",
+   "ridge",
+   "bearing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "rafters",
+   "label": "Rafters",
+   "note": "Sloping timbers in pairs, at 600 mm centres. Each runs from the ridge down to the wall and carries the roof deck.",
+   "concept": null,
+   "params": {
+    "role": "roof member"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "ceiling-joists",
+   "label": "Ceiling joists",
+   "note": "A joist ties the feet of each pair of rafters together, so that they do not push the walls outwards.",
+   "concept": "aeco-01013",
+   "params": {
+    "role": "tie"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "ridge-board",
+   "label": "Ridge board",
+   "note": "A board along the top. The heads of the rafters meet against it.",
+   "concept": null,
+   "params": {
+    "role": "ridge"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wall-plates",
+   "label": "Wall plates",
+   "note": "A timber on top of each wall. The rafters and joists sit on it.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  }
+ ]
+}

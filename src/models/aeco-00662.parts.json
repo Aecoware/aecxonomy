@@ -1,0 +1,68 @@
+{
+ "concept": "aeco-00662",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "lining",
+   "fit-out"
+  ]
+ },
+ "parts": [
+  {
+   "id": "segments",
+   "label": "Segments",
+   "note": "Five precast concrete segments of one ring. A machine sets them one by one behind the tunnel boring machine.",
+   "concept": null,
+   "params": {
+    "role": "lining"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "key-segment",
+   "label": "Key segment",
+   "note": "The last, smaller piece. It is pushed in at the top and locks the ring.",
+   "concept": null,
+   "params": {
+    "role": "lining"
+   },
+   "move": [
+    -0.6,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "next-rings",
+   "label": "Next rings",
+   "note": "Two more rings. Each is turned against the one before, so that the joints do not line up.",
+   "concept": null,
+   "params": {
+    "role": "lining"
+   },
+   "move": [
+    0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "roadway",
+   "label": "Roadway slab",
+   "note": "A slab across the bottom of the tube. The road or the track is built on it.",
+   "concept": null,
+   "params": {
+    "role": "fit-out"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  }
+ ]
+}

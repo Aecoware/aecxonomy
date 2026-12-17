@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00799",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "core",
+   "reinforcement",
+   "face"
+  ],
+  "side": [
+   "front",
+   "back"
+  ]
+ },
+ "parts": [
+  {
+   "id": "stiles",
+   "label": "Stiles",
+   "note": "The two upright edges, of solid wood. The hinges are screwed into one and the lock is cut into the other.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rails",
+   "label": "Rails",
+   "note": "The top and bottom edges. The bottom one is deeper, so that the door can be trimmed to the floor.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "note": "The filling. A solid core of particleboard makes the door heavy, quiet and able to resist fire; a hollow door has a paper honeycomb here.",
+   "concept": null,
+   "params": {
+    "role": "core"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lock-block",
+   "label": "Lock block",
+   "note": "A block of solid wood where the lock goes.",
+   "concept": null,
+   "params": {
+    "role": "reinforcement"
+   },
+   "move": [
+    0.25,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "face-front",
+   "label": "Face, front",
+   "note": "A thin skin of veneer or laminate glued over the frame and the core. It is what one sees.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "front"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "face-back",
+   "label": "Face, back",
+   "note": "The same skin on the other side.",
+   "concept": null,
+   "params": {
+    "role": "face",
+    "side": "back"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  }
+ ]
+}

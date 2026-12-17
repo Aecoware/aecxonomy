@@ -1,0 +1,75 @@
+{
+ "concept": "aeco-00789",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "facing",
+   "core",
+   "edge"
+  ],
+  "side": [
+   "face",
+   "back"
+  ]
+ },
+ "parts": [
+  {
+   "id": "face-paper",
+   "label": "Face paper",
+   "note": "Smooth paper on the room side. It takes the paint, and it gives the board much of its strength.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "face"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Gypsum core",
+   "note": "Gypsum, a soft mineral with water bound in it. In a fire the water is driven off as steam, which slows the heat.",
+   "concept": null,
+   "params": {
+    "role": "core"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "back-paper",
+   "label": "Back paper",
+   "note": "Rougher paper on the side that faces the studs.",
+   "concept": null,
+   "params": {
+    "role": "facing",
+    "side": "back"
+   },
+   "move": [
+    0.0,
+    -0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "tapered-edge",
+   "label": "Tapered edges",
+   "note": "The long edges are a little thinner. Tape and filler go in the hollow where two boards meet, and the joint ends up flat.",
+   "concept": null,
+   "params": {
+    "role": "edge"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "concept": "aeco-00801",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "fixing",
+   "sash",
+   "hardware"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "The head and the two jambs. The sashes slide in them.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sill",
+   "label": "Sill",
+   "note": "The bottom of the frame. It slopes outwards, so that water runs off.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "nailing-fin",
+   "label": "Nailing fin",
+   "note": "A thin flange all round the frame. It is nailed to the wall sheathing, and the weather barrier is taped to it.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "upper-sash",
+   "label": "Upper sash",
+   "note": "The upper frame of glass. It sits in the outer track.",
+   "concept": null,
+   "params": {
+    "role": "sash"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "lower-sash",
+   "label": "Lower sash",
+   "note": "The lower frame of glass. It slides up in the inner track to open the window.",
+   "concept": null,
+   "params": {
+    "role": "sash"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "lock",
+   "label": "Sash lock",
+   "note": "A catch where the two sashes meet. It pulls them together and holds the window shut.",
+   "concept": null,
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.8
+   ]
+  }
+ ]
+}

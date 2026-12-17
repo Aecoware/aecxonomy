@@ -1,0 +1,83 @@
+{
+ "concept": "aeco-01023",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "infill",
+   "insulation",
+   "barrier"
+  ],
+  "kind": [
+   "vision",
+   "spandrel"
+  ],
+  "side": [
+   "exterior",
+   "interior"
+  ]
+ },
+ "parts": [
+  {
+   "id": "vision-glass",
+   "label": "Vision panel",
+   "note": "An insulating glass unit that people look through. It fills the frame at each storey.",
+   "concept": "aeco-00802",
+   "params": {
+    "role": "infill",
+    "kind": "vision"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "spandrel-glass",
+   "label": "Spandrel glass",
+   "note": "Opaque glass at the floor line. From outside it looks like the rest of the wall.",
+   "concept": null,
+   "params": {
+    "role": "infill",
+    "kind": "spandrel",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Insulation",
+   "note": "Mineral wool behind the spandrel glass.",
+   "concept": "aeco-00791",
+   "params": {
+    "role": "insulation",
+    "kind": "spandrel"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "back-pan",
+   "label": "Back pan",
+   "note": "A metal tray on the room side. It holds the insulation and stops room air from reaching the cold glass.",
+   "concept": null,
+   "params": {
+    "role": "barrier",
+    "kind": "spandrel",
+    "side": "interior"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    -0.3
+   ]
+  }
+ ]
+}

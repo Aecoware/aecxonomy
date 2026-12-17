@@ -1,0 +1,70 @@
+{
+ "concept": "aeco-01063",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "member",
+   "bearing",
+   "tip",
+   "connection"
+  ]
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "label": "Shaft",
+   "note": "A round steel tube, 90 mm across. A machine turns it, and it screws itself into the ground.",
+   "concept": null,
+   "params": {
+    "role": "member"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "helices",
+   "label": "Helix plates",
+   "note": "Steel plates shaped like one turn of a screw. They pull the pile into the ground, and afterwards they bear on the soil, for loads that push down or pull up.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tip",
+   "label": "Pilot point",
+   "note": "A point on the end. It keeps the pile on line as it starts.",
+   "concept": null,
+   "params": {
+    "role": "tip"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "bracket",
+   "label": "Pile cap plate",
+   "note": "A plate on the head of the pile. The foundation is cast over it or bolted to it.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  }
+ ]
+}

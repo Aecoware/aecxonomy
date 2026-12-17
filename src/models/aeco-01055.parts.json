@@ -1,0 +1,90 @@
+{
+ "concept": "aeco-01055",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "filler",
+   "seal",
+   "cover"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "slab-a",
+   "label": "Slab, one side",
+   "note": "The floor slab on one side of the joint.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "slab-b",
+   "label": "Slab, other side",
+   "note": "The slab on the other side. A gap of 40 mm lets the two move without touching.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "filler",
+   "label": "Joint filler",
+   "note": "A soft strip in the gap. It can be squeezed, and it backs the sealant.",
+   "concept": null,
+   "params": {
+    "role": "filler"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "sealant",
+   "label": "Sealant",
+   "note": "An elastic bead across the top of the gap. It stretches and squeezes as the gap changes, and keeps water and dirt out.",
+   "concept": "aeco-00798",
+   "params": {
+    "role": "seal"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "cover-plate",
+   "label": "Cover plate",
+   "note": "A metal plate over the joint, fixed on one side only, so that it slides on the other. People and wheels cross on it.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  }
+ ]
+}

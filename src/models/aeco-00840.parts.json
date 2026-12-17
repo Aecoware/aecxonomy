@@ -1,0 +1,90 @@
+{
+ "concept": "aeco-00840",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "infill",
+   "sheathing",
+   "opening",
+   "handling"
+  ],
+  "side": [
+   "exterior"
+  ]
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "Plates and studs nailed together on a table in the factory, with the opening for the window framed in.",
+   "concept": "aeco-00786",
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "insulation",
+   "label": "Insulation",
+   "note": "Fitted between the studs in the factory.",
+   "concept": "aeco-00732",
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "id": "sheathing",
+   "label": "Sheathing",
+   "note": "Panels nailed to the outside of the frame. They make the wall panel stiff enough to lift and to truck.",
+   "concept": "aeco-00790",
+   "params": {
+    "role": "sheathing",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "window",
+   "label": "Window",
+   "note": "Set and sealed in the factory, where it is dry and the work is easy to check.",
+   "concept": "aeco-00801",
+   "params": {
+    "role": "opening",
+    "side": "exterior"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "lifting-points",
+   "label": "Lifting points",
+   "note": "Two loops of strap at the top. The crane hooks on here to set the panel on site.",
+   "concept": null,
+   "params": {
+    "role": "handling"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}
