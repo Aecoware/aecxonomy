@@ -131,7 +131,7 @@ export async function open(fig) {
         p.lines[i].material.opacity = dim ? 0.12 : 1;
         p.lines[i].material.clippingPlanes = cutting;
       });
-      if (p.row) { p.row.classList.toggle('on', focus === id); p.row.classList.toggle('off', !p.shown); }
+      if (p.row) { p.row.classList.toggle('on', focus === id); p.row.classList.toggle('open', chosen === id); p.row.classList.toggle('off', !p.shown); }
       if (p.row && pointed === id && fromStage) p.row.scrollIntoView({ block: 'nearest' });
     }
     const d = focus && desc.parts.find(p => p.id === focus);
@@ -182,7 +182,7 @@ export async function open(fig) {
     dirty = true;
   });
   const lift = e => {
-    if (fingers.delete(e.pointerId) && e.type === 'pointerup' && moved < 6 && !fingers.size) { const id = partAt(e); chosen = id === chosen ? null : id; paint(); }
+    if (fingers.delete(e.pointerId) && e.type === 'pointerup' && moved < 6 && !fingers.size) { const id = partAt(e); chosen = id === chosen ? null : id; paint(); const row = chosen && parts.get(chosen).row; if (row) row.scrollIntoView({ block: 'nearest' }); }
   };
   on(canvas, 'pointerup', lift);
   on(canvas, 'pointercancel', lift);
@@ -227,7 +227,7 @@ export async function open(fig) {
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
       renderer.dispose();
       renderer.forceContextLoss();
-      for (const p of parts.values()) if (p.row) p.row.classList.remove('on', 'off');
+      for (const p of parts.values()) if (p.row) p.row.classList.remove('on', 'open', 'off');
       pull.value = 0; cutBox.checked = false; darkBox.checked = false;
       fig.classList.remove('open', 'dark');
       panel.hidden = true;
