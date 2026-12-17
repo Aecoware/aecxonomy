@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00838",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "surround",
+   "housing",
+   "release",
+   "actuation",
+   "trim",
+   "power",
+   "locking"
+  ]
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Door frame",
+   "note": "A piece of the jamb, cut out for the strike.",
+   "concept": "aeco-00800",
+   "params": {
+    "role": "surround"
+   },
+   "move": [
+    -0.06,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "strike-body",
+   "label": "Strike body",
+   "note": "A case let into the jamb, in place of a plain strike plate.",
+   "concept": null,
+   "params": {
+    "role": "housing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "keeper",
+   "label": "Keeper",
+   "note": "A hinged gate at the front of the strike. It holds the latch bolt of the door. When it is released it swings out of the way, and the door can be pushed open without turning the handle.",
+   "concept": null,
+   "params": {
+    "role": "release"
+   },
+   "move": [
+    0.04,
+    0.0,
+    0.04
+   ]
+  },
+  {
+   "id": "solenoid",
+   "label": "Solenoid",
+   "note": "An electromagnet. A signal from the access control system makes it pull back the pin that blocks the keeper.",
+   "concept": "aeco-00640",
+   "params": {
+    "role": "actuation"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "faceplate",
+   "label": "Faceplate",
+   "note": "The plate that shows on the edge of the jamb.",
+   "concept": null,
+   "params": {
+    "role": "trim"
+   },
+   "move": [
+    0.07,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wires",
+   "label": "Wires",
+   "note": "Two wires from the power supply and the door controller.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    -0.02,
+    -0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "latch-bolt",
+   "label": "Latch bolt",
+   "note": "The bolt of the lock in the door, shown where it sits when the door is shut.",
+   "concept": "aeco-00803",
+   "params": {
+    "role": "locking"
+   },
+   "move": [
+    0.12,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

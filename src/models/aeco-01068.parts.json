@@ -1,0 +1,126 @@
+{
+ "concept": "aeco-01068",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "operation",
+   "switching",
+   "trip",
+   "arc quenching",
+   "connection"
+  ],
+  "detects": [
+   "overload",
+   "short circuit"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "case",
+   "label": "Case",
+   "note": "A moulded plastic case.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "handle",
+   "label": "Handle",
+   "note": "The switch. Up is on and down is off. After a trip it rests in the middle, and a person resets it by hand.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "id": "contacts",
+   "label": "Contacts",
+   "note": "A fixed and a moving piece of metal. Touching, they pass the current; pulled apart, they break the circuit.",
+   "concept": null,
+   "params": {
+    "role": "switching"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bimetal",
+   "label": "Bimetal strip",
+   "note": "A strip of two metals. A current that stays a little too high warms it until it bends and trips the latch.",
+   "concept": null,
+   "params": {
+    "role": "trip",
+    "detects": "overload"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "coil",
+   "label": "Magnetic coil",
+   "note": "A coil of thick wire. The sudden rush of a short circuit makes it a strong magnet, which trips the latch at once.",
+   "concept": null,
+   "params": {
+    "role": "trip",
+    "detects": "short circuit"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "arc-chute",
+   "label": "Arc chute",
+   "note": "A stack of small steel plates. When the contacts part, a spark jumps between them; the plates split it up and cool it until it goes out.",
+   "concept": null,
+   "params": {
+    "role": "arc quenching"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "terminals",
+   "label": "Terminals",
+   "note": "A clip at one end grips the bus bar of the panel. A screw at the other end holds the wire of the circuit.",
+   "concept": null,
+   "params": {
+    "role": "connection"
+   },
+   "move": [
+    0.0,
+    0.02,
+    0.0
+   ]
+  }
+ ]
+}

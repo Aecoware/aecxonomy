@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-00815",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "heat exchange",
+   "drive",
+   "control"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base frame",
+   "note": "Steel rails that carry the machine, on vibration pads.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "evaporator",
+   "label": "Evaporator",
+   "note": "A shell full of tubes. The building's water runs through the tubes and is chilled by cold refrigerant boiling around them.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "condenser",
+   "label": "Condenser",
+   "note": "A second shell of tubes. Here the refrigerant gives up the heat it took, to water that goes to the cooling tower.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.6
+   ]
+  },
+  {
+   "id": "compressor",
+   "label": "Compressor",
+   "note": "It draws refrigerant gas from the evaporator and squeezes it, which makes it hot, and sends it to the condenser. It uses most of the electricity.",
+   "concept": null,
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "control-panel",
+   "label": "Control panel",
+   "note": "The controller and the starter. It holds the leaving water at the set temperature.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    0.6,
+    0.0,
+    0.9
+   ]
+  }
+ ]
+}

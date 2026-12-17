@@ -1,0 +1,127 @@
+{
+ "concept": "aeco-00823",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "enclosure",
+   "conductor",
+   "protection",
+   "measurement"
+  ]
+ },
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base channel",
+   "note": "A steel sill bolted to the floor.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "main-section",
+   "label": "Main section",
+   "note": "The power from the utility transformer comes in here, through the main breaker, which can cut off the whole building.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "distribution-section-1",
+   "label": "Distribution section",
+   "note": "A column of feeder breakers. Each feeds a panelboard, a motor or another large load.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "distribution-section-2",
+   "label": "Distribution section",
+   "note": "A second column of feeder breakers.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Bus bars",
+   "note": "Thick copper bars along the top, one for each phase. They carry the current from the main section to every breaker.",
+   "concept": null,
+   "params": {
+    "role": "conductor"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "main-breaker",
+   "label": "Main breaker",
+   "note": "A large breaker that carries the whole load of the building.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "feeder-breakers",
+   "label": "Feeder breakers",
+   "note": "Smaller breakers, one for each outgoing feeder.",
+   "concept": "aeco-01068",
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "id": "meter",
+   "label": "Metering",
+   "note": "Meters that show voltage, current and energy.",
+   "concept": null,
+   "params": {
+    "role": "measurement"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.6
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "concept": "aeco-00827",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "housing",
+   "light source",
+   "optics",
+   "power",
+   "trim"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "housing",
+   "label": "Housing",
+   "note": "A steel pan, 600 by 600 mm, that lies in the ceiling grid.",
+   "concept": null,
+   "params": {
+    "role": "housing"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "led-boards",
+   "label": "LED boards",
+   "note": "Strips of light-emitting diodes on the inside of the pan. They are the light source.",
+   "concept": null,
+   "params": {
+    "role": "light source"
+   },
+   "move": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "id": "diffuser",
+   "label": "Diffuser",
+   "note": "A milky sheet across the opening. It spreads the light of the small bright LEDs into an even glow, so that it does not dazzle.",
+   "concept": null,
+   "params": {
+    "role": "optics"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "driver",
+   "label": "Driver",
+   "note": "A small power supply on the back. It turns the mains supply into the steady low-voltage current that LEDs need, and it dims them.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "The rim that shows in the ceiling.",
+   "concept": null,
+   "params": {
+    "role": "trim"
+   },
+   "move": [
+    0.0,
+    -0.15,
+    0.0
+   ]
+  }
+ ]
+}

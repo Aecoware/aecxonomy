@@ -1,0 +1,85 @@
+{
+ "concept": "aeco-01066",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "device",
+   "mounting",
+   "termination",
+   "cover"
+  ]
+ },
+ "parts": [
+  {
+   "id": "box",
+   "label": "Device box",
+   "note": "A box set in the wall. The cable or conduit of the circuit ends in it.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.12
+   ]
+  },
+  {
+   "id": "receptacle",
+   "label": "Receptacle",
+   "note": "The device itself, with two outlets. Each has two slots for the blades of a plug and a round hole for its ground pin.",
+   "concept": null,
+   "params": {
+    "role": "device"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "yoke",
+   "label": "Mounting strap",
+   "note": "A metal strap behind the face. It is screwed to the box and bonded to ground.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.04
+   ]
+  },
+  {
+   "id": "terminals",
+   "label": "Terminal screws",
+   "note": "Screws on the sides, where the hot, the neutral and the ground wire are fixed.",
+   "concept": "aeco-00828",
+   "params": {
+    "role": "termination"
+   },
+   "move": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "cover-plate",
+   "label": "Cover plate",
+   "note": "The plate on the wall around the outlets.",
+   "concept": null,
+   "params": {
+    "role": "cover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00831",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "mounting",
+   "enclosure",
+   "sensing",
+   "electronics",
+   "indicator"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "label": "Base",
+   "note": "A plate screwed to the ceiling. The wires of the alarm circuit end on it, and the head twists onto it.",
+   "concept": null,
+   "params": {
+    "role": "mounting"
+   },
+   "move": [
+    0.0,
+    0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "cover",
+   "label": "Cover",
+   "note": "The shell of the head, with slots all round that let the room air drift in.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "chamber",
+   "label": "Sensing chamber",
+   "note": "A small dark chamber. Smoke can get in but light cannot.",
+   "concept": null,
+   "params": {
+    "role": "sensing"
+   },
+   "move": [
+    0.0,
+    -0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "light-source",
+   "label": "Light source",
+   "note": "A small LED that shines across the chamber, past the sensor and not at it.",
+   "concept": null,
+   "params": {
+    "role": "sensing"
+   },
+   "move": [
+    0.0,
+    -0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "photo-sensor",
+   "label": "Photo sensor",
+   "note": "It sits to one side of the beam and normally sees nothing. Smoke in the chamber scatters light onto it, and that sets off the alarm.",
+   "concept": null,
+   "params": {
+    "role": "sensing"
+   },
+   "move": [
+    0.0,
+    -0.04,
+    0.0
+   ]
+  },
+  {
+   "id": "circuit-board",
+   "label": "Circuit board",
+   "note": "The electronics that read the sensor and signal the fire alarm control panel.",
+   "concept": "aeco-00832",
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.03,
+    0.0
+   ]
+  },
+  {
+   "id": "indicator",
+   "label": "Indicator light",
+   "note": "A light that blinks to show the detector is working and stays on when it is in alarm.",
+   "concept": null,
+   "params": {
+    "role": "indicator"
+   },
+   "move": [
+    0.0,
+    -0.03,
+    0.03
+   ]
+  }
+ ]
+}

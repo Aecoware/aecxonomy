@@ -1,0 +1,105 @@
+{
+ "concept": "aeco-00820",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "inlet",
+   "control",
+   "casing",
+   "heat exchange",
+   "outlet"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "inlet",
+   "label": "Inlet collar",
+   "note": "A round collar where the supply duct connects. A sensor in it measures how much air is flowing.",
+   "concept": null,
+   "params": {
+    "role": "inlet"
+   },
+   "move": [
+    -0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "damper",
+   "label": "Damper",
+   "note": "A round blade that turns in the collar. More open lets more air into the zone; that is how the box controls the temperature.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -0.4,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "actuator",
+   "label": "Actuator and controller",
+   "note": "A small motor that turns the damper, and the controller that tells it how far, from the room thermostat.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -0.4,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "casing",
+   "label": "Casing",
+   "note": "An insulated sheet-metal box. The lining quiets the air.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "reheat-coil",
+   "label": "Reheat coil",
+   "note": "A small hot-water coil at the outlet. It warms the air when the zone needs heat.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "outlet",
+   "label": "Outlet",
+   "note": "The duct to the room diffusers connects here.",
+   "concept": "aeco-00971",
+   "params": {
+    "role": "outlet"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
