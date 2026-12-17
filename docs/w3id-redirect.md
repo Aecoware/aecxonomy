@@ -29,7 +29,7 @@ RewriteRule ^(aeco-\d{5})$ https://aecoware.github.io/aecxonomy/c/$1.html [R=303
 ## Before and after the pull request
 
 1. Merge and publish the build that writes `site/c/`, and check that `https://aecoware.github.io/aecxonomy/c/aeco-01008.html`, `.ttl` and `.jsonld` answer with 200. Until they do, the new rules would send every concept IRI to a 404.
-2. Open the pull request on the w3id repository with the three rules. The rules are not tested against w3id's own Apache configuration; the w3id maintainers run a check on each pull request.
+2. Open the pull request on the w3id repository with the three rules. Done on 2026-12-17: https://github.com/perma-id/w3id.org/pull/7571, tested against a local Apache with w3id's own `tools/server` and clean under its checker.
 3. After the merge, check the three requests from the table above again, and a code that does not exist, such as `aeco-99999`, which should end in the site's 404 page.
 
 The models and examples of a concept (`src/models.ttl`, `src/examples/`) use IRIs under the same namespace, such as `https://w3id.org/aeco/model-01008` and `https://w3id.org/aeco/example-01008-1`. They do not match `aeco-\d{5}`, so they fall through to the rules for the whole taxonomy; they are described in `https://aecoware.github.io/aecxonomy/aeco-examples.ttl`. A rule for them can come later if anyone needs it.
