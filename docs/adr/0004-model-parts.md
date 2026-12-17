@@ -30,7 +30,7 @@ Blender's cuts can return nothing, or the uncut solid, with no error. Three rule
 
 `site/model-parts.js` draws a model of parts with three.js 0.170.0. It loads only when someone presses Open in 3D: the page loads three.js from jsDelivr through a script tag with an integrity hash, then imports the viewer, which imports the same address and so gets the checked copy. The file is about 170 KB compressed; a page without a model loads nothing.
 
-The list of parts is plain HTML in the page, written by the build, so the page says what the thing is made of with no script at all, and each part links to its concept page. The viewer joins the list and the drawing: point at a part or its row to highlight it, tick a row to show or hide it, a slider pulls the parts apart, and a checkbox cuts the model in half with a clipping plane, which costs nothing in the model file. The look is the house style: paper faces, ink lines, one accent for the part in hand. Its colours are six CSS variables on the figure, so the dark look is a second set of them, behind a checkbox; the page itself stays light.
+The parts are listed inside the viewer, in a panel beside the model, and not as a block of the page: a reader works with the model and its parts in one frame. The panel holds a slider that pulls the parts apart, a checkbox that cuts the model in half with a clipping plane (which costs nothing in the model file), and one row for each part with a tick that shows or hides it. Pointing at a part or at its row highlights it and opens its note and the link to its concept page. The build writes the panel into the page's HTML, hidden until the viewer opens, so a tool that reads the page still finds the parts and their concepts. The look is the house style: paper faces, ink lines, one accent for the part in hand. Its colours are six CSS variables on the figure, so the dark look is a second set of them, behind a checkbox; the page itself stays light.
 
 The still picture is a line drawing with the hidden lines removed, made by `make_models.py` from the same parts, pulled apart where that explains more.
 
@@ -41,6 +41,7 @@ The still picture is a line drawing with the hidden lines removed, made by `make
 - **Parts as concepts**, so that "exterior face" gets a code. Rejected by the founder: where a part sits in one assembly is a fact about the model, not a kind of thing.
 - **Parts as RDF**, one node per part in `src/models.ttl`. Rejected: the description is read by the viewer, as JSON, and the part of it that is linked data is one link, from a part to a concept.
 - **Let Blender write the GLB.** Rejected: two writers, larger files, and the parameters in two places.
+- **The list of parts as a section of the page**, under the viewer. Built first and rejected by the founder: for an assembly with many parts, turning parts on and off belongs in the viewer, beside the model.
 - **Keep `<model-viewer>` and add hotspots.** Rejected: it cannot hide a node, move one or clip.
 
 ## Consequences

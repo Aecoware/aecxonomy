@@ -42,7 +42,7 @@ An optional glTF file that shows a physical concept, listed in `src/models.ttl` 
 _Avoid_: Object, asset, BIM object
 
 **Part**:
-A named piece of a 3D model, such as the studs of a wall. It is one node in the model file and one row in the list on the concept page. A part is not a concept; it may point at the concept it is an instance of.
+A named piece of a 3D model, such as the studs of a wall. It is one node in the model file and one row in the viewer's list of parts. A part is not a concept; it may point at the concept it is an instance of.
 _Avoid_: Component, element, layer, sub-model
 
 **Part description**:

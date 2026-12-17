@@ -108,12 +108,18 @@ def test_the_parts_viewer_loads_on_request_and_shows_hides_pulls_and_cuts(page, 
     page.goto(f"/c/{code}.html")
     expect(page.locator("#model img")).to_be_visible()
     expect(page.locator(".partlist li")).to_have_count(len(desc["parts"]))
-    expect(page.locator(".tools3d")).to_be_hidden()
+    expect(page.locator(".panel3d")).to_be_hidden()   # the parts are listed inside the viewer, not on the page
     assert asked == []
     page.get_by_role("button", name="Open in 3D").click()
     canvas = page.locator("#model canvas")
     expect(canvas).to_be_visible(timeout=30000)
     expect(page.locator(".tools3d")).to_be_visible()
+    stage, panel = page.locator(".stage3d").bounding_box(), page.locator(".panel3d").bounding_box()
+    frame = page.locator(".viewer3d").bounding_box()
+    for box in (stage, panel):   # the model and the list of parts share one frame
+        assert frame["x"] <= box["x"] and box["x"] + box["width"] <= frame["x"] + frame["width"] + 1
+        assert frame["y"] <= box["y"] and box["y"] + box["height"] <= frame["y"] + frame["height"] + 1
+    expect(page.locator('.partlist li[data-part="studs"] p')).to_be_hidden()
     assert len([u for u in asked if "three@" in u]) == 1, "three.js is fetched once: the viewer gets the copy the page checked"
     assert any(u.endswith(f"{code}.glb") for u in asked) and any("model-parts.js" in u for u in asked)
 
@@ -135,6 +141,8 @@ def test_the_parts_viewer_loads_on_request_and_shows_hides_pulls_and_cuts(page, 
     row.locator("b").click()
     expect(row).to_have_class(re.compile(r"\bon\b"))
     expect(page.locator(".stage3d .pointed")).to_have_text("Studs")
+    expect(row.locator("p")).to_be_visible()   # the note and the link show for the part in hand
+    expect(row.get_by_role("link", name=taxonomy["aeco-00786"]["label"])).to_be_visible()
     row.locator("b").click()
     page.mouse.move(1, 1)   # a mouse that rests on the row still points at it
     expect(page.locator(".stage3d .pointed")).to_be_hidden()

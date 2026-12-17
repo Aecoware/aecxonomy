@@ -1,6 +1,6 @@
 /* The viewer for a 3D model made of parts, on a concept page. It loads only when someone presses Open in 3D: the page
    first loads three.js from jsDelivr, pinned and with an integrity hash, and then imports this file, which gets the
-   same copy. The part list is already in the page; this file draws the model beside it and joins the two:
+   same copy. The panel with the part list is already in the page, hidden; this file shows it beside the model and joins the two:
    point at a part or its row to highlight it, tick a row to show or hide the part, pull the parts apart, cut the
    model in half. The look is the house style: paper faces, ink lines, one accent. See docs/adr/0004-model-parts.md. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
@@ -34,7 +34,7 @@ function readGlb(buffer) {
 }
 
 export async function open(fig) {
-  const stage = fig.querySelector('.stage3d'), tools = fig.querySelector('.tools3d'), list = fig.querySelector('.partlist');
+  const stage = fig.querySelector('.stage3d'), panel = fig.querySelector('.panel3d'), tools = fig.querySelector('.tools3d'), list = fig.querySelector('.partlist');
   const desc = JSON.parse(fig.querySelector('script.partdata').textContent);
   const nodes = readGlb(await (await fetch(fig.dataset.src)).arrayBuffer());
   const still = [...stage.children];
@@ -132,6 +132,7 @@ export async function open(fig) {
         p.lines[i].material.clippingPlanes = cutting;
       });
       if (p.row) { p.row.classList.toggle('on', focus === id); p.row.classList.toggle('off', !p.shown); }
+      if (p.row && pointed === id && fromStage) p.row.scrollIntoView({ block: 'nearest' });
     }
     const d = focus && desc.parts.find(p => p.id === focus);
     label.hidden = !d;
@@ -162,11 +163,12 @@ export async function open(fig) {
     const hit = ray.intersectObjects(pickable.filter(m => parts.get(m.userData.part).shown), false).find(h => !cutting || plane.distanceToPoint(h.point) >= 0);
     return hit ? hit.object.userData.part : null;
   };
-  const point = id => { if (id !== pointed) { pointed = id; paint(); } };
+  let fromStage = false;
+  const point = (id, stage3d = false) => { if (id !== pointed) { pointed = id; fromStage = stage3d; paint(); } };
   on(canvas, 'pointerdown', e => { fingers.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; spread = 0; canvas.setPointerCapture(e.pointerId); });
   on(canvas, 'pointermove', e => {
     const was = fingers.get(e.pointerId);
-    if (!was) { if (e.pointerType === 'mouse') point(partAt(e)); return; }
+    if (!was) { if (e.pointerType === 'mouse') point(partAt(e), true); return; }
     fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size === 2) {
       const [a, b] = [...fingers.values()], now = Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -200,7 +202,6 @@ export async function open(fig) {
   for (const [id, p] of parts) {
     if (!p.row) continue;
     const tick = p.row.querySelector('input');
-    tick.hidden = false;
     tick.checked = true;
     on(tick, 'change', () => { p.shown = tick.checked; paint(); });
     on(p.row, 'pointerenter', e => { if (e.pointerType === 'mouse') point(id); });
@@ -213,7 +214,7 @@ export async function open(fig) {
   on(cutBox, 'change', paint);
   on(darkBox, 'change', () => { fig.classList.toggle('dark', darkBox.checked); paint(); });
   cutBox.closest('label').hidden = !plane;
-  tools.hidden = false;
+  panel.hidden = false;
   fig.classList.add('open');
   size();
   paint();
@@ -226,10 +227,10 @@ export async function open(fig) {
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
       renderer.dispose();
       renderer.forceContextLoss();
-      for (const p of parts.values()) if (p.row) { p.row.classList.remove('on', 'off'); p.row.querySelector('input').hidden = true; }
+      for (const p of parts.values()) if (p.row) p.row.classList.remove('on', 'off');
       pull.value = 0; cutBox.checked = false; darkBox.checked = false;
       fig.classList.remove('open', 'dark');
-      tools.hidden = true;
+      panel.hidden = true;
       stage.replaceChildren(...still);
     },
   };
