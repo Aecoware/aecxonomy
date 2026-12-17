@@ -1,0 +1,68 @@
+{
+ "concept": "aeco-01008",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "flange",
+   "web"
+  ],
+  "side": [
+   "top",
+   "middle",
+   "bottom"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "top-flange",
+   "label": "Top flange",
+   "note": "The upper plate. When a load bends the beam down, this flange is squeezed along its length.",
+   "concept": null,
+   "params": {
+    "role": "flange",
+    "side": "top"
+   },
+   "move": [
+    0.0,
+    0.22,
+    0.0
+   ]
+  },
+  {
+   "id": "web",
+   "label": "Web",
+   "note": "The thin upright plate between the flanges. It holds them apart and carries the shear.",
+   "concept": null,
+   "params": {
+    "role": "web",
+    "side": "middle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bottom-flange",
+   "label": "Bottom flange",
+   "note": "The lower plate. When a load bends the beam down, this flange is stretched along its length.",
+   "concept": null,
+   "params": {
+    "role": "flange",
+    "side": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.22,
+    0.0
+   ]
+  }
+ ]
+}

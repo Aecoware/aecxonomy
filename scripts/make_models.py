@@ -401,18 +401,32 @@ def cut(body, *cutters):
 
 
 # ---- The models ----
-def m_beam(s):
-    s.i_member("steel", (-1.5, 0, 0), (1.5, 0, 0), 0.40, 0.18, 0.011, 0.0075)
+def m_beam(m):
+    d, bf, tf, tw = 0.40, 0.18, 0.011, 0.0075
+    m.cut = (-1, 0, 0, 0.0)
+    m.poster_pull = 0.0
+    m.part("top-flange", "Top flange", "The upper plate. When a load bends the beam down, this flange is squeezed along its length.",
+           move=(0, 0.22, 0), role="flange", side="top").box("steel", -1.5, 1.5, d / 2 - tf, d / 2, -bf / 2, bf / 2)
+    m.part("web", "Web", "The thin upright plate between the flanges. It holds them apart and carries the shear.",
+           move=(0, 0, 0), role="web", side="middle").box("steel", -1.5, 1.5, -d / 2 + tf, d / 2 - tf, -tw / 2, tw / 2)
+    m.part("bottom-flange", "Bottom flange", "The lower plate. When a load bends the beam down, this flange is stretched along its length.",
+           move=(0, -0.22, 0), role="flange", side="bottom").box("steel", -1.5, 1.5, -d / 2, -d / 2 + tf, -bf / 2, bf / 2)
 
 
-def m_column(s):
-    s.box("concrete", -0.3, 0.3, 0, 0.04, -0.3, 0.3)
-    s.box("steel", -0.23, 0.23, 0.04, 0.07, -0.23, 0.23)
-    s.i_member("steel", (0, 0.07, 0), (0, 3.2, 0), 0.31, 0.31, 0.02, 0.013)
+def m_column(m):
+    m.cut = (0, -1, 0, 1.6)
+    m.part("shaft", "Shaft", "The wide-flange section that carries the load down. Its two flanges and its web keep it from buckling.",
+           move=(0, 0.9, 0), role="member").i_member("steel", (0, 0.07, 0), (0, 3.2, 0), 0.31, 0.31, 0.02, 0.013)
+    m.part("base-plate", "Base plate", "A thick steel plate welded to the foot of the shaft. It spreads the load over the concrete below.",
+           move=(0, 0.45, 0), role="bearing").box("steel", -0.23, 0.23, 0.04, 0.07, -0.23, 0.23)
+    rods = m.part("anchor-rods", "Anchor rods", "Four threaded rods cast into the footing, each with a nut on top. They hold the base plate down and in place.",
+                  concept="aeco-01070", move=(0, 0.75, 0), role="fastener")
     for x in (-0.17, 0.17):
         for z in (-0.17, 0.17):
-            s.cyl("steel", (x, 0.07, z), (x, 0.14, z), 0.012, n=8)
-            s.hex_prism("steel", (x, 0.07, z), 0.022, 0.02)
+            rods.cyl("steel", (x, 0.0, z), (x, 0.14, z), 0.012, n=8)
+            rods.hex_prism("steel", (x, 0.07, z), 0.022, 0.02)
+    m.part("grout-pad", "Grout pad", "A bed of grout between the plate and the footing. It fills the gap left for levelling the column.",
+           concept="aeco-01064", move=(0, 0, 0), role="bearing").box("concrete", -0.3, 0.3, 0, 0.04, -0.3, 0.3)
 
 
 def m_spread_footing(s):
@@ -734,39 +748,49 @@ def m_ahu(s):
     s.box("galvanized", 0.75, 1.4, 1.9, 2.3, -0.35, 0.35)
 
 
-def m_tower_crane(s):
-    s.box("concrete", -2.5, 2.5, 0, 0.6, -2.5, 2.5)
+def m_tower_crane(m):
+    m.part("foundation", "Foundation", "A block of concrete that holds the crane down. Its weight keeps the crane from tipping.",
+           role="support").box("concrete", -2.5, 2.5, 0, 0.6, -2.5, 2.5)
+    mast = m.part("mast", "Mast", "The lattice tower, made of sections bolted one on another. It gives the crane its height.", role="structure")
     legs = [(-0.8, -0.8), (0.8, -0.8), (0.8, 0.8), (-0.8, 0.8)]
     for x, z in legs:
-        s.bar("yellow", (x, 0.6, z), (x, 12, z), 0.12, 0.12)
+        mast.bar("yellow", (x, 0.6, z), (x, 12, z), 0.12, 0.12)
     for lvl in range(6):
         y0, y1 = 0.6 + 1.9 * lvl, 0.6 + 1.9 * (lvl + 1)
         for (x0, z0), (x1, z1) in zip(legs, legs[1:] + legs[:1]):
-            s.cyl("yellow", (x0, y1, z0), (x1, y1, z1), 0.04, n=6)
+            mast.cyl("yellow", (x0, y1, z0), (x1, y1, z1), 0.04, n=6)
             a, b = ((x0, y0, z0), (x1, y1, z1)) if lvl % 2 == 0 else ((x1, y0, z1), (x0, y1, z0))
-            s.cyl("yellow", a, b, 0.04, n=6)
-    s.box("yellow", -1.0, 1.0, 12, 12.8, -1.0, 1.0)
-    s.box("paint", 1.0, 2.2, 12.8, 14.6, -0.7, 0.7)
-    s.box("glass", 2.2, 2.22, 13.4, 14.5, -0.6, 0.6)
-    for z in (-0.6, 0.6):
-        s.bar("yellow", (0, 13.0, z), (20, 13.0, z), 0.1, 0.1)
-        s.bar("yellow", (-7, 13.0, z), (0, 13.0, z), 0.1, 0.1)
-    s.bar("yellow", (0, 14.2, 0), (20, 14.2, 0), 0.1, 0.1)
-    s.bar("yellow", (-7, 14.2, 0), (0, 14.2, 0), 0.1, 0.1)
-    for i in range(-3, 10):
-        x = 2.0 * i
+            mast.cyl("yellow", a, b, 0.04, n=6)
+    m.part("slewing-unit", "Slewing unit", "A ring gear and motors on top of the mast. Everything above it turns; the mast stays still.",
+           role="motion").box("yellow", -1.0, 1.0, 12, 12.8, -1.0, 1.0)
+    cab = m.part("cab", "Operator cab", "Where the operator sits, with a view of the hook and the site below.", role="control")
+    cab.box("paint", 1.0, 2.2, 12.8, 14.6, -0.7, 0.7)
+    cab.box("glass", 2.2, 2.22, 13.4, 14.5, -0.6, 0.6)
+    jib = m.part("jib", "Jib", "The long horizontal arm, a triangular truss. The trolley runs along its bottom chords.", role="structure")
+    counter = m.part("counter-jib", "Counter-jib", "The short arm behind the mast. It carries the counterweights and the hoist machinery.", role="structure")
+    for arm, x0, x1 in ((jib, 0, 20), (counter, -7, 0)):
         for z in (-0.6, 0.6):
-            s.cyl("yellow", (x, 13.0, z), (x + 1.0, 14.2, 0), 0.03, n=6)
-            s.cyl("yellow", (x + 1.0, 14.2, 0), (x + 2.0, 13.0, z), 0.03, n=6)
-        s.cyl("yellow", (x, 13.0, -0.6), (x, 13.0, 0.6), 0.03, n=6)
-    s.box("concrete", -6.8, -4.2, 12.1, 13.0, -0.8, 0.8)
+            arm.bar("yellow", (x0, 13.0, z), (x1, 13.0, z), 0.1, 0.1)
+        arm.bar("yellow", (x0, 14.2, 0), (x1, 14.2, 0), 0.1, 0.1)
+    for i in range(-3, 10):
+        x, arm = 2.0 * i, jib if i >= 0 else counter
+        for z in (-0.6, 0.6):
+            arm.cyl("yellow", (x, 13.0, z), (x + 1.0, 14.2, 0), 0.03, n=6)
+            arm.cyl("yellow", (x + 1.0, 14.2, 0), (x + 2.0, 13.0, z), 0.03, n=6)
+        arm.cyl("yellow", (x, 13.0, -0.6), (x, 13.0, 0.6), 0.03, n=6)
+    m.part("counterweights", "Counterweights", "Concrete blocks at the end of the counter-jib. They balance the jib and the load on the hook.",
+           role="balance").box("concrete", -6.8, -4.2, 12.1, 13.0, -0.8, 0.8)
+    top = m.part("tower-top", "Tower top", "The peak above the slewing unit. The pendants hang from it.", role="structure")
     for x, z in legs:
-        s.cyl("yellow", (x * 0.75, 12.8, z * 0.75), (0, 17.5, 0), 0.05, n=6)
-    s.cyl("dark", (0, 17.5, 0), (12, 14.3, 0), 0.025, n=6)
-    s.cyl("dark", (0, 17.5, 0), (-6.8, 14.3, 0), 0.025, n=6)
-    s.box("yellow", 11.6, 12.4, 12.6, 13.0, -0.7, 0.7)
-    s.cyl("dark", (12, 12.6, 0), (12, 8.6, 0), 0.02, n=6)
-    s.box("steel", 11.8, 12.2, 8.0, 8.6, -0.2, 0.2)
+        top.cyl("yellow", (x * 0.75, 12.8, z * 0.75), (0, 17.5, 0), 0.05, n=6)
+    pendants = m.part("pendants", "Pendants", "Tie bars from the tower top to the jib and to the counter-jib. They hold both arms up.", role="structure")
+    pendants.cyl("dark", (0, 17.5, 0), (12, 14.3, 0), 0.025, n=6)
+    pendants.cyl("dark", (0, 17.5, 0), (-6.8, 14.3, 0), 0.025, n=6)
+    m.part("trolley", "Trolley", "A carriage that travels along the jib. It moves the hook nearer to the mast or farther from it.",
+           role="motion").box("yellow", 11.6, 12.4, 12.6, 13.0, -0.7, 0.7)
+    hook = m.part("hook-block", "Hook block", "The hoist rope and the block with the hook, which hang from the trolley and lift the load.", role="lifting")
+    hook.cyl("dark", (12, 12.6, 0), (12, 8.6, 0), 0.02, n=6)
+    hook.box("steel", 11.8, 12.2, 8.0, 8.6, -0.2, 0.2)
 
 
 def m_scaffolding(s):
@@ -997,7 +1021,7 @@ def m_water_closet(m):
 MODELS = [
     # code, builder, created, caption, description, what the drawing shows
     ("aeco-01008", m_beam, "2026-12-16", "A generic steel wide-flange beam, 3 m long.",
-     "A steel I-beam with two flanges and a web, like a W16x36, made from three boxes. Turn it to see the section.", "a steel I-beam"),
+     "A steel I-beam with two flanges and a web, like a W16x36. Cut it in half to see the section.", "a steel I-beam"),
     ("aeco-01009", m_column, "2026-12-17", "A steel wide-flange column, 3.2 m tall, on its base plate.",
      "A W12 column welded to a base plate, with four anchor rods and nuts, standing on a grout pad over the footing.", "a steel column on a base plate"),
     ("aeco-01001", m_spread_footing, "2026-12-17", "A concrete spread footing, 1.8 m square, with its pedestal.",

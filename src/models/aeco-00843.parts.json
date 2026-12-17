@@ -1,0 +1,170 @@
+{
+ "concept": "aeco-00843",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "structure",
+   "motion",
+   "control",
+   "balance",
+   "lifting"
+  ]
+ },
+ "parts": [
+  {
+   "id": "foundation",
+   "label": "Foundation",
+   "note": "A block of concrete that holds the crane down. Its weight keeps the crane from tipping.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    -5.209478,
+    -6.768368,
+    0.0
+   ]
+  },
+  {
+   "id": "mast",
+   "label": "Mast",
+   "note": "The lattice tower, made of sections bolted one on another. It gives the crane its height.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    -5.209478,
+    -1.963437,
+    0.0
+   ]
+  },
+  {
+   "id": "slewing-unit",
+   "label": "Slewing unit",
+   "note": "A ring gear and motors on top of the mast. Everything above it turns; the mast stays still.",
+   "concept": null,
+   "params": {
+    "role": "motion"
+   },
+   "move": [
+    -5.209478,
+    2.911632,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Operator cab",
+   "note": "Where the operator sits, with a view of the hook and the site below.",
+   "concept": null,
+   "params": {
+    "role": "control"
+   },
+   "move": [
+    -3.921478,
+    3.951632,
+    0.0
+   ]
+  },
+  {
+   "id": "jib",
+   "label": "Jib",
+   "note": "The long horizontal arm, a triangular truss. The trolley runs along its bottom chords.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    2.788,
+    3.871632,
+    0.0
+   ]
+  },
+  {
+   "id": "counter-jib",
+   "label": "Counter-jib",
+   "note": "The short arm behind the mast. It carries the counterweights and the hoist machinery.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    -8.0,
+    3.871632,
+    0.0
+   ]
+  },
+  {
+   "id": "counterweights",
+   "label": "Counterweights",
+   "note": "Concrete blocks at the end of the counter-jib. They balance the jib and the load on the hook.",
+   "concept": null,
+   "params": {
+    "role": "balance"
+   },
+   "move": [
+    -9.609478,
+    3.031632,
+    0.0
+   ]
+  },
+  {
+   "id": "tower-top",
+   "label": "Tower top",
+   "note": "The peak above the slewing unit. The pendants hang from it.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    -5.209478,
+    5.111632,
+    0.0
+   ]
+  },
+  {
+   "id": "pendants",
+   "label": "Pendants",
+   "note": "Tie bars from the tower top to the jib and to the counter-jib. They hold both arms up.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    -3.130934,
+    5.711632,
+    0.0
+   ]
+  },
+  {
+   "id": "trolley",
+   "label": "Trolley",
+   "note": "A carriage that travels along the jib. It moves the hook nearer to the mast or farther from it.",
+   "concept": null,
+   "params": {
+    "role": "motion"
+   },
+   "move": [
+    4.390522,
+    3.231632,
+    0.0
+   ]
+  },
+  {
+   "id": "hook-block",
+   "label": "Hook block",
+   "note": "The hoist rope and the block with the hook, which hang from the trolley and lift the load.",
+   "concept": null,
+   "params": {
+    "role": "lifting"
+   },
+   "move": [
+    4.390522,
+    1.231632,
+    0.0
+   ]
+  }
+ ]
+}

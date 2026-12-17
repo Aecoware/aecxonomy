@@ -1,0 +1,75 @@
+{
+ "concept": "aeco-01009",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "member",
+   "bearing",
+   "fastener"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.6
+ ],
+ "parts": [
+  {
+   "id": "shaft",
+   "label": "Shaft",
+   "note": "The wide-flange section that carries the load down. Its two flanges and its web keep it from buckling.",
+   "concept": null,
+   "params": {
+    "role": "member"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "base-plate",
+   "label": "Base plate",
+   "note": "A thick steel plate welded to the foot of the shaft. It spreads the load over the concrete below.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "id": "anchor-rods",
+   "label": "Anchor rods",
+   "note": "Four threaded rods cast into the footing, each with a nut on top. They hold the base plate down and in place.",
+   "concept": "aeco-01070",
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.75,
+    0.0
+   ]
+  },
+  {
+   "id": "grout-pad",
+   "label": "Grout pad",
+   "note": "A bed of grout between the plate and the footing. It fills the gap left for levelling the column.",
+   "concept": "aeco-01064",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
