@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00862",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "electronics",
+   "sensing",
+   "indication",
+   "warning",
+   "wearing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "case",
+   "label": "Case",
+   "note": "A tough case with a rubber skin, small enough to wear on the chest, near the face.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.03
+   ]
+  },
+  {
+   "id": "circuit-board",
+   "label": "Circuit board and battery",
+   "note": "The electronics and a rechargeable battery.",
+   "concept": null,
+   "params": {
+    "role": "electronics"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sensors",
+   "label": "Sensors",
+   "note": "Four small cells: for oxygen, for flammable gas, for carbon monoxide and for hydrogen sulfide. Each gives a signal that grows with the amount of its gas in the air.",
+   "concept": null,
+   "params": {
+    "role": "sensing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.03
+   ]
+  },
+  {
+   "id": "front",
+   "label": "Front cover",
+   "note": "The cover, with openings over the sensors behind a filter that keeps water and dust out.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.07
+   ]
+  },
+  {
+   "id": "display",
+   "label": "Display",
+   "note": "It shows the reading of each gas.",
+   "concept": null,
+   "params": {
+    "role": "indication"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "id": "alarms",
+   "label": "Alarm lights and sounder",
+   "note": "When a reading passes a set level the monitor flashes, sounds and vibrates, so that the worker leaves.",
+   "concept": null,
+   "params": {
+    "role": "warning"
+   },
+   "move": [
+    0.0,
+    0.03,
+    0.0
+   ]
+  },
+  {
+   "id": "clip",
+   "label": "Clip",
+   "note": "A spring clip on the back.",
+   "concept": null,
+   "params": {
+    "role": "wearing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.06
+   ]
+  }
+ ]
+}

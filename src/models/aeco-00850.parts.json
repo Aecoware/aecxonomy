@@ -1,0 +1,114 @@
+{
+ "concept": "aeco-00850",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "compaction",
+   "chassis",
+   "steering",
+   "travel",
+   "operation",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "drum",
+   "label": "Drum",
+   "note": "A heavy smooth steel drum at the front. Weights inside it spin off centre and make it vibrate, which shakes the grains of the soil closer together.",
+   "concept": null,
+   "params": {
+    "role": "compaction"
+   },
+   "move": [
+    0.8,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "drum-frame",
+   "label": "Drum frame",
+   "note": "A yoke around the drum.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.8,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "articulation",
+   "label": "Articulation joint",
+   "note": "The hinge between the front and the back. The roller steers by bending here.",
+   "concept": null,
+   "params": {
+    "role": "steering"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "rear-frame",
+   "label": "Rear frame and engine",
+   "note": "The back half with the engine.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rear-wheels",
+   "label": "Rear wheels",
+   "note": "Two driven tires that push the drum along.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    -0.6,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "operator-station",
+   "label": "Operator station",
+   "note": "A seat under a roof that protects the driver if the machine rolls over.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "soil",
+   "label": "Soil layer",
+   "note": "A layer of fill, for scale. It is placed about 300 mm thick and rolled in several passes.",
+   "concept": "aeco-00785",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  }
+ ]
+}

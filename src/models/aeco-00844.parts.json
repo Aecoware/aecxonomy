@@ -1,0 +1,144 @@
+{
+ "concept": "aeco-00844",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chassis",
+   "travel",
+   "stability",
+   "slewing",
+   "operation",
+   "reach",
+   "hoisting",
+   "lifting"
+  ]
+ },
+ "parts": [
+  {
+   "id": "carrier",
+   "label": "Carrier",
+   "note": "The truck that the crane is built on. It drives on the road from one job to the next.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wheels",
+   "label": "Wheels",
+   "note": "Four axles. All of them steer, so that the long machine can turn on a tight site.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "id": "outriggers",
+   "label": "Outriggers",
+   "note": "Four beams that slide out sideways and press pads onto the ground. During a lift the crane stands on them and not on its tires; they are what keeps it from tipping.",
+   "concept": null,
+   "params": {
+    "role": "stability"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "superstructure",
+   "label": "Superstructure",
+   "note": "The upper part, on a slewing ring. It turns full circle with the boom.",
+   "concept": null,
+   "params": {
+    "role": "slewing"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Crane cab",
+   "note": "The operator sits here for the lift.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.8,
+    1.2
+   ]
+  },
+  {
+   "id": "counterweight",
+   "label": "Counterweight",
+   "note": "Slabs of steel at the back. Their weight balances the load on the hook.",
+   "concept": null,
+   "params": {
+    "role": "stability"
+   },
+   "move": [
+    -1.5,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "boom",
+   "label": "Telescopic boom",
+   "note": "A box boom in sections that slide out of one another. A hydraulic cylinder raises it. The longer and flatter the boom, the less it can lift.",
+   "concept": null,
+   "params": {
+    "role": "reach"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "rope",
+   "label": "Hoist rope",
+   "note": "A steel rope from the winch, over the boom head, down to the hook block.",
+   "concept": null,
+   "params": {
+    "role": "hoisting"
+   },
+   "move": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  },
+  {
+   "id": "hook-block",
+   "label": "Hook block",
+   "note": "A heavy block of pulleys with the hook. The load hangs from it.",
+   "concept": null,
+   "params": {
+    "role": "lifting"
+   },
+   "move": [
+    0.6,
+    1.0,
+    0.0
+   ]
+  }
+ ]
+}

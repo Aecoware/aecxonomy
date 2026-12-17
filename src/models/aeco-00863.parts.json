@@ -1,0 +1,115 @@
+{
+ "concept": "aeco-00863",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "levelling",
+   "horizontal angle",
+   "sighting and distance",
+   "operation",
+   "handling",
+   "target"
+  ]
+ },
+ "parts": [
+  {
+   "id": "tripod",
+   "label": "Tripod",
+   "note": "Three legs that can each be made longer or shorter. It holds the instrument steady over a point on the ground.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "tribrach",
+   "label": "Levelling base",
+   "note": "A base with three screws, turned until the instrument is exactly level.",
+   "concept": null,
+   "params": {
+    "role": "levelling"
+   },
+   "move": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "id": "alidade",
+   "label": "Body",
+   "note": "The body turns about a vertical axis. A fine scale inside measures the horizontal angle through which it has turned.",
+   "concept": null,
+   "params": {
+    "role": "horizontal angle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "telescope",
+   "label": "Telescope",
+   "note": "The telescope tilts about a horizontal axis, where a second scale measures the vertical angle. It also sends a beam of light to the target and times its return, which gives the distance.",
+   "concept": null,
+   "params": {
+    "role": "sighting and distance"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "display",
+   "label": "Display and keys",
+   "note": "A small computer. It turns the two angles and the distance into coordinates.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "handle",
+   "label": "Handle",
+   "note": "A carrying handle across the top.",
+   "concept": null,
+   "params": {
+    "role": "handling"
+   },
+   "move": [
+    0.0,
+    0.25,
+    0.0
+   ]
+  },
+  {
+   "id": "prism",
+   "label": "Prism on a pole",
+   "note": "The target: a glass reflector on a pole that a second person holds on the point to be measured. It sends the beam straight back.",
+   "concept": null,
+   "params": {
+    "role": "target"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.6
+   ]
+  }
+ ]
+}

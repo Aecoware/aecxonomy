@@ -2346,6 +2346,426 @@ def m_electrified_lock(m):
     latch.box("wood", 0.012, 0.09, -0.12, 0.12, -0.022, 0.022)
 
 
+# ---- Batch 3, group 3: construction machines and site equipment ----
+def wheels(part, xs, y, zs, r, w, mat="dark"):
+    """Wheels on axles along z: one at each x and each z."""
+    for x in xs:
+        for z in zs:
+            part.cyl(mat, (x, y, z - w / 2), (x, y, z + w / 2), r, n=20)
+
+
+def tracks(part, x0, x1, h, zs, w, mat="dark"):
+    """Crawler tracks along x, one at each z, resting on the ground."""
+    for z in zs:
+        part.box(mat, x0 + h / 2, x1 - h / 2, 0, h, z - w / 2, z + w / 2)
+        for x in (x0 + h / 2, x1 - h / 2):
+            part.cyl(mat, (x, h / 2, z - w / 2), (x, h / 2, z + w / 2), h / 2, n=16)
+
+
+def tripod(part, top, r, mat="yellow"):
+    """Three legs from a point down to the ground."""
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.5
+        part.cyl(mat, (top[0] + r * math.cos(a), 0, top[2] + r * math.sin(a)), (top[0] + 0.06 * math.cos(a), top[1], top[2] + 0.06 * math.sin(a)), 0.02, n=8)
+
+
+def m_mobile_crane(m):
+    m.part("carrier", "Carrier", "The truck that the crane is built on. It drives on the road from one job to the next.", move=(0, 0, 0), role="chassis").box("dark", -5.5, 5.0, 0.9, 1.6, -1.2, 1.2)
+    m.parts[-1].box("paint", 3.6, 5.2, 1.6, 2.6, -1.2, 1.2)
+    wheels(m.part("wheels", "Wheels", "Four axles. All of them steer, so that the long machine can turn on a tight site.", move=(0, -1.0, 0), role="travel"), (-4.2, -2.6, 1.4, 3.0), 0.6, (-1.1, 1.1), 0.6, 0.4)
+    out = m.part("outriggers", "Outriggers", "Four beams that slide out sideways and press pads onto the ground. During a lift the crane stands on them and not on its tires; they are what keeps it from tipping.", move=(0, 0, 0), role="stability")
+    for x in (-4.9, 0.2):
+        out.box("yellow", x - 0.15, x + 0.15, 1.0, 1.3, -3.4, 3.4)
+        for z in (-3.3, 3.3):
+            out.cyl("steel", (x, 0.08, z), (x, 1.0, z), 0.09, n=10)
+            out.box("steel", x - 0.35, x + 0.35, 0, 0.08, z - 0.35, z + 0.35)
+    sup = m.part("superstructure", "Superstructure", "The upper part, on a slewing ring. It turns full circle with the boom.", move=(0, 0.8, 0), role="slewing")
+    sup.cyl("steel", (-2.4, 1.6, 0), (-2.4, 1.8, 0), 1.0, n=24)
+    sup.box("yellow", -4.6, -1.2, 1.8, 2.5, -1.0, 1.0)
+    m.part("cab", "Crane cab", "The operator sits here for the lift.", move=(0, 0.8, 1.2), role="operation").box("glass", -2.2, -0.9, 1.8, 3.2, 0.3, 1.25)
+    m.part("counterweight", "Counterweight", "Slabs of steel at the back. Their weight balances the load on the hook.", move=(-1.5, 0.8, 0), role="stability").box("steel", -5.6, -4.6, 1.8, 3.0, -1.25, 1.25)
+    boom = m.part("boom", "Telescopic boom", "A box boom in sections that slide out of one another. A hydraulic cylinder raises it. The longer and flatter the boom, the less it can lift.", move=(0, 2.0, 0), role="reach")
+    d = (0.819, 0.574)
+    for a0, a1, w in ((0, 6.0, 0.8), (5.5, 10.5, 0.62), (10, 14.5, 0.46)):
+        boom.bar("yellow", (-3.6 + d[0] * a0, 2.9 + d[1] * a0, 0), (-3.6 + d[0] * a1, 2.9 + d[1] * a1, 0), w, w)
+    boom.cyl("chrome", (-1.6, 2.3, 0), (-0.2, 5.0, 0), 0.14, n=12)
+    tip = (-3.6 + d[0] * 14.5, 2.9 + d[1] * 14.5)
+    m.part("rope", "Hoist rope", "A steel rope from the winch, over the boom head, down to the hook block.", move=(0, 2.0, 0), role="hoisting").cyl("dark", (tip[0] + 0.2, tip[1], 0), (tip[0] + 0.2, 5.4, 0), 0.02, n=6)
+    hook = m.part("hook-block", "Hook block", "A heavy block of pulleys with the hook. The load hangs from it.", move=(0.6, 1.0, 0), role="lifting")
+    hook.box("yellow", tip[0] - 0.05, tip[0] + 0.45, 4.8, 5.4, -0.15, 0.15)
+    hook.tube("steel", [(tip[0] + 0.2, 4.8, 0), (tip[0] + 0.2, 4.55, 0), (tip[0] + 0.35, 4.4, 0), (tip[0] + 0.2, 4.28, 0), (tip[0] + 0.05, 4.4, 0)], 0.05, n=8)
+
+
+def lattice(part, x, z, w, y0, y1, mat="galvanized", step=1.5):
+    """A square lattice mast: four legs with rungs and diagonals on each face."""
+    c = [(x - w / 2, z - w / 2), (x + w / 2, z - w / 2), (x + w / 2, z + w / 2), (x - w / 2, z + w / 2)]
+    for cx, cz in c:
+        part.cyl(mat, (cx, y0, cz), (cx, y1, cz), 0.04, n=8)
+    k = int(round((y1 - y0) / step))
+    for i in range(k + 1):
+        y = y0 + (y1 - y0) * i / k
+        for j in range(4):
+            a, b = c[j], c[(j + 1) % 4]
+            part.cyl(mat, (a[0], y, a[1]), (b[0], y, b[1]), 0.02, n=6)
+            if i < k:
+                part.cyl(mat, (a[0], y, a[1]), (b[0], y + (y1 - y0) / k, b[1]), 0.02, n=6)
+
+
+def m_construction_hoist(m):
+    m.part("base", "Base enclosure", "A fenced base on a concrete pad, with a gate that stays locked while the car is away.", move=(0, -0.8, 0), role="support").box("concrete", -2.2, 1.2, 0, 0.2, -1.3, 1.3)
+    lattice(m.part("mast", "Mast", "A steel lattice tower built of sections bolted one on another. It grows as the building grows. A toothed rack runs up one side.", move=(0.8, 0, 0), role="guide"), 0.6, 0, 0.65, 0.2, 9.2)
+    m.parts[-1].box("steel", 0.22, 0.28, 0.2, 9.2, -0.04, 0.04)
+    m.part("car", "Car", "A steel cage for workers and materials, with a gate at each end.", move=(-1.0, 0, 0), role="carrying").solid(
+        "yellow", cut(solid_box(-1.9, 0.2, 3.0, 5.4, -0.75, 0.75), solid_box(-1.85, 0.15, 3.05, 5.35, -0.7, 0.7), solid_box(-3, -1, 3.05, 5.0, -0.6, 0.6), solid_box(-1.7, 0, 3.6, 5.0, -2, 2)))
+    drive = m.part("drive", "Drive unit", "Electric motors on the roof of the car turn pinions that climb the rack on the mast. A safety brake grips the rack if the car goes too fast.", concept="aeco-01067", move=(-1.0, 0.8, 0), role="drive")
+    drive.box("dark", -0.5, 0.15, 5.4, 6.0, -0.35, 0.35)
+    drive.cyl("steel", (0.15, 5.7, 0), (0.25, 5.7, 0), 0.12, n=14)
+    ties = m.part("wall-ties", "Wall ties", "Steel arms that fix the mast to the building every few floors.", move=(0.8, 0, 0.8), role="anchorage")
+    for y in (3.2, 7.7):
+        for x in (0.3, 0.9):
+            ties.cyl("steel", (x, y, 0.3), (0.6 + (x - 0.6) * 2.5, y, 1.9), 0.03, n=8)
+    fl = m.part("building", "Building floors", "The edges of two floors of the building, for scale. Each has a landing gate.", move=(0, 0, 1.5), role="context")
+    for y in (3.0, 7.5):
+        fl.box("concrete", -2.6, 1.6, y - 0.25, y, 1.9, 2.9)
+
+
+def m_telehandler(m):
+    m.part("chassis", "Chassis", "A low, heavy frame. Its weight at the back balances the load at the front.", move=(0, 0, 0), role="chassis").box("yellow", -2.3, 2.0, 0.6, 1.3, -0.6, 0.9)
+    wheels(m.part("wheels", "Wheels", "Four large wheels, all driven and all steered, for rough ground.", move=(0, -0.7, 0), role="travel"), (-1.5, 1.4), 0.65, (-1.0, 1.0), 0.65, 0.45)
+    m.part("cab", "Cab", "The cab sits to one side, so that the boom can lie low beside it.", move=(0, 0.5, -1.0), role="operation").box("glass", -0.9, 0.5, 1.3, 2.5, -1.1, -0.3)
+    m.part("engine", "Engine", "The engine is on the other side, under a cover.", move=(0, 0, 1.0), role="power").box("dark", -1.0, 1.0, 0.8, 1.6, 0.9, 1.2)
+    boom = m.part("boom", "Telescopic boom", "It pivots at the back of the machine and telescopes forwards and upwards, to place a load on an upper floor or over an obstacle.", move=(0, 1.5, 0), role="reach")
+    d = (0.906, 0.423)
+    boom.bar("yellow", (-2.2, 1.8, 0.3), (-2.2 + d[0] * 4.2, 1.8 + d[1] * 4.2, 0.3), 0.4, 0.4)
+    boom.bar("dark", (-2.2 + d[0] * 3.8, 1.8 + d[1] * 3.8, 0.3), (-2.2 + d[0] * 7.0, 1.8 + d[1] * 7.0, 0.3), 0.3, 0.3)
+    m.part("lift-cylinder", "Lift cylinder", "A hydraulic cylinder that raises the boom.", move=(0, 0.6, 0.6), role="hydraulics").cyl("chrome", (-0.6, 1.3, 0.3), (0.6, 2.9, 0.3), 0.08, n=10)
+    tx, ty = -2.2 + d[0] * 7.0, 1.8 + d[1] * 7.0
+    forks = m.part("carriage-and-forks", "Carriage and forks", "A frame at the boom head with two forks for pallets. It can be swapped for a bucket or a work platform.", move=(1.0, 0, 0), role="attachment")
+    forks.box("dark", tx, tx + 0.1, ty - 1.0, ty + 0.1, -0.3, 0.9)
+    for z in (0.0, 0.6):
+        forks.box("steel", tx + 0.1, tx + 1.3, ty - 1.0, ty - 0.94, z - 0.06, z + 0.06)
+    out = m.part("stabilizers", "Stabilizers", "Two legs at the front that are lowered for a high lift.", move=(0.8, -0.3, 0), role="stability")
+    for z in (-0.9, 1.2):
+        out.cyl("steel", (2.0, 1.0, z * 0.6), (2.4, 0.05, z), 0.06, n=8)
+        out.box("steel", 2.2, 2.6, 0, 0.05, z - 0.2, z + 0.2)
+
+
+def m_excavator(m):
+    tracks(m.part("tracks", "Tracks", "Two crawler tracks. They spread the weight over soft ground.", move=(0, -0.6, 0), role="travel"), -2.0, 2.0, 0.8, (-1.1, 1.1), 0.6)
+    m.part("undercarriage", "Undercarriage", "The frame between the tracks, with the slewing ring on top.", move=(0, -0.3, 0), role="chassis").box("dark", -1.4, 1.4, 0.3, 0.9, -0.8, 0.8)
+    m.parts[-1].cyl("steel", (0, 0.9, 0), (0, 1.05, 0), 0.8, n=24)
+    m.part("house", "House", "The upper body. It turns full circle on the undercarriage, and holds the engine and the hydraulic pumps.", move=(0, 0.5, 0), role="slewing").box("yellow", -2.1, 1.2, 1.05, 2.0, -1.2, 1.2)
+    m.part("cab", "Cab", "The operator works the boom, the stick and the bucket with two levers.", move=(0, 1.0, -0.8), role="operation").box("glass", -0.1, 1.2, 2.0, 3.0, -1.2, -0.3)
+    m.part("counterweight", "Counterweight", "A cast block at the back that balances the digging arm.", move=(-0.8, 0.5, 0), role="stability").box("steel", -2.6, -2.1, 1.05, 2.1, -1.2, 1.2)
+    boom = m.part("boom", "Boom", "The first, bent arm, hinged on the house.", move=(0.5, 1.2, 0), role="reach")
+    boom.bar("yellow", (1.0, 1.6, 0.3), (2.8, 4.2, 0.3), 0.5, 0.4)
+    boom.bar("yellow", (2.8, 4.2, 0.3), (5.2, 4.6, 0.3), 0.5, 0.4)
+    m.part("stick", "Stick", "The second arm, hinged at the end of the boom. Pulling it in is the digging stroke.", move=(1.5, 1.0, 0), role="reach").bar("yellow", (5.2, 4.8, 0.3), (5.9, 1.5, 0.3), 0.4, 0.35)
+    m.part("bucket", "Bucket", "A toothed scoop, hinged at the end of the stick.", move=(2.0, 0, 0), role="digging").extrude(
+        "dark", [(5.9, 1.6), (5.1, 1.5), (4.8, 0.9), (5.2, 0.4), (5.9, 0.5), (6.1, 1.0)], "z", -0.2, 0.8)
+    cyl = m.part("cylinders", "Hydraulic cylinders", "Oil under pressure pushes these rods out and in. They move the boom, the stick and the bucket.", move=(0.5, 0.5, 0.8), role="hydraulics")
+    for a, b in (((1.5, 1.4, 0.3), (2.4, 3.2, 0.3)), ((3.2, 4.8, 0.3), (5.3, 5.3, 0.3)), ((5.6, 4.4, 0.3), (6.2, 2.2, 0.3))):
+        cyl.cyl("chrome", a, b, 0.07, n=10)
+
+
+def m_loader(m):
+    m.part("rear-frame", "Rear frame", "The back half, with the engine and the cab.", move=(-0.6, 0, 0), role="chassis").box("yellow", -3.0, -0.2, 0.8, 2.0, -1.0, 1.0)
+    m.part("front-frame", "Front frame", "The front half, which carries the lift arms. The machine steers by bending at the joint between the two halves.", move=(0.4, 0, 0), role="chassis").box("yellow", 0.0, 1.6, 0.8, 1.6, -0.8, 0.8)
+    m.part("articulation", "Articulation joint", "A vertical hinge in the middle of the machine.", move=(0, 0.6, 0), role="steering").cyl("steel", (-0.1, 0.8, 0), (-0.1, 1.7, 0), 0.15, n=12)
+    wheels(m.part("wheels", "Wheels", "Four large wheels, all driven.", move=(0, -0.8, 0), role="travel"), (-1.8, 1.0), 0.8, (-1.15, 1.15), 0.8, 0.6)
+    m.part("cab", "Cab", "The cab sits high, so that the operator sees the bucket.", move=(0, 1.0, 0), role="operation").box("glass", -1.6, -0.3, 2.0, 3.3, -0.7, 0.7)
+    arms = m.part("lift-arms", "Lift arms", "Two arms hinged on the front frame. Cylinders raise them to lift the bucket over the side of a truck.", move=(0.6, 0.8, 0), role="lifting")
+    for z in (-0.65, 0.65):
+        arms.bar("yellow", (0.6, 1.9, z), (3.0, 0.7, z), 0.3, 0.12, up=(0, 0, 1))
+        arms.cyl("chrome", (0.5, 1.2, z), (1.8, 1.25, z), 0.06, n=8)
+    m.part("bucket", "Bucket", "A wide scoop that is pushed into a pile, tilted back, carried and tipped.", move=(1.4, 0, 0), role="loading").extrude(
+        "dark", [(2.9, 1.3), (2.9, 0.3), (3.3, 0.05), (4.2, 0.05), (4.2, 0.12), (3.4, 0.2), (3.1, 0.5), (3.1, 1.3)], "z", -1.3, 1.3)
+    m.part("counterweight", "Counterweight", "Weight at the very back, against the load in the bucket.", move=(-1.2, 0, 0), role="stability").box("steel", -3.4, -3.0, 0.8, 1.7, -1.0, 1.0)
+
+
+def m_bulldozer(m):
+    tracks(m.part("tracks", "Tracks", "Two long crawler tracks with deep cleats. They give the grip to push.", move=(0, 0, 0), role="travel"), -2.0, 1.8, 0.9, (-1.0, 1.0), 0.55)
+    m.part("body", "Body", "The frame with the engine at the front.", move=(0, 0.5, 0), role="chassis").box("yellow", -1.8, 1.9, 0.5, 1.9, -0.7, 0.7)
+    m.part("cab", "Cab", "The cab, with a strong frame over it in case the machine rolls over.", move=(0, 1.2, 0), role="operation").box("glass", -1.5, -0.2, 1.9, 3.0, -0.65, 0.65)
+    m.part("blade", "Blade", "A wide curved steel plate. The machine pushes soil ahead of it, and spreads and levels it. The curve makes the soil roll forwards.", move=(1.2, 0, 0), role="pushing").extrude(
+        "steel", [(2.7, 0.0), (2.85, 0.0), (2.75, 0.7), (2.95, 1.4), (2.8, 1.4), (2.6, 0.7)], "z", -1.7, 1.7)
+    arms = m.part("push-arms", "Push arms", "Two arms from the track frames to the blade. They carry the push.", move=(0.6, 0, 0), role="pushing")
+    for z in (-1.4, 1.4):
+        arms.bar("yellow", (0.2, 0.5, z), (2.6, 0.4, z), 0.2, 0.12, up=(0, 0, 1))
+    lift = m.part("lift-cylinders", "Lift cylinders", "Hydraulic cylinders that raise and lower the blade.", move=(0.6, 0.6, 0), role="hydraulics")
+    for z in (-0.5, 0.5):
+        lift.cyl("chrome", (1.7, 1.8, z), (2.65, 0.9, z), 0.06, n=8)
+    m.part("ripper", "Ripper", "A steel tooth at the back. It is lowered into hard ground and dragged, to break it up.", move=(-1.0, 0, 0), role="ripping").extrude(
+        "dark", [(-2.0, 1.2), (-2.6, 1.2), (-2.9, 0.0), (-2.7, 0.0), (-2.5, 0.8), (-2.0, 0.8)], "z", -0.15, 0.15)
+
+
+def m_compactor(m):
+    m.part("drum", "Drum", "A heavy smooth steel drum at the front. Weights inside it spin off centre and make it vibrate, which shakes the grains of the soil closer together.",
+           move=(0.8, 0, 0), role="compaction").cyl("steel", (1.6, 0.75, -1.05), (1.6, 0.75, 1.05), 0.75, n=32)
+    m.part("drum-frame", "Drum frame", "A yoke around the drum.", move=(0.8, 0.5, 0), role="chassis").solid("yellow", cut(solid_box(0.6, 2.6, 0.6, 0.9, -1.25, 1.25), solid_box(0.75, 2.45, 0, 2, -1.1, 1.1)))
+    m.part("articulation", "Articulation joint", "The hinge between the front and the back. The roller steers by bending here.", move=(0, 0.6, 0), role="steering").cyl("steel", (0.4, 0.5, 0), (0.4, 1.2, 0), 0.14, n=12)
+    m.part("rear-frame", "Rear frame and engine", "The back half with the engine.", move=(-0.6, 0, 0), role="chassis").box("yellow", -2.4, 0.2, 0.7, 1.6, -0.8, 0.8)
+    wheels(m.part("rear-wheels", "Rear wheels", "Two driven tires that push the drum along.", move=(-0.6, -0.5, 0), role="travel"), (-1.4,), 0.7, (-0.95, 0.95), 0.7, 0.5)
+    st = m.part("operator-station", "Operator station", "A seat under a roof that protects the driver if the machine rolls over.", move=(0, 1.0, 0), role="operation")
+    for x in (-1.2, -0.1):
+        for z in (-0.7, 0.7):
+            st.cyl("dark", (x, 1.6, z), (x, 3.0, z), 0.04, n=8)
+    st.box("dark", -1.3, 0.0, 3.0, 3.08, -0.8, 0.8)
+    st.box("dark", -1.0, -0.5, 1.6, 2.1, -0.25, 0.25)
+    m.part("soil", "Soil layer", "A layer of fill, for scale. It is placed about 300 mm thick and rolled in several passes.", concept="aeco-00785", move=(0, -0.5, 0), role="context").box("gravel", -3.0, 3.2, -0.3, 0, -1.6, 1.6)
+
+
+def m_aerial_work_platform(m):
+    m.part("chassis", "Chassis", "A heavy base with the batteries and the hydraulic pump. Its weight keeps the lift steady.", move=(0, -0.3, 0), role="chassis").box("yellow", -1.2, 1.2, 0.2, 0.7, -0.5, 0.5)
+    wheels(m.part("wheels", "Wheels", "Four small solid wheels, for a hard, level floor.", move=(0, -0.5, 0), role="travel"), (-0.9, 0.9), 0.2, (-0.58, 0.58), 0.2, 0.12)
+    sc = m.part("scissor-arms", "Scissor arms", "Pairs of crossed steel arms, pinned in the middle and at the ends. When the cylinder pushes them, they close up like scissors and the stack grows taller.", move=(0, 0, 0), role="lifting")
+    for i in range(4):
+        y0, y1 = 0.7 + 0.75 * i, 0.7 + 0.75 * (i + 1)
+        for z in (-0.42, 0.42):
+            sc.bar("steel", (-1.05, y0, z), (1.05, y1, z), 0.1, 0.05, up=(0, 0, 1))
+            sc.bar("steel", (1.05, y0, z + 0.06 * (1 if z < 0 else -1)), (-1.05, y1, z + 0.06 * (1 if z < 0 else -1)), 0.1, 0.05, up=(0, 0, 1))
+    m.part("lift-cylinder", "Lift cylinder", "A hydraulic cylinder between the arms.", move=(0, 0, 0.8), role="hydraulics").cyl("chrome", (-0.6, 0.8, 0), (0.3, 1.9, 0), 0.06, n=10)
+    m.part("platform", "Platform", "The deck that the workers stand on. An extension slides out at one end.", move=(0, 0.6, 0), role="work surface").box("steel", -1.25, 1.25, 3.7, 3.8, -0.55, 0.55)
+    rails = m.part("guardrails", "Guardrails", "A top rail, a mid rail and a toe board all round, with a gate.", concept="aeco-00861", move=(0, 1.2, 0), role="fall protection")
+    for y in (4.35, 4.9):
+        rails.solid("yellow", frame_ring(-1.25, 1.25, -0.55, 0.55, 0, 0.04, 0.04).rotate((90, 0, 0)).translate((0, y, 0)))
+    for x in (-1.23, 0, 1.23):
+        for z in (-0.53, 0.53):
+            rails.cyl("yellow", (x, 3.8, z), (x, 4.9, z), 0.02, n=6)
+    m.part("controls", "Platform controls", "A box with a joystick. The workers drive and lift from up here.", move=(0.5, 1.2, 0.3), role="operation").box("dark", 0.9, 1.2, 4.6, 4.85, 0.25, 0.5)
+
+
+def m_mast_climbing_work_platform(m):
+    m.part("base", "Base", "A chassis with outriggers on the ground.", move=(0, -0.8, 0), role="support").box("steel", -1.5, 1.5, 0, 0.3, -0.6, 1.0)
+    lattice(m.part("mast", "Mast", "A lattice tower with a toothed rack, tied to the building as it rises.", move=(0, 0, 0.8), role="guide"), 0, 0, 0.6, 0.3, 9.0)
+    m.part("drive", "Drive unit", "Motors with pinions that climb the rack and carry the deck up with them.", concept="aeco-01067", move=(0, 0.8, 0), role="drive").box("dark", -0.38, 0.38, 4.15, 5.2, -0.38, 0.38)
+    m.part("deck", "Deck", "A long working deck across the face of the building. It carries the crew and their materials, such as pallets of brick, at the height of the work.", move=(0, 0, -0.8), role="work surface").solid(
+        "steel", cut(solid_box(-5.0, 5.0, 4.0, 4.15, -1.2, 0.5), solid_box(-0.4, 0.4, 3, 5, -0.4, 0.4)))
+    rails = m.part("guardrails", "Guardrails", "Rails on the outer side and the ends. The side towards the wall is open, to work on the wall.", concept="aeco-00861", move=(0, 0.8, 0.6), role="fall protection")
+    for y in (4.7, 5.25):
+        rails.box("yellow", -5.0, 5.0, y - 0.03, y + 0.03, 0.45, 0.5)
+        for x in (-5.0, 4.95):
+            rails.box("yellow", x, x + 0.05, y - 0.03, y + 0.03, -1.2, 0.5)
+    for x in (-4.97, -2.5, 2.5, 4.97):
+        rails.cyl("yellow", (x, 4.15, 0.47), (x, 5.25, 0.47), 0.025, n=6)
+    ties = m.part("wall-ties", "Wall ties", "Arms that anchor the mast to the building.", move=(0, 0, -1.0), role="anchorage")
+    for y in (2.5, 7.5):
+        for x in (-0.3, 0.3):
+            ties.cyl("steel", (x, y, -0.3), (x * 3, y, -1.7), 0.03, n=8)
+    m.part("wall", "Building wall", "A piece of the wall being built, for scale.", move=(0, 0, -2.0), role="context").box("brick", -5.2, 5.2, 0, 8.0, -1.95, -1.7)
+
+
+def m_shoring_system(m):
+    m.part("slab", "Fresh slab", "The concrete that has just been placed. Until it is strong enough to carry itself, all its weight goes down through the shores.", concept="aeco-00783", move=(0, 1.2, 0), role="load").box("concrete", -1.6, 1.6, 3.0, 3.25, -1.3, 1.3)
+    m.part("form-panel", "Form panel", "Plywood sheets that the concrete is placed on.", move=(0, 0.9, 0), role="formwork").box("wood", -1.6, 1.6, 2.982, 3.0, -1.3, 1.3)
+    sec = m.part("joists", "Joists", "Small timber beams close together under the plywood.", move=(0, 0.6, 0), role="formwork")
+    for i in range(7):
+        x = -1.5 + 0.5 * i
+        sec.box("lumber", x - 0.04, x + 0.04, 2.82, 2.98, -1.3, 1.3)
+    pri = m.part("stringers", "Stringers", "Larger beams under the joists. They gather the load onto the heads of the posts.", move=(0, 0.3, 0), role="formwork")
+    for z in (-0.9, 0.9):
+        pri.box("lumber", -1.6, 1.6, 2.62, 2.82, z - 0.05, z + 0.05)
+    posts = m.part("posts", "Adjustable posts", "Steel props of two tubes, one sliding in the other. A pin sets the rough height and a threaded collar the exact height.", move=(0, 0, 0), role="support")
+    heads = m.part("heads", "Fork heads", "A U-shaped head on each post that holds the stringer.", move=(0, 0.15, 0), role="support")
+    plates = m.part("base-plates", "Base plates", "Plates that spread the load of each post on the floor below.", move=(0, -0.3, 0), role="support")
+    for x in (-1.2, 0, 1.2):
+        for z in (-0.9, 0.9):
+            posts.cyl("galvanized", (x, 0.01, z), (x, 1.6, z), 0.038, n=10)
+            posts.cyl("galvanized", (x, 1.5, z), (x, 2.6, z), 0.028, n=10)
+            posts.cyl("steel", (x, 1.56, z), (x, 1.66, z), 0.05, n=10)
+            heads.solid("steel", cut(solid_box(x - 0.08, x + 0.08, 2.6, 2.72, z - 0.07, z + 0.07), solid_box(x - 1, x + 1, 2.62, 3, z - 0.055, z + 0.055)))
+            plates.box("steel", x - 0.08, x + 0.08, 0, 0.01, z - 0.08, z + 0.08)
+    m.part("floor", "Floor below", "The slab that the shores stand on.", move=(0, -0.6, 0), role="context").box("concrete", -1.8, 1.8, -0.2, 0, -1.5, 1.5)
+
+
+def m_trench_box(m):
+    panels = m.part("side-panels", "Side panels", "Two thick steel walls. They do not hold the soil up; they shield the workers between them if it gives way.", move=(0, 0, 0), role="shield")
+    for z in (-0.6, 0.5):
+        panels.box("steel", -3.0, 3.0, 0, 2.4, z, z + 0.1)
+    sp = m.part("spreaders", "Spreaders", "Steel pipes that hold the two walls apart. Their length sets the width of the trench.", move=(0, 0.6, 0), role="bracing")
+    for x in (-2.7, 2.7):
+        for y in (0.9, 2.0):
+            sp.cyl("yellow", (x, y, -0.5), (x, y, 0.5), 0.08, n=12)
+    lugs = m.part("lifting-lugs", "Lifting lugs", "Eyes on top. An excavator lifts the box in, and drags it along as the trench moves on.", move=(0, 0.3, 0), role="handling")
+    for x in (-2.4, 2.4):
+        for z in (-0.6, 0.5):
+            lugs.box("yellow", x - 0.1, x + 0.1, 2.4, 2.6, z + 0.03, z + 0.07)
+    m.part("cutting-edge", "Cutting edge", "A sharpened lower edge, so that the box sinks as the soil is dug out from inside.", move=(0, -0.3, 0), role="shield").box("dark", -3.0, 3.0, -0.08, 0, -0.58, -0.54)
+    m.parts[-1].box("dark", -3.0, 3.0, -0.08, 0, 0.54, 0.58)
+    m.part("pipe", "Pipe being laid", "The pipe that the crew lays in the trench.", move=(0, 0, 0), role="context").cyl("concrete", (-3.4, 0.25, 0), (3.4, 0.25, 0), 0.22, n=20)
+    soil = m.part("soil", "Ground", "The ground on the far side of the trench and under it. The near side is left out, so that the box shows.", move=(0, 0, -0.6), role="context")
+    soil.box("gravel", -3.4, 3.4, -0.1, 2.2, -1.5, -0.65)
+    soil.box("gravel", -3.4, 3.4, -0.3, -0.1, -1.5, 1.5)
+
+
+def m_mobile_office_unit(m):
+    m.cut = (0, -1, 0, 2.0)
+    m.part("chassis", "Chassis", "A steel frame. The unit is brought on a truck and lifted off by its corners, or towed on its own wheels.", move=(0, -0.5, 0), role="structure").solid("steel", frame_ring(-3.0, 3.0, -1.2, 1.2, 0, 0.2, 0.12).rotate((90, 0, 0)).translate((0, 0.5, 0)))
+    piers = m.part("supports", "Supports", "Blocks under the frame that level the unit on the ground.", move=(0, -0.9, 0), role="support")
+    for x in (-2.7, 0, 2.7):
+        for z in (-1.0, 1.0):
+            piers.box("concrete", x - 0.2, x + 0.2, 0, 0.3, z - 0.2, z + 0.2)
+    m.part("floor", "Floor", "An insulated floor.", move=(0, 0, 0), role="enclosure").box("wood", -3.0, 3.0, 0.5, 0.6, -1.2, 1.2)
+    m.part("walls", "Walls", "Insulated panel walls with openings for a door and windows.", concept="aeco-00793", move=(0, 0, 0), role="enclosure").solid(
+        "panel", cut(solid_box(-3.0, 3.0, 0.6, 3.0, -1.2, 1.2), solid_box(-2.92, 2.92, 0.5, 3.1, -1.12, 1.12), solid_box(-2.4, -1.5, 0.6, 2.6, 1, 2), solid_box(-0.5, 0.9, 1.5, 2.5, 1, 2), solid_box(1.5, 2.5, 1.5, 2.5, 1, 2)))
+    m.part("roof", "Roof", "A roof with a slight fall.", move=(0, 0.8, 0), role="enclosure").box("galvanized", -3.1, 3.1, 3.0, 3.1, -1.3, 1.3)
+    m.part("door", "Door", "The entrance.", concept="aeco-00799", move=(0, 0, 0.8), role="opening").box("paint", -2.4, -1.5, 0.6, 2.6, 1.14, 1.18)
+    win = m.part("windows", "Windows", "Two windows on the long side.", concept="aeco-00801", move=(0, 0, 0.8), role="opening")
+    win.box("glass", -0.5, 0.9, 1.5, 2.5, 1.15, 1.17)
+    win.box("glass", 1.5, 2.5, 1.5, 2.5, 1.15, 1.17)
+    steps = m.part("steps", "Steps", "Steps up to the door.", move=(0, 0, 1.4), role="access")
+    for i in range(3):
+        steps.box("galvanized", -2.5, -1.4, 0.0, 0.6 - 0.2 * i, 1.2 + 0.3 * i, 1.5 + 0.3 * i)
+    fur = m.part("furniture", "Desks", "Desks for the site team. Take off the roof or cut the model to see them.", move=(0, 0, 0), role="fit-out")
+    fur.box("wood", 1.2, 2.8, 1.3, 1.34, -1.1, -0.4)
+    fur.box("wood", -1.0, 0.6, 1.3, 1.34, -1.1, -0.4)
+    m.part("hvac", "Wall air conditioner", "A unit on the end wall that heats and cools.", move=(0.8, 0, 0), role="services").box("dark", 3.0, 3.3, 1.6, 2.4, -0.4, 0.4)
+
+
+def m_ppe(m):
+    hat = m.part("hard-hat", "Hard hat", "A rigid shell on a webbing cradle. The gap between shell and head takes up the blow of a falling object.", move=(-0.3, 0.15, 0), role="head protection", protects="head")
+    hat.solid("yellow", cut(solid_loft([ellipse((-0.3, y, 0), a, b, n=28) for y, a, b in ((0.0, 0.125, 0.105), (0.05, 0.122, 0.102), (0.1, 0.1, 0.085), (0.13, 0.06, 0.05), (0.14, 0.02, 0.016))]),
+                            solid_loft([ellipse((-0.3, y, 0), a, b, n=28) for y, a, b in ((-0.01, 0.121, 0.101), (0.05, 0.118, 0.098), (0.1, 0.095, 0.08), (0.132, 0.03, 0.025))])))
+    hat.solid("yellow", cut(solid_loft([ellipse((-0.29, y, 0), a, b, n=28) for y, a, b in ((0.0, 0.16, 0.125), (0.006, 0.16, 0.125))]), solid_loft([ellipse((-0.3, y, 0), a, b, n=28) for y, a, b in ((-0.01, 0.12, 0.1), (0.02, 0.12, 0.1))])))
+    gl = m.part("safety-glasses", "Safety glasses", "Impact-resistant lenses with side shields, against flying chips and dust.", move=(0.0, 0.1, 0.25), role="eye protection", protects="eyes")
+    for x in (-0.035, 0.035):
+        gl.box("glass", x - 0.03, x + 0.03, 0.0, 0.04, 0.3, 0.303)
+    gl.box("dark", -0.07, 0.07, 0.04, 0.046, 0.298, 0.305)
+    for x in (-0.07, 0.07):
+        gl.box("dark", x - 0.002, x + 0.002, 0.03, 0.04, 0.18, 0.3)
+    vest = m.part("high-visibility-vest", "High-visibility vest", "A bright vest with reflective bands, so that drivers and machine operators see the worker by day and by night.", move=(0.1, 0, 0), role="visibility", protects="whole body")
+    vest.solid("yellow", cut(solid_box(-0.05, 0.45, 0, 0.012, -0.3, 0.3), solid(lambda s: s.cyl(None, (0.45, -1, 0), (0.45, 1, 0), 0.09, n=16)),
+                             solid(lambda s: s.cyl(None, (0.36, -1, -0.3), (0.36, 1, -0.3), 0.1, n=16)), solid(lambda s: s.cyl(None, (0.36, -1, 0.3), (0.36, 1, 0.3), 0.1, n=16))))
+    for x in (0.03, 0.13):
+        vest.box("chrome", x, x + 0.05, 0.012, 0.014, -0.3, 0.3)
+    gloves = m.part("gloves", "Gloves", "Gloves chosen for the task: against cuts, abrasion, chemicals or heat.", move=(0.0, 0, -0.3), role="hand protection", protects="hands")
+    for z in (-0.52, -0.4):
+        gloves.box("lumber", -0.3, -0.05, 0.0, 0.02, z - 0.045, z + 0.045)
+        gloves.box("lumber", -0.2, -0.15, 0.0, 0.02, z + 0.045, z + 0.065)
+    boots = m.part("safety-boots", "Safety boots", "Boots with a steel or composite toe cap and a sole that a nail cannot go through.", move=(0.3, 0.1, 0.4), role="foot protection", protects="feet")
+    for z in (0.45, 0.58):
+        boots.extrude("dark", [(0.15, 0), (0.43, 0), (0.44, 0.05), (0.4, 0.09), (0.28, 0.1), (0.25, 0.2), (0.15, 0.2)], "z", z - 0.045, z + 0.045)
+
+
+def m_fall_arrest(m):
+    m.part("beam", "Structure", "A steel beam overhead, strong enough to take the shock of a fall.", concept="aeco-01008", move=(0, 0.3, 0), role="context").box("steel", -0.8, 0.8, 2.6, 2.8, -0.1, 0.1)
+    anchor = m.part("anchor", "Anchor", "A strap round the beam with a ring. It is the fixed point of the system, placed above the worker so that a fall is short.", move=(0, 0.15, 0), role="anchorage")
+    anchor.solid("yellow", cut(solid_box(-0.03, 0.03, 2.57, 2.83, -0.13, 0.13), solid_box(-1, 1, 2.585, 2.815, -0.115, 0.115)))
+    anchor.tube("chrome", [(0.03 * math.cos(math.pi / 6 * i), 2.53 + 0.04 * math.sin(math.pi / 6 * i), 0) for i in range(13)], 0.006, n=6)
+    m.part("connector", "Connectors", "Self-locking hooks at both ends of the lanyard.", move=(0.2, 0, 0), role="connection").box("chrome", -0.015, 0.015, 2.38, 2.5, -0.008, 0.008)
+    m.parts[-1].box("chrome", -0.015, 0.015, 1.5, 1.62, -0.008, 0.008)
+    m.part("energy-absorber", "Energy absorber", "A pack of webbing stitched in folds. In a fall the stitches tear one after another; that slows the worker gently and keeps the force on the body low.",
+           move=(0.3, 0, 0), role="shock absorption").box("yellow", -0.03, 0.03, 2.18, 2.38, -0.02, 0.02)
+    m.part("lanyard", "Lanyard", "A strap or rope, at most about 2 m long, from the anchor to the harness.", move=(0.2, 0, 0), role="connection").box("dark", -0.012, 0.012, 1.62, 2.18, -0.003, 0.003)
+    m.part("d-ring", "Back D-ring", "A ring between the shoulder blades. The lanyard hooks on here, so that after a fall the worker hangs upright.", move=(0, 0, -0.2), role="attachment").tube(
+        "chrome", [(0.035 * math.cos(math.pi / 6 * i), 1.47 + 0.035 * math.sin(math.pi / 6 * i), -0.02) for i in range(13)], 0.006, n=6)
+    h = m.part("harness", "Full body harness", "Straps over the shoulders, across the chest and round the thighs. They spread the force of the stop over the strong parts of the body.", move=(0, -0.2, 0), role="body support")
+    for s in (-1, 1):
+        h.tube("dark", [(s * 0.02, 1.45, -0.02), (s * 0.12, 1.5, 0.02), (s * 0.14, 1.42, 0.14), (s * 0.12, 1.2, 0.2), (s * 0.13, 0.95, 0.2), (s * 0.12, 0.85, 0.1)], 0.012, n=6)
+        h.tube("dark", [(s * 0.02, 1.45, -0.02), (s * 0.12, 1.2, -0.03), (s * 0.14, 0.95, -0.02), (s * 0.12, 0.85, 0.1)], 0.012, n=6)
+        h.tube("dark", [(s * 0.12 + 0.07 * math.cos(math.pi / 6 * i), 0.78, 0.09 + 0.09 * math.sin(math.pi / 6 * i)) for i in range(13)], 0.012, n=6)
+    h.tube("dark", [(-0.13, 1.25, 0.2), (0.13, 1.25, 0.2)], 0.012, n=6)
+    h.tube("dark", [(0.15 * math.cos(math.pi / 8 * i), 0.95, 0.09 + 0.12 * math.sin(math.pi / 8 * i)) for i in range(17)], 0.012, n=6)
+
+
+def m_edge_protection(m):
+    m.part("slab", "Slab edge", "The open edge of a floor.", concept="aeco-01012", move=(0, -0.3, 0), role="context").box("concrete", -2.5, 2.5, -0.25, 0, -1.5, 0.3)
+    clamps = m.part("clamps", "Slab clamps", "Clamps that grip the edge of the slab. They hold the posts without drilling into the concrete.", move=(0, 0, 0.4), role="fixing")
+    posts = m.part("posts", "Posts", "Steel posts at set distances, each in a clamp.", move=(0, 0.3, 0), role="support")
+    for x in (-2.0, 0, 2.0):
+        clamps.solid("yellow", cut(solid_box(x - 0.05, x + 0.05, -0.33, 0.08, -0.1, 0.38), solid_box(x - 1, x + 1, -0.25, 0, -1, 0.3)))
+        posts.cyl("galvanized", (x, 0.08, 0.2), (x, 1.2, 0.2), 0.024, n=10)
+    m.part("top-rail", "Top rail", "A rail about 1.1 m above the floor. It must stop a person who leans or stumbles against it.", move=(0, 0.6, 0), role="barrier").box("yellow", -2.4, 2.4, 1.05, 1.15, 0.16, 0.19)
+    m.part("mid-rail", "Mid rail", "A second rail halfway up, so that nobody slides under the top one.", move=(0, 0.4, 0.2), role="barrier").box("yellow", -2.4, 2.4, 0.52, 0.62, 0.16, 0.19)
+    m.part("toe-board", "Toe board", "A board on edge along the floor. It keeps tools and debris from being kicked over the edge onto people below.", move=(0, 0.1, 0.4), role="barrier").box("lumber", -2.4, 2.4, 0.0, 0.15, 0.15, 0.18)
+
+
+def m_gas_monitor(m):
+    m.part("case", "Case", "A tough case with a rubber skin, small enough to wear on the chest, near the face.", move=(0, 0, -0.03), role="enclosure").solid(
+        "yellow", cut(solid_box(-0.035, 0.035, 0, 0.12, 0, 0.035), solid_box(-0.031, 0.031, 0.004, 0.116, 0.004, 0.1)))
+    m.part("circuit-board", "Circuit board and battery", "The electronics and a rechargeable battery.", move=(0, 0, 0), role="electronics").box("galvanized", -0.03, 0.03, 0.006, 0.114, 0.006, 0.018)
+    sens = m.part("sensors", "Sensors", "Four small cells: for oxygen, for flammable gas, for carbon monoxide and for hydrogen sulfide. Each gives a signal that grows with the amount of its gas in the air.", move=(0, 0, 0.03), role="sensing")
+    for x, y in ((-0.016, 0.02), (0.016, 0.02), (-0.016, 0.047), (0.016, 0.047)):
+        sens.cyl("chrome", (x, y, 0.018), (x, y, 0.033), 0.011, n=14)
+    m.part("front", "Front cover", "The cover, with openings over the sensors behind a filter that keeps water and dust out.", move=(0, 0, 0.07), role="enclosure").solid(
+        "dark", cut(solid_box(-0.035, 0.035, 0, 0.12, 0.035, 0.04), solid_box(-0.025, 0.025, 0.068, 0.1, 0, 1),
+                    *[solid(lambda s: s.cyl(None, (x, y, 0), (x, y, 1), 0.008, n=12)) for x, y in ((-0.016, 0.02), (0.016, 0.02), (-0.016, 0.047), (0.016, 0.047))]))
+    m.part("display", "Display", "It shows the reading of each gas.", move=(0, 0, 0.05), role="indication").box("glass", -0.025, 0.025, 0.068, 0.1, 0.03, 0.036)
+    al = m.part("alarms", "Alarm lights and sounder", "When a reading passes a set level the monitor flashes, sounds and vibrates, so that the worker leaves.", move=(0, 0.03, 0), role="warning")
+    for x in (-0.025, 0.025):
+        al.box("chrome", x - 0.008, x + 0.008, 0.12, 0.126, 0.01, 0.03)
+    m.part("clip", "Clip", "A spring clip on the back.", move=(0, 0, -0.06), role="wearing").box("steel", -0.012, 0.012, 0.03, 0.1, -0.008, 0)
+
+
+def m_total_station(m):
+    tripod(m.part("tripod", "Tripod", "Three legs that can each be made longer or shorter. It holds the instrument steady over a point on the ground.", move=(0, -0.4, 0), role="support"), (0, 1.3, 0), 0.55)
+    m.parts[-1].cyl("yellow", (0, 1.3, 0), (0, 1.33, 0), 0.09, n=16)
+    m.part("tribrach", "Levelling base", "A base with three screws, turned until the instrument is exactly level.", move=(0, -0.1, 0), role="levelling").cyl("dark", (0, 1.33, 0), (0, 1.4, 0), 0.075, n=16)
+    m.part("alidade", "Body", "The body turns about a vertical axis. A fine scale inside measures the horizontal angle through which it has turned.", move=(0, 0, 0), role="horizontal angle").solid(
+        "paint", cut(solid_box(-0.1, 0.1, 1.4, 1.68, -0.07, 0.07), solid_box(-0.055, 0.055, 1.5, 2, -1, 1)))
+    tel = m.part("telescope", "Telescope", "The telescope tilts about a horizontal axis, where a second scale measures the vertical angle. It also sends a beam of light to the target and times its return, which gives the distance.",
+                 move=(0, 0.2, 0), role="sighting and distance")
+    tel.cyl("dark", (0, 1.6, -0.09), (0, 1.6, 0.09), 0.04, n=16)
+    tel.cyl("steel", (-0.055, 1.6, 0), (0.055, 1.6, 0), 0.012, n=8)
+    m.part("display", "Display and keys", "A small computer. It turns the two angles and the distance into coordinates.", move=(0, 0, 0.15), role="operation").box("dark", -0.08, 0.08, 1.41, 1.49, 0.07, 0.08)
+    m.part("handle", "Handle", "A carrying handle across the top.", move=(0, 0.25, 0), role="handling").box("dark", -0.1, 0.1, 1.68, 1.71, -0.02, 0.02)
+    prism = m.part("prism", "Prism on a pole", "The target: a glass reflector on a pole that a second person holds on the point to be measured. It sends the beam straight back.", move=(0, 0, 0.6), role="target")
+    prism.cyl("steel", (0.3, 0, 2.5), (0.3, 1.5, 2.5), 0.012, n=8)
+    prism.cyl("yellow", (0.3, 1.55, 2.47), (0.3, 1.55, 2.5), 0.05, n=16)
+
+
+def m_laser_scanner(m):
+    tripod(m.part("tripod", "Tripod", "The scanner stands still on a tripod while it works.", move=(0, -0.4, 0), role="support"), (0, 1.3, 0), 0.55, mat="dark")
+    m.parts[-1].cyl("dark", (0, 1.3, 0), (0, 1.33, 0), 0.09, n=16)
+    m.part("base", "Rotating base", "A motor turns the whole body slowly through a full circle.", concept="aeco-01067", move=(0, -0.1, 0), role="horizontal sweep").cyl("steel", (0, 1.33, 0), (0, 1.38, 0), 0.08, n=20)
+    m.part("body", "Body", "Two side housings with the laser, the receiver, the electronics and the battery, and a gap between them.", move=(0, 0, 0), role="enclosure").solid(
+        "paint", cut(solid_box(-0.12, 0.12, 1.38, 1.66, -0.08, 0.08), solid_box(-0.045, 0.045, 1.46, 2, -1, 1)))
+    mir = m.part("mirror", "Spinning mirror", "A tilted mirror in the gap that spins fast. It throws the laser beam round in a vertical circle. Together with the slow turn of the base, the beam sweeps the whole room.",
+                 move=(0, 0.25, 0), role="vertical sweep")
+    mir.cyl("chrome", (-0.04, 1.57, 0), (0.04, 1.57, 0), 0.04, n=16)
+    m.part("display", "Touch screen", "For starting a scan and choosing how dense it is.", move=(0.15, 0, 0), role="operation").box("dark", 0.12, 0.125, 1.44, 1.6, -0.06, 0.06)
+    pts = m.part("points", "Measured points", "Each pulse that comes back gives the distance to one point on a surface. Millions of them together are the point cloud.", move=(0, 0, -0.3), role="result")
+    for i in range(9):
+        for j in range(6):
+            pts.box("dark", -0.8 + 0.2 * i, -0.79 + 0.2 * i, 0.4 + 0.3 * j, 0.41 + 0.3 * j, -1.51, -1.5)
+    m.part("wall", "Scanned wall", "A wall in front of the scanner.", move=(0, 0, -0.6), role="context").box("gypsum", -1.0, 1.0, 0, 2.2, -1.6, -1.52)
+
+
+def m_gnss_receiver(m):
+    m.part("pole", "Pole", "A pole 2 m long with a point at the bottom, set on the spot to be measured. A small bubble level shows when it is upright.", move=(0, 0, 0), role="support").cyl("paint", (0, 0.05, 0), (0, 2.0, 0), 0.016, n=10)
+    m.parts[-1].cyl("steel", (0, 0, 0), (0, 0.05, 0), 0.001, r1=0.016, n=10)
+    m.part("receiver", "Receiver", "The housing with the electronics, the battery and a radio.", move=(0, 0.15, 0), role="electronics").solid(
+        "paint", solid_loft([ellipse((0, y, 0), r, r, n=28) for y, r in ((2.0, 0.06), (2.02, 0.085), (2.09, 0.085))]))
+    m.part("antenna", "Antenna", "A flat antenna under the dome. It picks up the signals of many satellites at once; from the time each signal took, the receiver works out where it is.",
+           move=(0, 0.35, 0), role="reception").solid("dark", solid_loft([ellipse((0, y, 0), r, r, n=28) for y, r in ((2.09, 0.085), (2.11, 0.075), (2.125, 0.04))]))
+    br = m.part("bracket", "Bracket", "A clamp on the pole for the controller.", move=(0.1, 0, 0), role="mounting")
+    br.box("dark", 0.0, 0.08, 1.24, 1.27, -0.02, 0.02)
+    ctl = m.part("controller", "Controller", "A handheld computer. It shows the position, and guides the user to a point from the design that must be set out on the ground.", move=(0.3, 0, 0), role="operation")
+    ctl.box("dark", 0.08, 0.2, 1.15, 1.37, -0.012, 0.012)
+    ctl.box("glass", 0.09, 0.19, 1.22, 1.36, 0.012, 0.014)
+    m.part("mark", "Survey mark", "The point on the ground.", move=(0, -0.1, 0), role="context").cyl("concrete", (0, -0.05, 0), (0, 0, 0), 0.12, n=16)
+
+
+def m_drone(m):
+    m.part("body", "Body", "The shell with the flight controller, the radio and a satellite receiver.", concept="aeco-00865", move=(0, 0, 0), role="airframe").solid(
+        "paint", solid_loft([ellipse((0, y, 0), a, b, n=24) for y, a, b in ((0.12, 0.1, 0.06), (0.15, 0.13, 0.08), (0.19, 0.12, 0.07), (0.2, 0.08, 0.04))]))
+    arms = m.part("arms", "Arms", "Four arms that carry the motors.", move=(0, 0, 0), role="airframe")
+    motors = m.part("motors", "Motors", "Four electric motors. The drone steers by running some faster than others.", concept="aeco-01067", move=(0, 0.05, 0), role="propulsion")
+    props = m.part("propellers", "Propellers", "Four propellers; neighbours turn in opposite directions.", move=(0, 0.15, 0), role="propulsion")
+    legs = m.part("landing-gear", "Landing gear", "Legs that keep the camera off the ground.", move=(0, -0.08, 0), role="landing")
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            arms.cyl("dark", (sx * 0.08, 0.16, sz * 0.04), (sx * 0.22, 0.17, sz * 0.2), 0.012, n=8)
+            motors.cyl("steel", (sx * 0.22, 0.17, sz * 0.2), (sx * 0.22, 0.2, sz * 0.2), 0.02, n=12)
+            props.cyl("dark", (sx * 0.22, 0.2, sz * 0.2), (sx * 0.22, 0.204, sz * 0.2), 0.11, n=24)
+            legs.cyl("dark", (sx * 0.22, 0.0, sz * 0.2), (sx * 0.22, 0.17, sz * 0.2), 0.006, n=6)
+    m.part("battery", "Battery", "A battery pack that slides into the back. It gives about half an hour in the air.", move=(-0.2, 0, 0), role="power").box("dark", -0.14, -0.02, 0.135, 0.185, -0.035, 0.035)
+    gim = m.part("gimbal", "Gimbal", "A small motorized cradle under the nose. It keeps the camera steady and level while the drone tilts and shakes.", move=(0.1, -0.08, 0), role="stabilization")
+    gim.solid("steel", cut(solid_box(0.06, 0.1, 0.05, 0.12, -0.04, 0.04), solid_box(0, 1, 0, 0.105, -0.03, 0.03)))
+    m.part("camera", "Camera", "The camera, which can look ahead or straight down. Its overlapping photos are made into maps and 3D models of the site.", move=(0.2, -0.08, 0), role="capture").box("dark", 0.06, 0.11, 0.055, 0.1, -0.028, 0.028)
+    m.parts[-1].cyl("glass", (0.11, 0.078, 0), (0.125, 0.078, 0), 0.016, n=14)
+
+
 MODELS = [
     # code, builder, created, caption, description, what the drawing shows
     ("aeco-01008", m_beam, "2026-12-16", "A generic steel wide-flange beam, 3 m long.",
@@ -2575,6 +2995,46 @@ MODELS = [
      "A cover with a status light, an antenna coil and a circuit board, on a mounting plate over a back box.", "a card reader"),
     ("aeco-00838", m_electrified_lock, "2026-12-17", "An electric strike in a door frame.",
      "A strike body in the jamb with a keeper that a solenoid releases, a faceplate, and the latch bolt of the door in it.", "an electric strike with a latch bolt"),
+    ("aeco-00844", m_mobile_crane, "2026-12-17", "An all-terrain mobile crane set up for a lift.",
+     "A carrier on four axles with its outriggers out, and a superstructure with a cab, a counterweight and a telescopic boom with a hook block.", "a mobile crane on its outriggers"),
+    ("aeco-00845", m_construction_hoist, "2026-12-17", "A construction hoist on its mast.",
+     "A car with its drive unit climbs a lattice mast that is tied to the building, from a base enclosure on the ground.", "a construction hoist on its mast"),
+    ("aeco-00846", m_telehandler, "2026-12-17", "A telehandler with its boom raised.",
+     "A chassis on four wheels with a side cab, a telescopic boom with a lift cylinder, a carriage with forks, and two stabilizers.", "a telehandler with its boom raised"),
+    ("aeco-00847", m_excavator, "2026-12-17", "A crawler excavator.",
+     "Tracks and an undercarriage carry a house with a cab and a counterweight; a boom, a stick and a bucket are moved by hydraulic cylinders.", "a crawler excavator"),
+    ("aeco-00848", m_loader, "2026-12-17", "A wheel loader.",
+     "A front and a rear frame joined by an articulation joint, on four wheels, with a cab, two lift arms and a bucket.", "a wheel loader"),
+    ("aeco-00849", m_bulldozer, "2026-12-17", "A crawler bulldozer.",
+     "A body on two tracks with a cab, a curved blade on push arms with lift cylinders, and a ripper at the back.", "a crawler bulldozer"),
+    ("aeco-00850", m_compactor, "2026-12-17", "A single-drum vibratory roller on a layer of fill.",
+     "A steel drum in a frame at the front, an articulation joint, and a rear frame with the engine, two wheels and the operator station.", "a single-drum roller"),
+    ("aeco-00852", m_aerial_work_platform, "2026-12-17", "A scissor lift, raised.",
+     "A chassis on four wheels, a stack of scissor arms with a lift cylinder, and a platform with guardrails and controls.", "a scissor lift, raised"),
+    ("aeco-00853", m_mast_climbing_work_platform, "2026-12-17", "A mast climbing work platform on a wall.",
+     "A long deck with guardrails and a drive unit climbs a lattice mast that is tied to the wall.", "a mast climbing work platform"),
+    ("aeco-00856", m_shoring_system, "2026-12-17", "Shoring under a fresh slab.",
+     "Adjustable steel posts on base plates carry stringers in fork heads; joists and a form panel on top carry the fresh concrete.", "posts and beams under a fresh slab"),
+    ("aeco-00857", m_trench_box, "2026-12-17", "A trench box in a trench.",
+     "Two steel side panels held apart by four spreaders, with lifting lugs and cutting edges, around a pipe being laid.", "a trench box in a trench"),
+    ("aeco-00858", m_mobile_office_unit, "2026-12-17", "A mobile site office.",
+     "A steel chassis on supports with a floor, panel walls, a roof, a door with steps, two windows and desks inside. Cut it to look in from above.", "a mobile site office"),
+    ("aeco-00859", m_ppe, "2026-12-17", "Five common pieces of personal protective equipment.",
+     "A hard hat, safety glasses, a high-visibility vest, gloves and safety boots, laid out side by side.", "a hard hat, glasses, a vest, gloves and boots"),
+    ("aeco-00860", m_fall_arrest, "2026-12-17", "A personal fall arrest system.",
+     "An anchor on a beam, a lanyard with an energy absorber and connectors, and a full body harness with a D-ring at the back.", "an anchor, a lanyard and a harness"),
+    ("aeco-00861", m_edge_protection, "2026-12-17", "Temporary edge protection at a slab edge.",
+     "Posts in clamps on the edge of a slab carry a top rail, a mid rail and a toe board.", "guardrails at a slab edge"),
+    ("aeco-00862", m_gas_monitor, "2026-12-17", "A portable four-gas monitor.",
+     "A case with four sensors, a circuit board and battery, a front cover with a display, alarm lights and a clip.", "a portable gas monitor"),
+    ("aeco-00863", m_total_station, "2026-12-17", "A total station on a tripod, with its prism.",
+     "A tripod and a levelling base carry a body that turns, with a telescope that tilts, a display and a handle; a prism on a pole is the target.", "a total station on a tripod"),
+    ("aeco-00864", m_laser_scanner, "2026-12-17", "A laser scanner on a tripod, in front of a wall.",
+     "A body on a rotating base with a spinning mirror in its gap and a touch screen, and some of the points it measures on a wall.", "a laser scanner on a tripod"),
+    ("aeco-00865", m_gnss_receiver, "2026-12-17", "A GNSS rover: a receiver on a pole.",
+     "A receiver with its antenna on top of a 2 m pole, and a controller on a bracket.", "a receiver on a pole"),
+    ("aeco-00866", m_drone, "2026-12-17", "A quadcopter drone with a camera.",
+     "A body with four arms, each with a motor and a propeller, landing gear, a battery, and a camera on a gimbal.", "a quadcopter drone"),
 ]
 
 

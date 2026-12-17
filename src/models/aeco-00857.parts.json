@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00857",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "shield",
+   "bracing",
+   "handling",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "side-panels",
+   "label": "Side panels",
+   "note": "Two thick steel walls. They do not hold the soil up; they shield the workers between them if it gives way.",
+   "concept": null,
+   "params": {
+    "role": "shield"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "spreaders",
+   "label": "Spreaders",
+   "note": "Steel pipes that hold the two walls apart. Their length sets the width of the trench.",
+   "concept": null,
+   "params": {
+    "role": "bracing"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "lifting-lugs",
+   "label": "Lifting lugs",
+   "note": "Eyes on top. An excavator lifts the box in, and drags it along as the trench moves on.",
+   "concept": null,
+   "params": {
+    "role": "handling"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "cutting-edge",
+   "label": "Cutting edge",
+   "note": "A sharpened lower edge, so that the box sinks as the soil is dug out from inside.",
+   "concept": null,
+   "params": {
+    "role": "shield"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "pipe",
+   "label": "Pipe being laid",
+   "note": "The pipe that the crew lays in the trench.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "soil",
+   "label": "Ground",
+   "note": "The ground on the far side of the trench and under it. The near side is left out, so that the box shows.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.6
+   ]
+  }
+ ]
+}

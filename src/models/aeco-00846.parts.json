@@ -1,0 +1,130 @@
+{
+ "concept": "aeco-00846",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chassis",
+   "travel",
+   "operation",
+   "power",
+   "reach",
+   "hydraulics",
+   "attachment",
+   "stability"
+  ]
+ },
+ "parts": [
+  {
+   "id": "chassis",
+   "label": "Chassis",
+   "note": "A low, heavy frame. Its weight at the back balances the load at the front.",
+   "concept": null,
+   "params": {
+    "role": "chassis"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wheels",
+   "label": "Wheels",
+   "note": "Four large wheels, all driven and all steered, for rough ground.",
+   "concept": null,
+   "params": {
+    "role": "travel"
+   },
+   "move": [
+    0.0,
+    -0.7,
+    0.0
+   ]
+  },
+  {
+   "id": "cab",
+   "label": "Cab",
+   "note": "The cab sits to one side, so that the boom can lie low beside it.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.5,
+    -1.0
+   ]
+  },
+  {
+   "id": "engine",
+   "label": "Engine",
+   "note": "The engine is on the other side, under a cover.",
+   "concept": null,
+   "params": {
+    "role": "power"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": "boom",
+   "label": "Telescopic boom",
+   "note": "It pivots at the back of the machine and telescopes forwards and upwards, to place a load on an upper floor or over an obstacle.",
+   "concept": null,
+   "params": {
+    "role": "reach"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "lift-cylinder",
+   "label": "Lift cylinder",
+   "note": "A hydraulic cylinder that raises the boom.",
+   "concept": null,
+   "params": {
+    "role": "hydraulics"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "carriage-and-forks",
+   "label": "Carriage and forks",
+   "note": "A frame at the boom head with two forks for pallets. It can be swapped for a bucket or a work platform.",
+   "concept": null,
+   "params": {
+    "role": "attachment"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "stabilizers",
+   "label": "Stabilizers",
+   "note": "Two legs at the front that are lowered for a high lift.",
+   "concept": null,
+   "params": {
+    "role": "stability"
+   },
+   "move": [
+    0.8,
+    -0.3,
+    0.0
+   ]
+  }
+ ]
+}
