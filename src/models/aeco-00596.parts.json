@@ -1,0 +1,68 @@
+{
+ "concept": "aeco-00596",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "infill"
+  ]
+ },
+ "parts": [
+  {
+   "id": "mullions",
+   "label": "Mullions",
+   "note": "The vertical members. They hang from the floor edges and carry the weight of the wall and the push of the wind back to the building.",
+   "concept": "aeco-01022",
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.8
+   ]
+  },
+  {
+   "id": "transoms",
+   "label": "Transoms",
+   "note": "The horizontal members between the mullions. Each panel sits on one.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "vision-glass",
+   "label": "Vision glass",
+   "note": "The clear panels at each storey, which people look through.",
+   "concept": "aeco-01023",
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "spandrel-panels",
+   "label": "Spandrel panels",
+   "note": "Opaque panels at the floor lines. They hide the edge of the slab and the space above the ceiling.",
+   "concept": "aeco-01023",
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  }
+ ]
+}

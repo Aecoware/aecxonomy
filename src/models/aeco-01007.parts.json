@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-01007",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "transfer",
+   "load"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.55
+ ],
+ "parts": [
+  {
+   "id": "piles",
+   "label": "Piles",
+   "note": "Four piles under the cap. Each takes a share of the column load down to firm ground.",
+   "concept": "aeco-01005",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "cap",
+   "label": "Cap",
+   "note": "A thick block of concrete cast over the pile heads. It ties the piles together and shares the load among them.",
+   "concept": null,
+   "params": {
+    "role": "transfer"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "column-stub",
+   "label": "Column",
+   "note": "The foot of the column that the cap carries.",
+   "concept": "aeco-01009",
+   "params": {
+    "role": "load"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

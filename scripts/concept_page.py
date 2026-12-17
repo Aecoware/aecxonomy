@@ -171,18 +171,7 @@ class Pages:
                  else f'<span class="note">{esc(m["caption"])}</span>')
         credit = (f'<span class="cred">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · '
                   f'<a href="../models/{esc(m["file"])}" download>Download GLB</a></span>')
-        if m.get("parts"):
-            return self.parts_viewer(m, still, size, credit)
-        return f"""<figure class="model" id="model" data-src="../models/{esc(m["file"])}" data-alt="{esc(m["description"] or m["caption"])}">
-  <div class="stage3d">
-    {still}
-    <button type="button" class="btn small open3d">Open in 3D</button>
-  </div>
-  <figcaption>
-    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 290 KB load.</span></span>
-    {credit}
-  </figcaption>
-</figure>"""
+        return self.parts_viewer(m, still, size, credit)
 
     def parts_viewer(self, m, still, size, credit):
         """A model made of named parts: the drawing, and the panel the viewer shows beside the model once it is open, with

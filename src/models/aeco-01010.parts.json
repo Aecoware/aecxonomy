@@ -1,0 +1,39 @@
+{
+ "concept": "aeco-01010",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "course"
+  ]
+ },
+ "parts": [
+  {
+   "id": "even-courses",
+   "label": "Courses that start with a whole block",
+   "note": "Every second course. Six whole blocks, 400 by 200 mm.",
+   "concept": "aeco-00788",
+   "params": {
+    "role": "course"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "id": "odd-courses",
+   "label": "Courses that start with a half block",
+   "note": "The courses between. They are shifted by half a block, so no vertical joint runs through two courses. This is running bond, and it is what lets the wall spread a load.",
+   "concept": "aeco-00788",
+   "params": {
+    "role": "course"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  }
+ ]
+}

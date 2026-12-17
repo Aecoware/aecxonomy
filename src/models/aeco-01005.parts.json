@@ -1,0 +1,40 @@
+{
+ "concept": "aeco-01005",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "member",
+   "tip"
+  ]
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "label": "Shaft",
+   "note": "A long round member of concrete. It carries load down through weak soil, by friction along its sides and by bearing at its tip.",
+   "concept": null,
+   "params": {
+    "role": "member"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "shoe",
+   "label": "Driving shoe",
+   "note": "A steel point on the tip. It protects the concrete while the pile is driven through hard ground.",
+   "concept": null,
+   "params": {
+    "role": "tip"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  }
+ ]
+}

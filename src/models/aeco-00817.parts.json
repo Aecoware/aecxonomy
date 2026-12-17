@@ -1,0 +1,147 @@
+{
+ "concept": "aeco-00817",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "casing",
+   "air path",
+   "air treatment",
+   "air mover"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "base-rail",
+   "label": "Base rail",
+   "note": "A steel frame under the unit. The sections are bolted to it.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "filter-section",
+   "label": "Filter section",
+   "note": "The first box of the casing. The air comes in here. Each section has an access door for service.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "coil-section",
+   "label": "Coil section",
+   "note": "The middle box of the casing. Each section has an access door for service.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "fan-section",
+   "label": "Fan section",
+   "note": "The last box of the casing, with the outlet on top. Each section has an access door for service.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "intake",
+   "label": "Intake",
+   "note": "The opening where return air and outside air enter.",
+   "concept": null,
+   "params": {
+    "role": "air path"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "filters",
+   "label": "Filters",
+   "note": "A bank of filter panels across the air stream. They take dust out of the air before it reaches the coil.",
+   "concept": null,
+   "params": {
+    "role": "air treatment"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "coil",
+   "label": "Coil",
+   "note": "Tubes with fins, with chilled or hot water inside. The air is cooled or heated as it passes between the fins.",
+   "concept": null,
+   "params": {
+    "role": "air treatment"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "note": "A wheel in a scroll housing, turned by a motor. It pulls the air through the filters and the coil and pushes it up into the supply duct.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "air mover"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "supply-outlet",
+   "label": "Supply outlet",
+   "note": "The collar on top where the supply duct connects.",
+   "concept": null,
+   "params": {
+    "role": "air path"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  }
+ ]
+}

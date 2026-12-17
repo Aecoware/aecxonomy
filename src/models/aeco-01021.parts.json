@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-01021",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "structure",
+   "rail",
+   "infill"
+  ]
+ },
+ "parts": [
+  {
+   "id": "slab-edge",
+   "label": "Slab edge",
+   "note": "The edge of the floor that the railing guards.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "Uprights fixed to the slab. They carry the push of a person who leans on the rail down to the floor.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "top-rail",
+   "label": "Top rail",
+   "note": "The round rail at 1,070 mm, at the height of a hand.",
+   "concept": null,
+   "params": {
+    "role": "rail"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "bottom-rail",
+   "label": "Bottom rail",
+   "note": "A rail just above the floor that holds the feet of the balusters.",
+   "concept": null,
+   "params": {
+    "role": "rail"
+   },
+   "move": [
+    0.0,
+    -0.15,
+    0.4
+   ]
+  },
+  {
+   "id": "balusters",
+   "label": "Balusters",
+   "note": "Thin vertical bars at 100 mm centres. The gaps are too small for a child to pass through.",
+   "concept": null,
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  }
+ ]
+}

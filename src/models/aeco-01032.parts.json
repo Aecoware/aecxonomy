@@ -1,0 +1,83 @@
+{
+ "concept": "aeco-01032",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "wall",
+   "bearing"
+  ]
+ },
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "The base in the ground.",
+   "concept": null,
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "stem",
+   "label": "Stem and bridge seat",
+   "note": "The main wall. It holds back the fill behind it, and its top is the seat on which the end of the span rests.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "back-wall",
+   "label": "Back wall",
+   "note": "A thinner wall above the seat. It keeps the approach fill off the ends of the girders.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "id": "wingwalls",
+   "label": "Wingwalls",
+   "note": "A wall at each side. They hold the fill of the approach road in place.",
+   "concept": null,
+   "params": {
+    "role": "wall"
+   },
+   "move": [
+    2.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bearings",
+   "label": "Bearings",
+   "note": "Four pads on the seat, one under each girder.",
+   "concept": "aeco-01031",
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    -1.5,
+    1.5,
+    0.0
+   ]
+  }
+ ]
+}

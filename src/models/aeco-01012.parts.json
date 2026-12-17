@@ -1,0 +1,46 @@
+{
+ "concept": "aeco-01012",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "floor plate",
+   "support"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "slab",
+   "label": "Slab",
+   "note": "A flat plate of concrete, 200 mm thick. It is the floor, and it spans between the beams.",
+   "concept": null,
+   "params": {
+    "role": "floor plate"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "beams",
+   "label": "Beams",
+   "note": "Two steel beams under the slab. They carry it to the columns or the walls.",
+   "concept": "aeco-01008",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  }
+ ]
+}

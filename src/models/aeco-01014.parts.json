@@ -1,0 +1,68 @@
+{
+ "concept": "aeco-01014",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chord",
+   "web"
+  ]
+ },
+ "parts": [
+  {
+   "id": "bottom-chord",
+   "label": "Bottom chord",
+   "note": "The horizontal member from support to support. It ties the feet of the top chords together and is stretched.",
+   "concept": null,
+   "params": {
+    "role": "chord"
+   },
+   "move": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "top-chords",
+   "label": "Top chords",
+   "note": "The two sloping members that carry the roof. They are squeezed along their length.",
+   "concept": null,
+   "params": {
+    "role": "chord"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "king-post",
+   "label": "King post",
+   "note": "The vertical member at mid-span, from the peak to the bottom chord.",
+   "concept": null,
+   "params": {
+    "role": "web"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "web-members",
+   "label": "Verticals and diagonals",
+   "note": "The members between the chords. They split the span into triangles, which keep their shape under load.",
+   "concept": null,
+   "params": {
+    "role": "web"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  }
+ ]
+}

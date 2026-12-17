@@ -1,0 +1,84 @@
+{
+ "concept": "aeco-01029",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "structure",
+   "infill",
+   "hardware"
+  ]
+ },
+ "parts": [
+  {
+   "id": "posts",
+   "label": "Posts",
+   "note": "The hinge post on the left carries the weight of the gate. The latch post on the right holds it shut.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "Two stiles, two rails and a diagonal brace. The brace keeps the gate from sagging at the latch side.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bars",
+   "label": "Bars",
+   "note": "Vertical bars on the face of the frame. They close the opening.",
+   "concept": null,
+   "params": {
+    "role": "infill"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "hinges",
+   "label": "Hinges",
+   "note": "Two hinges on the left post. The gate swings on them.",
+   "concept": null,
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.2
+   ]
+  },
+  {
+   "id": "latch",
+   "label": "Latch",
+   "note": "It catches on the right post and holds the gate shut.",
+   "concept": null,
+   "params": {
+    "role": "hardware"
+   },
+   "move": [
+    0.3,
+    0.0,
+    0.2
+   ]
+  }
+ ]
+}

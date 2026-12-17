@@ -1,0 +1,157 @@
+{
+ "concept": "aeco-00855",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "work",
+   "tie",
+   "form face",
+   "form frame"
+  ],
+  "side": [
+   "back",
+   "front"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "The footing was poured first. The forms stand on it.",
+   "concept": "aeco-01002",
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Concrete wall",
+   "note": "The fresh concrete, poured between the two faces. It pushes outwards on the forms until it sets.",
+   "concept": null,
+   "params": {
+    "role": "work"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ties",
+   "label": "Form ties",
+   "note": "Steel rods through the wall from waler to waler. They hold the two faces at the right distance against the pressure of the concrete.",
+   "concept": null,
+   "params": {
+    "role": "tie"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  },
+  {
+   "id": "face-back",
+   "label": "Plywood face, back",
+   "note": "A sheet of plywood. Its inner side gives the wall its surface.",
+   "concept": null,
+   "params": {
+    "role": "form face",
+    "side": "back"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  {
+   "id": "studs-back",
+   "label": "Studs, back",
+   "note": "Upright timbers at 400 mm centres behind the plywood. They keep it flat.",
+   "concept": null,
+   "params": {
+    "role": "form frame",
+    "side": "back"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.8
+   ]
+  },
+  {
+   "id": "walers-back",
+   "label": "Walers, back",
+   "note": "Horizontal steel members across the studs. They collect the pressure and pass it to the ties.",
+   "concept": null,
+   "params": {
+    "role": "form frame",
+    "side": "back"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -1.2
+   ]
+  },
+  {
+   "id": "face-front",
+   "label": "Plywood face, front",
+   "note": "A sheet of plywood. Its inner side gives the wall its surface.",
+   "concept": null,
+   "params": {
+    "role": "form face",
+    "side": "front"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "studs-front",
+   "label": "Studs, front",
+   "note": "Upright timbers at 400 mm centres behind the plywood. They keep it flat.",
+   "concept": null,
+   "params": {
+    "role": "form frame",
+    "side": "front"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "walers-front",
+   "label": "Walers, front",
+   "note": "Horizontal steel members across the studs. They collect the pressure and pass it to the ties.",
+   "concept": null,
+   "params": {
+    "role": "form frame",
+    "side": "front"
+   },
+   "move": [
+    0.0,
+    0.0,
+    1.2
+   ]
+  }
+ ]
+}

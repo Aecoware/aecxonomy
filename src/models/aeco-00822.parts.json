@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00822",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "water path",
+   "casing",
+   "air path",
+   "heat exchange",
+   "air mover"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "basin",
+   "label": "Basin",
+   "note": "A tank at the bottom. The cooled water collects here and is pumped back to the chiller.",
+   "concept": null,
+   "params": {
+    "role": "water path"
+   },
+   "move": [
+    0.0,
+    -0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "casing",
+   "label": "Casing",
+   "note": "The walls of the tower. They keep the water in and guide the air upwards.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "louvres",
+   "label": "Air-intake louvres",
+   "note": "Sloping blades on the side. Air enters between them, and they keep splashing water in.",
+   "concept": null,
+   "params": {
+    "role": "air path"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  },
+  {
+   "id": "fill",
+   "label": "Fill",
+   "note": "A block of thin corrugated sheets. The warm water runs down over them in a film, and the rising air cools it by evaporation.",
+   "concept": null,
+   "params": {
+    "role": "heat exchange"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "distribution",
+   "label": "Hot-water distribution",
+   "note": "The warm water from the chiller comes in through this pipe and is spread over the top of the fill.",
+   "concept": null,
+   "params": {
+    "role": "water path"
+   },
+   "move": [
+    0.5,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "fan-stack",
+   "label": "Fan stack",
+   "note": "A short flared cylinder on top, around the fan. It makes the fan work better and throws the damp air clear of the tower.",
+   "concept": null,
+   "params": {
+    "role": "air path"
+   },
+   "move": [
+    0.0,
+    0.8,
+    0.0
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "note": "A large slow fan. It draws the air up through the fill.",
+   "concept": null,
+   "params": {
+    "role": "air mover"
+   },
+   "move": [
+    0.0,
+    1.4,
+    0.0
+   ]
+  }
+ ]
+}

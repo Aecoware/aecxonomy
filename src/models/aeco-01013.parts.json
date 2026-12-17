@@ -1,0 +1,79 @@
+{
+ "concept": "aeco-01013",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "chord",
+   "web",
+   "bearing"
+  ],
+  "side": [
+   "top",
+   "bottom",
+   "middle",
+   "ends"
+  ]
+ },
+ "parts": [
+  {
+   "id": "top-chord",
+   "label": "Top chord",
+   "note": "The upper member. The deck sits on it, and it is squeezed when the joist carries load.",
+   "concept": null,
+   "params": {
+    "role": "chord",
+    "side": "top"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "bottom-chord",
+   "label": "Bottom chord",
+   "note": "The lower member. It is stretched when the joist carries load.",
+   "concept": null,
+   "params": {
+    "role": "chord",
+    "side": "bottom"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "web",
+   "label": "Web bars",
+   "note": "A zigzag of round bars between the chords. It holds them apart and carries the shear, with far less steel than a solid web.",
+   "concept": null,
+   "params": {
+    "role": "web",
+    "side": "middle"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "seats",
+   "label": "Bearing seats",
+   "note": "Short shoes at both ends. The joist rests on them on a beam or a wall.",
+   "concept": null,
+   "params": {
+    "role": "bearing",
+    "side": "ends"
+   },
+   "move": [
+    0.0,
+    0.08,
+    0.0
+   ]
+  }
+ ]
+}

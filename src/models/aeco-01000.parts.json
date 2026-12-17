@@ -1,0 +1,55 @@
+{
+ "concept": "aeco-01000",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "walking surface",
+   "platform",
+   "edge protection"
+  ]
+ },
+ "parts": [
+  {
+   "id": "ramp",
+   "label": "Ramp slab",
+   "note": "The sloping surface. It rises 500 mm over 6 m, a slope of 1 in 12, which a wheelchair user can climb.",
+   "concept": null,
+   "params": {
+    "role": "walking surface"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "landing",
+   "label": "Landing",
+   "note": "A level slab at the top, with room to stop and to turn.",
+   "concept": null,
+   "params": {
+    "role": "platform"
+   },
+   "move": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "curbs",
+   "label": "Curbs",
+   "note": "Raised edges on both sides. They keep wheels and canes on the ramp.",
+   "concept": null,
+   "params": {
+    "role": "edge protection"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  }
+ ]
+}

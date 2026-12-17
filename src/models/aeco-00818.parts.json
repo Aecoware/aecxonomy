@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00818",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "support",
+   "casing",
+   "heat rejection",
+   "air path"
+  ]
+ },
+ "parts": [
+  {
+   "id": "roof",
+   "label": "Roof",
+   "note": "The roof deck that the unit stands on.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "curb",
+   "label": "Roof curb",
+   "note": "A raised frame, 350 mm high and flashed into the roofing. It carries the unit and keeps water out of the openings under it.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "cabinet",
+   "label": "Cabinet",
+   "note": "A weatherproof box. Inside are the compressor, the cooling coil, the heating section and the supply fan.",
+   "concept": null,
+   "params": {
+    "role": "casing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "condenser-coil",
+   "label": "Condenser coil",
+   "note": "Finned tubes behind louvres, on two sides. Here the unit gives the heat of the building to the outside air.",
+   "concept": null,
+   "params": {
+    "role": "heat rejection"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "condenser-fans",
+   "label": "Condenser fans",
+   "note": "Two fans on top. They draw outside air through the condenser coil and blow it upwards.",
+   "concept": null,
+   "params": {
+    "role": "heat rejection"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "supply-duct",
+   "label": "Supply duct",
+   "note": "The duct that takes the cooled or heated air to the building. Many units connect downwards through the curb instead.",
+   "concept": null,
+   "params": {
+    "role": "air path"
+   },
+   "move": [
+    -0.6,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

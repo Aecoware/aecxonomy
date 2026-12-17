@@ -13,7 +13,6 @@ from explorer import expect_loaded
 SCHEMA = Namespace("https://schema.org/")
 AECO = Namespace("https://w3id.org/aeco/")
 LIVE = "https://aecoware.github.io/aecxonomy/"
-VIEWER_REQUEST = "**/@google/model-viewer@*"
 
 
 def extras():
@@ -167,24 +166,6 @@ def test_the_parts_viewer_loads_on_request_and_shows_hides_pulls_and_cuts(page, 
     expect(page.locator("#model canvas")).to_have_count(0)
     expect(page.locator(".tools3d")).to_be_hidden()
     expect(page.get_by_role("button", name="Open in 3D")).to_be_enabled()
-
-
-def test_the_viewer_loads_only_when_open_in_3d_is_pressed(page, taxonomy):
-    code = sorted(extras()[0] - set(parted()))[0]
-    asked = []
-    page.on("request", lambda r: asked.append(r.url) if "model-viewer" in r.url or r.url.endswith(".glb") else None)
-    page.goto(f"/c/{code}.html")
-    expect(page.get_by_role("heading", level=1)).to_have_text(taxonomy[code]["label"])
-    expect(page.locator("#model img")).to_be_visible()
-    assert asked == []
-    page.get_by_role("button", name="Open in 3D").click()
-    # The viewer's own fetch of the model comes whenever the viewer is ready for it, so it is not waited for here.
-    expect(page.locator("model-viewer")).to_be_visible(timeout=30000)
-    assert any("model-viewer" in u for u in asked)
-    assert page.locator("model-viewer").get_attribute("src").endswith(".glb")
-    page.get_by_role("button", name="Back to the drawing").click()
-    expect(page.locator("#model img")).to_be_visible()
-    expect(page.locator("model-viewer")).to_have_count(0)
 
 
 def test_a_concept_without_a_model_or_examples_says_so_and_offers_to_take_one(page, taxonomy):

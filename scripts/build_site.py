@@ -191,7 +191,9 @@ def read_extras(cs):
         if code in models:
             problems.append(f"{iri}: {code} already has a model. One model per concept.")
         parts_name, parts = text(m, SCHEMA.associatedMedia).rsplit("/", 1)[-1], None
-        if parts_name:
+        if not parts_name:
+            problems.append(f"{iri}: a model needs schema:associatedMedia, the description of its parts.")
+        else:
             parts, wrong = read_parts(SRC / "models" / parts_name, SRC / "models" / name, code, cs)
             problems += [f"{iri}: {w}" for w in wrong]
         if not problems:

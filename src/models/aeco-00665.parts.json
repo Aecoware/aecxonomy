@@ -1,0 +1,59 @@
+{
+ "concept": "aeco-00665",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "profile"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "upper-face",
+   "label": "Upper face",
+   "note": "The steep upper part, up to 810 mm. It turns a vehicle back towards its lane.",
+   "concept": null,
+   "params": {
+    "role": "profile"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "lower-slope",
+   "label": "Lower slope",
+   "note": "A flatter slope near the road. A wheel that touches it rides up, which slows the vehicle before the body hits.",
+   "concept": null,
+   "params": {
+    "role": "profile"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "base",
+   "label": "Base",
+   "note": "A low upright edge, 75 mm, that stands on the pavement.",
+   "concept": null,
+   "params": {
+    "role": "profile"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  }
+ ]
+}

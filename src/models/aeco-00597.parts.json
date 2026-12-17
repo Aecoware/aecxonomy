@@ -1,0 +1,60 @@
+{
+ "concept": "aeco-00597",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "glazing"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  0.75
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "label": "Frame",
+   "note": "The head across the top, a jamb at each side and a mullion in the middle. It is fixed to the wall and holds the glass.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "sill",
+   "label": "Sill",
+   "note": "The bottom member. It projects beyond the wall and slopes, so that rain drips clear of the wall below.",
+   "concept": null,
+   "params": {
+    "role": "frame"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "glass",
+   "label": "Glass",
+   "note": "Two panes. They let in light and keep out weather.",
+   "concept": "aeco-00802",
+   "params": {
+    "role": "glazing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ]
+}

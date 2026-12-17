@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-01017",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "foundation",
+   "lateral system",
+   "diaphragm"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "A strip of concrete under the wall. It passes the forces of the wall to the ground.",
+   "concept": "aeco-01002",
+   "params": {
+    "role": "foundation"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Wall",
+   "note": "A stiff concrete panel, 250 mm thick. It resists the sideways push of wind and earthquakes in its own plane.",
+   "concept": null,
+   "params": {
+    "role": "lateral system"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "floor-slab",
+   "label": "Floor slab",
+   "note": "A piece of the floor above. The floor collects the sideways forces and hands them to the wall.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "diaphragm"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  }
+ ]
+}

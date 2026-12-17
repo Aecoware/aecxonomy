@@ -1,0 +1,61 @@
+{
+ "concept": "aeco-01034",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "head",
+   "web",
+   "foot"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "head",
+   "label": "Head",
+   "note": "The top. The wheels run on it, and it is made hard to resist wear.",
+   "concept": null,
+   "params": {
+    "role": "head"
+   },
+   "move": [
+    0.0,
+    0.08,
+    0.0
+   ]
+  },
+  {
+   "id": "web",
+   "label": "Web",
+   "note": "The thin upright between head and foot. It gives the rail its depth, and so its stiffness.",
+   "concept": null,
+   "params": {
+    "role": "web"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "foot",
+   "label": "Foot",
+   "note": "The flat base. It sits on the ties and is clipped to them.",
+   "concept": null,
+   "params": {
+    "role": "foot"
+   },
+   "move": [
+    0.0,
+    -0.08,
+    0.0
+   ]
+  }
+ ]
+}

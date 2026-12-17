@@ -1,0 +1,83 @@
+{
+ "concept": "aeco-00602",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "frame",
+   "face"
+  ],
+  "side": [
+   "core",
+   "far",
+   "near"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.35
+ ],
+ "parts": [
+  {
+   "id": "tracks",
+   "label": "Tracks",
+   "note": "A steel channel fixed to the floor and another to the ceiling. The studs stand between them.",
+   "concept": null,
+   "params": {
+    "role": "frame",
+    "side": "core"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "studs",
+   "label": "Studs",
+   "note": "Light steel uprights at 600 mm centres. They carry the boards, not the building.",
+   "concept": null,
+   "params": {
+    "role": "frame",
+    "side": "core"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "board-far",
+   "label": "Gypsum board, far side",
+   "note": "Boards screwed to the studs. They are the wall surface of the room behind.",
+   "concept": "aeco-00789",
+   "params": {
+    "role": "face",
+    "side": "far"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "id": "board-near",
+   "label": "Gypsum board, near side",
+   "note": "The same on this side. It is left off at the right, so that the studs show.",
+   "concept": "aeco-00789",
+   "params": {
+    "role": "face",
+    "side": "near"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  }
+ ]
+}

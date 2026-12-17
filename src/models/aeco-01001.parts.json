@@ -1,0 +1,60 @@
+{
+ "concept": "aeco-01001",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "bearing",
+   "fastener"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "pad",
+   "label": "Footing pad",
+   "note": "A square pad of concrete, 450 mm thick. It spreads the load of the column over enough soil to carry it.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "pedestal",
+   "label": "Pedestal",
+   "note": "A short concrete pier on the pad. It brings the support up to the level where the column starts.",
+   "concept": null,
+   "params": {
+    "role": "bearing"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "anchor-rods",
+   "label": "Anchor rods",
+   "note": "Four threaded rods cast into the pedestal. They wait for the base plate of the column.",
+   "concept": "aeco-01070",
+   "params": {
+    "role": "fastener"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.0
+   ]
+  }
+ ]
+}
