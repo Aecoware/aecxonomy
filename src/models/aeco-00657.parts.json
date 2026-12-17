@@ -1,0 +1,119 @@
+{
+ "concept": "aeco-00657",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "support",
+   "fixing",
+   "supply",
+   "light source"
+  ]
+ },
+ "cut": [
+  0,
+  0,
+  -1,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "ground",
+   "label": "Ground",
+   "note": "The pavement and the soil around the base.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "foundation",
+   "label": "Foundation",
+   "note": "A concrete pier in the ground, deep enough that the wind cannot push the pole over.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "anchor-bolts",
+   "label": "Anchor bolts",
+   "note": "Four bolts cast into the concrete. The base plate of the pole is set on nuts on them, which lets the pole be made exactly upright.",
+   "concept": null,
+   "params": {
+    "role": "fixing"
+   },
+   "move": [
+    0.0,
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "conduit",
+   "label": "Underground conduit",
+   "note": "A buried tube that brings the cable into the base.",
+   "concept": "aeco-01065",
+   "params": {
+    "role": "supply"
+   },
+   "move": [
+    -0.5,
+    -0.2,
+    0.0
+   ]
+  },
+  {
+   "id": "pole",
+   "label": "Pole",
+   "note": "A tapered steel tube on a base plate, here 6 m high. A small door near the foot gives access to the wiring.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "arm",
+   "label": "Arm",
+   "note": "A short arm that holds the light out over the road.",
+   "concept": null,
+   "params": {
+    "role": "support"
+   },
+   "move": [
+    0.3,
+    1.2,
+    0.0
+   ]
+  },
+  {
+   "id": "luminaire",
+   "label": "Luminaire",
+   "note": "A flat LED head that throws its light down and forwards, and none up into the sky.",
+   "concept": "aeco-00827",
+   "params": {
+    "role": "light source"
+   },
+   "move": [
+    0.8,
+    1.2,
+    0.0
+   ]
+  }
+ ]
+}

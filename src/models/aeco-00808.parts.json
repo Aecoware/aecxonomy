@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00808",
+ "engine": "kit",
+ "params": {
+  "order": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "thickness_mm": [
+   "1.0",
+   "3.0",
+   "0.3",
+   "0.7"
+  ],
+  "role": [
+   "stability",
+   "body",
+   "appearance",
+   "wearing surface",
+   "bond",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "backing",
+   "label": "Backing",
+   "note": "A balancing layer on the underside, which keeps the tile flat.",
+   "concept": null,
+   "params": {
+    "order": "1",
+    "thickness_mm": "1.0",
+    "role": "stability"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "core",
+   "label": "Core",
+   "note": "The body of the tile: vinyl with mineral filler. It is firm, yet gives a little underfoot; that give is what resilient means.",
+   "concept": null,
+   "params": {
+    "order": "2",
+    "thickness_mm": "3.0",
+    "role": "body"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "print-layer",
+   "label": "Print layer",
+   "note": "A printed film with the picture of wood or stone.",
+   "concept": null,
+   "params": {
+    "order": "3",
+    "thickness_mm": "0.3",
+    "role": "appearance"
+   },
+   "move": [
+    0.0,
+    0.24,
+    0.0
+   ]
+  },
+  {
+   "id": "wear-layer",
+   "label": "Wear layer",
+   "note": "A clear, hard film on top. Its thickness decides how long the floor lasts.",
+   "concept": null,
+   "params": {
+    "order": "4",
+    "thickness_mm": "0.7",
+    "role": "wearing surface"
+   },
+   "move": [
+    0.0,
+    0.36,
+    0.0
+   ]
+  },
+  {
+   "id": "adhesive",
+   "label": "Adhesive",
+   "note": "A thin spread of glue on the subfloor.",
+   "concept": null,
+   "params": {
+    "role": "bond"
+   },
+   "move": [
+    0.0,
+    -0.06,
+    0.0
+   ]
+  },
+  {
+   "id": "subfloor",
+   "label": "Subfloor",
+   "note": "A smooth, dry, level floor. Every bump shows through a thin tile.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "neighbour",
+   "label": "Next plank",
+   "note": "The plank beside it, butted tight.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  }
+ ]
+}

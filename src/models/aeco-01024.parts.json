@@ -1,0 +1,143 @@
+{
+ "concept": "aeco-01024",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "structure",
+   "carrying",
+   "transition",
+   "guarding",
+   "support for passengers",
+   "drive",
+   "context"
+  ]
+ },
+ "parts": [
+  {
+   "id": "truss",
+   "label": "Truss",
+   "note": "A steel frame that spans from one landing to the other and carries everything else. It rests only on its two ends.",
+   "concept": null,
+   "params": {
+    "role": "structure"
+   },
+   "move": [
+    0.0,
+    -0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "steps",
+   "label": "Steps",
+   "note": "Steps on a chain. On the slope they form a stair; at the two ends they flatten out level with the floor, so that one can walk on and off.",
+   "concept": null,
+   "params": {
+    "role": "carrying"
+   },
+   "move": [
+    0.0,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "landing-plates",
+   "label": "Landing and comb plates",
+   "note": "Flat plates at each end. Their teeth mesh with the grooves of the moving surface, so that nothing is drawn into the gap.",
+   "concept": null,
+   "params": {
+    "role": "transition"
+   },
+   "move": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "balustrades",
+   "label": "Balustrades",
+   "note": "Glass sides that stand on the truss.",
+   "concept": null,
+   "params": {
+    "role": "guarding"
+   },
+   "move": [
+    0.0,
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "id": "handrails",
+   "label": "Handrails",
+   "note": "Moving rubber belts on top of the balustrades. They run at the same speed as the steps.",
+   "concept": null,
+   "params": {
+    "role": "support for passengers"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.5
+   ]
+  },
+  {
+   "id": "skirt-panels",
+   "label": "Skirt panels",
+   "note": "Smooth steel panels beside the moving surface, with a brush that keeps feet away from the gap.",
+   "concept": null,
+   "params": {
+    "role": "guarding"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.9
+   ]
+  },
+  {
+   "id": "drive",
+   "label": "Drive machine",
+   "note": "A motor and gearbox in the upper end of the truss. It pulls the chain that the steps are fixed to, and drives the handrails.",
+   "concept": "aeco-01067",
+   "params": {
+    "role": "drive"
+   },
+   "move": [
+    0.6,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "return",
+   "label": "Return run",
+   "note": "The steps come back underneath, upside down, in an endless loop.",
+   "concept": null,
+   "params": {
+    "role": "carrying"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "floors",
+   "label": "Floors",
+   "note": "The two landings.",
+   "concept": "aeco-01012",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

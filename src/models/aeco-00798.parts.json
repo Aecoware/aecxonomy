@@ -1,0 +1,98 @@
+{
+ "concept": "aeco-00798",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "substrate",
+   "adhesion",
+   "backing",
+   "seal"
+  ],
+  "width_mm": [
+   "20"
+  ],
+  "depth_mm": [
+   "10"
+  ]
+ },
+ "cut": [
+  -1,
+  0,
+  0,
+  0.0
+ ],
+ "parts": [
+  {
+   "id": "panel-left",
+   "label": "Panel",
+   "note": "One of the two building parts that meet at the joint. They move towards and away from each other as they warm and cool.",
+   "concept": null,
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.03
+   ]
+  },
+  {
+   "id": "panel-right",
+   "label": "Panel",
+   "note": "One of the two building parts that meet at the joint. They move towards and away from each other as they warm and cool.",
+   "concept": null,
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.03
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Primer",
+   "note": "A coat on the joint faces that helps the sealant stick, where the maker asks for it.",
+   "concept": null,
+   "params": {
+    "role": "adhesion"
+   },
+   "move": [
+    0.0,
+    0.02,
+    0.0
+   ]
+  },
+  {
+   "id": "backer-rod",
+   "label": "Backer rod",
+   "note": "A foam cord pushed into the joint first. It sets the depth of the sealant, and the sealant does not stick to it.",
+   "concept": null,
+   "params": {
+    "role": "backing"
+   },
+   "move": [
+    0.0,
+    -0.03,
+    0.0
+   ]
+  },
+  {
+   "id": "sealant",
+   "label": "Sealant bead",
+   "note": "The sealant, gunned in and tooled. It sticks to the two sides only, and it is thinner in the middle than at the sides, like an hourglass. That shape lets it stretch and squeeze without tearing.",
+   "concept": null,
+   "params": {
+    "role": "seal",
+    "width_mm": "20",
+    "depth_mm": "10"
+   },
+   "move": [
+    0.0,
+    0.05,
+    0.0
+   ]
+  }
+ ]
+}

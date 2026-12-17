@@ -1,0 +1,122 @@
+{
+ "concept": "aeco-00807",
+ "engine": "kit",
+ "params": {
+  "order": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "thickness_mm": [
+   "4.0",
+   "0.5",
+   "1.0"
+  ],
+  "role": [
+   "stability",
+   "bond",
+   "carrier",
+   "wearing surface",
+   "context"
+  ],
+  "height_mm": [
+   "4"
+  ]
+ },
+ "parts": [
+  {
+   "id": "secondary-backing",
+   "label": "Backing",
+   "note": "A heavy, stiff layer. It makes the tile lie flat by its own weight and keep its square shape.",
+   "concept": null,
+   "params": {
+    "order": "1",
+    "thickness_mm": "4.0",
+    "role": "stability"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "glass-scrim",
+   "label": "Glass fleece",
+   "note": "A thin sheet of glass fibre in the backing. It stops the tile from shrinking or growing.",
+   "concept": null,
+   "params": {
+    "order": "2",
+    "thickness_mm": "0.5",
+    "role": "stability"
+   },
+   "move": [
+    0.0,
+    0.12,
+    0.0
+   ]
+  },
+  {
+   "id": "precoat",
+   "label": "Precoat",
+   "note": "A coat of latex that locks the tufts into the cloth.",
+   "concept": null,
+   "params": {
+    "order": "3",
+    "thickness_mm": "1.0",
+    "role": "bond"
+   },
+   "move": [
+    0.0,
+    0.24,
+    0.0
+   ]
+  },
+  {
+   "id": "primary-backing",
+   "label": "Primary backing",
+   "note": "The cloth that the yarn is tufted through.",
+   "concept": null,
+   "params": {
+    "order": "4",
+    "thickness_mm": "1.0",
+    "role": "carrier"
+   },
+   "move": [
+    0.0,
+    0.36,
+    0.0
+   ]
+  },
+  {
+   "id": "pile",
+   "label": "Pile",
+   "note": "Loops of yarn, usually nylon. It is the face that one sees and walks on.",
+   "concept": null,
+   "params": {
+    "role": "wearing surface",
+    "height_mm": "4"
+   },
+   "move": [
+    0.0,
+    0.48,
+    0.0
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Floor",
+   "note": "The subfloor. Tiles are laid loose or on a tacky glue, so that one worn tile can be lifted and replaced.",
+   "concept": null,
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.12,
+    0.0
+   ]
+  }
+ ]
+}

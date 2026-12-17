@@ -1,0 +1,134 @@
+{
+ "concept": "aeco-00795",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "substrate",
+   "preparation",
+   "detail",
+   "waterproofing",
+   "protection",
+   "drainage"
+  ],
+  "thickness_mm": [
+   "1.5"
+  ]
+ },
+ "parts": [
+  {
+   "id": "footing",
+   "label": "Footing",
+   "note": "The base of the wall.",
+   "concept": "aeco-01002",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    -0.3,
+    0.0
+   ]
+  },
+  {
+   "id": "wall",
+   "label": "Foundation wall",
+   "note": "A concrete wall below ground. Water in the soil presses on it.",
+   "concept": "aeco-00586",
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Primer",
+   "note": "A thin coat on the clean concrete that makes the membrane stick.",
+   "concept": null,
+   "params": {
+    "role": "preparation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "fillet",
+   "label": "Fillet",
+   "note": "A rounded bead of mastic in the corner at the footing, so that the sheet is not bent sharply.",
+   "concept": null,
+   "params": {
+    "role": "detail"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "id": "sheet-1",
+   "label": "Membrane sheet",
+   "note": "A self-adhesive sheet of rubberized bitumen. Pressed on, it forms a continuous skin that water cannot pass.",
+   "concept": null,
+   "params": {
+    "role": "waterproofing",
+    "thickness_mm": "1.5"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.2
+   ]
+  },
+  {
+   "id": "sheet-2",
+   "label": "Next sheet",
+   "note": "It overlaps the first by about 60 mm. The laps are rolled down hard.",
+   "concept": null,
+   "params": {
+    "role": "waterproofing",
+    "thickness_mm": "1.5"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "id": "protection-board",
+   "label": "Drainage and protection board",
+   "note": "A dimpled sheet in front of the membrane. It guards it against stones in the backfill and gives the water a way down to the drain.",
+   "concept": null,
+   "params": {
+    "role": "protection"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.55
+   ]
+  },
+  {
+   "id": "drain",
+   "label": "Footing drain",
+   "note": "A perforated pipe in gravel at the foot of the wall. It leads the water away, so that it does not stand against the wall.",
+   "concept": null,
+   "params": {
+    "role": "drainage"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.8
+   ]
+  }
+ ]
+}

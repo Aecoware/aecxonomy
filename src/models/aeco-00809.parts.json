@@ -1,0 +1,120 @@
+{
+ "concept": "aeco-00809",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "product",
+   "substrate",
+   "coat",
+   "tool"
+  ],
+  "order": [
+   "1",
+   "2",
+   "3"
+  ]
+ },
+ "parts": [
+  {
+   "id": "can",
+   "label": "Can of paint",
+   "note": "Paint as it is bought: a liquid of pigment, binder and a thinner, which is water in most wall paints.",
+   "concept": null,
+   "params": {
+    "role": "product"
+   },
+   "move": [
+    -0.3,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "liquid",
+   "label": "Liquid paint",
+   "note": "Pigment gives the colour and hides what is underneath. Binder is the glue that becomes the film. The thinner only makes it spreadable, and evaporates.",
+   "concept": null,
+   "params": {
+    "role": "product"
+   },
+   "move": [
+    -0.3,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "substrate",
+   "label": "Wall",
+   "note": "The surface to be painted, here gypsum board.",
+   "concept": "aeco-00789",
+   "params": {
+    "role": "substrate"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "id": "primer",
+   "label": "Primer",
+   "note": "The first coat. It soaks in a little, seals the surface and gives the next coats an even ground to stick to.",
+   "concept": null,
+   "params": {
+    "role": "coat",
+    "order": "1"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.05
+   ]
+  },
+  {
+   "id": "first-coat",
+   "label": "First coat",
+   "note": "The first coat of the finish paint.",
+   "concept": null,
+   "params": {
+    "role": "coat",
+    "order": "2"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.1
+   ]
+  },
+  {
+   "id": "finish-coat",
+   "label": "Finish coat",
+   "note": "The second coat. Two thin coats cover better and last longer than one thick one. Dry, the whole film is about a tenth of a millimetre thick.",
+   "concept": null,
+   "params": {
+    "role": "coat",
+    "order": "3"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "id": "roller",
+   "label": "Roller",
+   "note": "A roller for the wide faces.",
+   "concept": null,
+   "params": {
+    "role": "tool"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.25
+   ]
+  }
+ ]
+}

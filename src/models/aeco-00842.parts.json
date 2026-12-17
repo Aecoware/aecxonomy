@@ -1,0 +1,147 @@
+{
+ "concept": "aeco-00842",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "enclosure",
+   "opening",
+   "fixture",
+   "services",
+   "handling"
+  ]
+ },
+ "cut": [
+  0,
+  -1,
+  0,
+  1.2
+ ],
+ "parts": [
+  {
+   "id": "floor-tray",
+   "label": "Floor tray",
+   "note": "A one-piece waterproof floor with the falls and the drain formed in it.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    -0.4,
+    0.0
+   ]
+  },
+  {
+   "id": "walls",
+   "label": "Wall panels",
+   "note": "Light steel frames with boards and tiles, joined and sealed in the factory.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "ceiling",
+   "label": "Ceiling",
+   "note": "A ceiling panel with the light and the extract fan in it.",
+   "concept": null,
+   "params": {
+    "role": "enclosure"
+   },
+   "move": [
+    0.0,
+    0.6,
+    0.0
+   ]
+  },
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "The door, hung and locked shut for transport.",
+   "concept": "aeco-00603",
+   "params": {
+    "role": "opening"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "id": "water-closet",
+   "label": "Water closet",
+   "note": "Fixed and connected in the factory.",
+   "concept": "aeco-00810",
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "wash-basin",
+   "label": "Wash basin",
+   "note": "A basin with its faucet and a mirror over it.",
+   "concept": "aeco-00811",
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shower",
+   "label": "Shower",
+   "note": "A glass screen, a shower head and a mixer valve.",
+   "concept": "aeco-00814",
+   "params": {
+    "role": "fixture"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "services",
+   "label": "Service connections",
+   "note": "Water, waste, power and extract air are brought to one place on the outside. On site the pod is slid into position and these few connections are made.",
+   "concept": "aeco-00813",
+   "params": {
+    "role": "services"
+   },
+   "move": [
+    0.4,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lifting-points",
+   "label": "Lifting points",
+   "note": "Eyes on the top for the crane.",
+   "concept": null,
+   "params": {
+    "role": "handling"
+   },
+   "move": [
+    0.0,
+    0.9,
+    0.0
+   ]
+  }
+ ]
+}

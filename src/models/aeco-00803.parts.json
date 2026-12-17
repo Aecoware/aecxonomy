@@ -1,0 +1,129 @@
+{
+ "concept": "aeco-00803",
+ "engine": "kit",
+ "params": {
+  "role": [
+   "context",
+   "mechanism",
+   "latching",
+   "trim",
+   "operation",
+   "security",
+   "keeper"
+  ]
+ },
+ "parts": [
+  {
+   "id": "door",
+   "label": "Door",
+   "note": "A piece of the door, with a hole through the face and one in from the edge.",
+   "concept": "aeco-00799",
+   "params": {
+    "role": "context"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "chassis",
+   "label": "Lock body",
+   "note": "The mechanism in the hole through the door. It turns the movement of the lever into the pulling back of the latch.",
+   "concept": null,
+   "params": {
+    "role": "mechanism"
+   },
+   "move": [
+    0.0,
+    0.15,
+    0.0
+   ]
+  },
+  {
+   "id": "latch",
+   "label": "Latch bolt",
+   "note": "A spring bolt with a sloped face. It slides back by itself when the door is pushed shut, and springs out into the strike.",
+   "concept": null,
+   "params": {
+    "role": "latching"
+   },
+   "move": [
+    0.1,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "faceplate",
+   "label": "Latch faceplate",
+   "note": "The plate on the edge of the door.",
+   "concept": null,
+   "params": {
+    "role": "trim"
+   },
+   "move": [
+    0.05,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "outside-lever",
+   "label": "Outside lever",
+   "note": "The handle on the outside, with the key cylinder in it.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    0.12
+   ]
+  },
+  {
+   "id": "inside-lever",
+   "label": "Inside lever",
+   "note": "The handle on the inside. It always opens the door, locked or not, so that nobody is shut in.",
+   "concept": null,
+   "params": {
+    "role": "operation"
+   },
+   "move": [
+    0.0,
+    0.0,
+    -0.12
+   ]
+  },
+  {
+   "id": "cylinder",
+   "label": "Key cylinder",
+   "note": "A plug that only the right key can turn. Pins of different lengths block it until the cuts of the key line them up.",
+   "concept": null,
+   "params": {
+    "role": "security"
+   },
+   "move": [
+    0.0,
+    0.1,
+    0.2
+   ]
+  },
+  {
+   "id": "strike",
+   "label": "Strike plate",
+   "note": "A plate on the frame with a hole that the latch springs into.",
+   "concept": "aeco-00800",
+   "params": {
+    "role": "keeper"
+   },
+   "move": [
+    0.15,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
