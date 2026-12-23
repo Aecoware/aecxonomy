@@ -6,4 +6,4 @@ pyshacl
 # scripts/make_models.py cuts openings with manifold3d. The version is pinned, since the model files must come out the same everywhere.
 manifold3d==4.0.0
 pytest==8.4.2
-playwright==1.60.0
+playwright==1.66.1
