@@ -2170,10 +2170,23 @@ function start(DATA) {
       panel.appendChild(sec(`Places in this view (${ts.length})`, box));
     }
 
-    if (d.children) {
-      const vk = visibleKids(d);
-      panel.appendChild(sec(`Narrower (${vk.length}${vk.length !== c.children.length ? ' of ' + c.children.length : ''})`, kidList(vk)));
-    }
+    // A marked link says kind of or part of (ADR 0006). Parts come from the part list, so they can sit elsewhere in the tree.
+    const nodesOf = codes => codes.map(x => T.byC.get(x)).filter(Boolean);
+    const up = nodesOf([c.parent]), link = DATA.k[c.code];
+    if (link && up.length) panel.appendChild(sec(link === 'kind' ? 'Kind of' : 'Part of', kidList(up)));
+    const others = nodesOf(DATA.p.filter(p => p[2] === c.code && p[0] !== c.parent).map(p => p[0]));
+    if (others.length) panel.appendChild(sec(`${link === 'part' ? 'Also part of' : 'Part of'} (${others.length})`, kidList(others)));
+    const vk = d.children ? visibleKids(d) : [];
+    const kidsWith = l => vk.filter(n => (DATA.k[n.data.c.code] || '') === l), allWith = l => c.children.filter(x => (DATA.k[x.code] || '') === l).length;
+    [['kind', 'Kinds'], ['', 'Narrower']].forEach(([l, title]) => {
+      const some = kidsWith(l), all = allWith(l);
+      if (all && d.children) panel.appendChild(sec(`${title} (${some.length}${some.length !== all ? ' of ' + all : ''})`, kidList(some)));
+    });
+    const parts = DATA.p.filter(p => p[0] === c.code);
+    Object.entries(DATA.needs).forEach(([need, words]) => {
+      const some = nodesOf(parts.filter(p => p[1] === need).map(p => p[2]));
+      if (some.length) panel.appendChild(sec(`Parts: ${words.toLowerCase()} (${some.length})`, kidList(some)));
+    });
     const ms = DATA.m[c.code] || [];
     let mbox;
     if (ms.length) {

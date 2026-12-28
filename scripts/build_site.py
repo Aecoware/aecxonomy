@@ -281,6 +281,9 @@ def explorer_file_contents(version, repo):
         "c": rows,
         "m": {k: v for k, v in maps.items() if k in cs},
         "r": pairs,
+        "k": {k: c["link"] for k, c in cs.items() if c["link"]},
+        "p": [[p["whole"], p["need"], p["part"]] for p in parts if p["whole"] in cs and p["part"] in cs],
+        "needs": {need: words for need, (_, words) in taxo.NEEDS.items()},
         "v": findings(),
         "tags": tag_defs,
     }

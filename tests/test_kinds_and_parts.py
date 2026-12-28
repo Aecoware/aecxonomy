@@ -7,6 +7,7 @@ from rdflib import Graph
 from rdflib.namespace import SKOS
 
 from conftest import AECO, ROOT
+from explorer import open_concept, open_map
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import taxo  # noqa: E402
@@ -86,3 +87,15 @@ def test_the_page_shows_kinds_parts_and_other_wholes_apart(page):
     assert page.locator("#broader h3").text_content() == "Kind of"
     assert page.locator("#broader a").get_attribute("href") == f"{FRAME}.html"
     assert page.locator(f"#wholes a[href='{LATERAL}.html']").count() == 1
+
+
+def test_the_side_panel_of_the_map_shows_kinds_and_parts_apart(page, taxonomy):
+    open_map(page, taxonomy, "icicle")
+    open_concept(page, SUPER)
+    panel = page.locator("#panel")
+    for title in ("Kinds (4)", "Parts: always (2)", "Parts: at least one of these (2)", "Parts: depends on the design (4)"):
+        assert panel.get_by_role("heading", name=title, exact=True).count() == 1, title
+    assert panel.get_by_role("heading", name="Narrower").count() == 0
+    open_concept(page, MOMENT)
+    assert panel.get_by_role("heading", name="Kind of", exact=True).count() == 1
+    assert panel.get_by_role("heading", name="Part of (1)", exact=True).count() == 1
