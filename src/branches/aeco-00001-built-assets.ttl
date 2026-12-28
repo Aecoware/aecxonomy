@@ -22,7 +22,6 @@ aeco:aeco-00001 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     aeco:group "Results" ;
-    aeco:depthLimit 3 ;
     dct:created "2026-10-24"^^xsd:date ;
     dct:modified "2026-10-24"^^xsd:date .
 

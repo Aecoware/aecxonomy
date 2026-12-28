@@ -1,0 +1,107 @@
+/* The shared parts of every page and every figure, on the values of tokens.css: the frame of a figure and its bars,
+   buttons, fields, switches, pills, the status sign, tables and the list of facts. A kind's own file, site/kinds/<kind>.css,
+   adds only what that kind needs. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: var(--weight-text) var(--text-body)/var(--leading-body) var(--sans); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button, select, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.muted { color: var(--muted); }
+.small { font-size: var(--text-small); line-height: var(--leading-small); }
+/* Codes, versions and figures. */
+.mono { font-family: var(--mono); font-size: var(--text-small); font-feature-settings: "zero" 1; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---- Buttons. One solid button per view; the others are outline or ghost. ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control); padding: 0 var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-md); background: var(--ink); color: var(--paper); font: var(--weight-label) var(--text-body)/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--shadow-card); transition: background-color var(--ease), opacity var(--ease); }
+.btn:hover { opacity: 0.9; }
+.btn:active { transform: translateY(1px); }
+.btn.outline, .btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); box-shadow: none; }
+.btn.ghost { border-color: transparent; }
+.btn.outline:hover, .btn.ghost:hover { background: var(--ground); opacity: 1; }
+.btn.small { min-height: var(--control-small); padding: 0 var(--space-3); }
+.btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* ---- Fields: a select, a text field, a checkbox, a slider ---- */
+.select, .input { min-height: var(--control); padding: var(--space-1) var(--space-3); border: 1px solid var(--field-edge); border-radius: var(--radius-md); background: var(--paper); color: var(--ink); font: var(--weight-text) var(--text-body)/1.4 var(--sans); max-width: 100%; }
+.check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-small); cursor: pointer; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--ink); }
+input[type="checkbox"], input[type="radio"] { flex: none; width: 16px; height: 16px; margin: 0; }
+
+/* A switch: two or more choices of which one is on. Buttons with aria-pressed. */
+.switch { display: inline-flex; padding: 3px; border-radius: var(--radius-lg); background: var(--ground); }
+.switch button { min-height: 28px; padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-md); background: transparent; color: var(--stone-600); font: var(--weight-label) var(--text-body)/1.2 var(--sans); cursor: pointer; transition: background-color var(--ease); }
+.switch button:hover { color: var(--ink); }
+.switch button[aria-pressed="true"] { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+
+/* ---- Pills. A pill always has a word. The status sign is a pill with a dashed edge: not yet accepted. ---- */
+.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 9px; border: 1px solid var(--hairline); border-radius: var(--radius-full); background: var(--ground); color: var(--stone-700); font: var(--weight-label) var(--text-tag)/1.4 var(--sans); white-space: nowrap; }
+.pill.status { border: 1px dashed var(--stone-400); background: var(--paper); color: var(--stone-600); }
+
+/* ---- The frame of a figure. Everything of the figure is inside it: the bar of controls at the top, the figure, and the
+   foot with the Machine-readable file and the downloads. ---- */
+.piece { margin: 0; min-width: 0; scroll-margin-top: 80px; }
+.frame { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--paper); box-shadow: var(--shadow-card); overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.bar.foot { border-bottom: 0; border-top: 1px solid var(--line); }
+.bar .push { margin-left: auto; }
+.bar label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-small); cursor: pointer; }
+.bar label:has(select) { flex: 1 1 14rem; min-width: 0; }
+.bar label select { flex: 1; min-width: 0; }
+.bar.foot .fmt { color: var(--muted); font-weight: var(--weight-text); }
+.pad { padding: var(--space-4); }
+/* A wide figure scrolls sideways inside its own named region, never the page. */
+.scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.piece h3 { margin: 0; font: var(--weight-heading) var(--text-section)/var(--leading-section) var(--sans); }
+.piece h4 { margin: 0; font: var(--weight-heading) var(--text-group)/var(--leading-group) var(--sans); }
+.piece .src { font-size: var(--text-small); color: var(--muted); }
+/* A note inside a figure: a grey panel, small text. */
+.note-in { margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--ground); color: var(--stone-700); font-size: var(--text-small); line-height: var(--leading-small); }
+/* The part of the figure that this page is about. For HTML parts; an SVG uses --lit-fill and --lit-edge itself. */
+.lit { background: var(--lit-fill); color: var(--ink); font-weight: var(--weight-label); }
+
+/* ---- Tables ---- */
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
+.table th, .table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { height: var(--control); padding-block: var(--space-1); vertical-align: middle; font-size: var(--text-small); font-weight: var(--weight-text); color: var(--muted); background: var(--stone-50); }
+.table tbody th { font-weight: var(--weight-label); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.table tr.lit > * { background: var(--lit-fill); }
+.table tr.lit > :first-child { box-shadow: inset 3px 0 0 var(--lit-edge); }
+
+/* ---- The facts under a figure ---- */
+.facts { display: grid; grid-template-columns: 112px minmax(0, 1fr); margin: var(--space-4) 0 0; }
+.facts dt, .facts dd { margin: 0; padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.facts dt { padding-right: var(--space-4); color: var(--muted); }
+
+/* ---- Small print a figure may need, for example "Sample. The project is made up." ---- */
+.stamp { display: inline-block; margin: 0; padding: 3px 10px; border: 1px dashed var(--stone-400); border-radius: var(--radius-lg); font-weight: var(--weight-label); font-size: var(--text-small); line-height: var(--leading-small); color: var(--stone-600); }
+
+/* ---- The foot of a frame: the files, then the sources behind a fold. A small number beside a value points at one. ---- */
+.cites { flex: 1 1 100%; font-size: var(--text-small); line-height: var(--leading-small); color: var(--muted); }
+.cites summary { width: fit-content; padding-block: 2px; cursor: pointer; }
+.cites ol { margin: var(--space-1) 0 0; padding-left: 1.6em; }
+.cites li + li { margin-top: var(--space-1); }
+.cites a { color: var(--ink); overflow-wrap: anywhere; }
+.cite { display: inline-block; min-width: 18px; margin-left: var(--space-1); padding: 0 var(--space-1); border-radius: var(--radius-sm); background: var(--ground); color: var(--stone-700); font: var(--weight-label) var(--text-tag)/18px var(--sans); text-align: center; text-decoration: none; }
+.cite:hover { background: var(--stone-200); color: var(--ink); }
+
+@media screen and (max-width: 767px) {
+  .cites summary { padding-block: 12px; }
+  .btn, .btn.small, .select, .input, .bar label, .check, .switch button { min-height: var(--control-tap); }
+  .bar { padding-inline: var(--space-3); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts dt { padding: var(--space-2) 0 0; }
+  .facts dd { padding: 0 0 var(--space-2); border-top: 0; }
+}
+/* On paper: no controls and no downloads, but the sources open, since the small numbers point at them. */
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .frame { box-shadow: none; }
+  .bar:not(.foot), .bar.foot:not(:has(.cites)), .bar.foot > :not(.cites) { display: none; }
+  .cites::details-content { content-visibility: visible; block-size: auto; }
+  .scroll { overflow: visible; }
+}

@@ -1,5 +1,5 @@
 # SHACL shapes for the AECO base taxonomy. Run with scripts/taxo.py check.
-# Checks SHACL cannot express (sentence length, depth, children, shared labels) live in taxo.py.
+# Checks SHACL cannot express (sentence length, children, shared labels, kinds and parts) live in taxo.py.
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix aeco: <https://w3id.org/aeco/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .

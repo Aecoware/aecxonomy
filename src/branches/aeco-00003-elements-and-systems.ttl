@@ -7,6 +7,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .
 
 aeco:aeco-00003 a skos:Concept ;
     skos:inScheme aeco:base ;
@@ -17,14 +18,13 @@ aeco:aeco-00003 a skos:Concept ;
         "building system"@en-US ,
         "construction element"@en-US ;
     skos:definition "A part of a built asset that people design and assemble from products to do a specific function. Examples are a foundation, an exterior wall, a roof and an HVAC system."@en ;
-    skos:scopeNote "The function view: a part in its place in the asset and what it does, such as a foundation, an exterior wall, a door assembly or a cooling system. The same physical item, seen as something to specify and buy, is a product. Related links join the two views. UniFormat works this way"@en ;
+    skos:scopeNote "The function view: a part in its place in the asset and what it does, such as a foundation, an exterior wall, a door assembly or a cooling system. The same physical item, seen as something to specify and buy, is a product. Related links join the two views"@en ;
     aeco:primaryTag aeco:tag-what ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     aeco:group "Results" ;
-    aeco:depthLimit 4 ;
     dct:created "2026-10-24"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00456 a skos:Concept ;
     skos:inScheme aeco:base ;
@@ -267,21 +267,23 @@ aeco:aeco-00457 a skos:Concept ;
 aeco:aeco-00590 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-00590" ;
     skos:prefLabel "Structural frame"@en-US , "Structural frame"@en-GB ;
     skos:altLabel "framing"@en-US ,
         "skeleton frame"@en-US ,
         "structural framing"@en-US ;
-    skos:definition "The columns, beams and load-bearing walls that carry the weight of a building to the foundations."@en ;
+    skos:definition "The connected columns and beams that carry the weight of a building to the foundations."@en ;
     aeco:primaryTag aeco:tag-what ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01008 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00590 ;
+    iso-thes:broaderPartitive aeco:aeco-00590 ;
     skos:notation "aeco-01008" ;
     skos:prefLabel "Beam"@en-US , "Beam"@en-GB ;
     skos:altLabel "girder"@en-US ,
@@ -292,11 +294,12 @@ aeco:aeco-01008 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01009 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00590 ;
+    iso-thes:broaderPartitive aeco:aeco-00590 ;
     skos:notation "aeco-01009" ;
     skos:prefLabel "Column"@en-US , "Column"@en-GB ;
     skos:altLabel "pillar"@en-US ,
@@ -307,27 +310,12 @@ aeco:aeco-01009 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
-
-aeco:aeco-01010 a skos:Concept ;
-    skos:inScheme aeco:base ;
-    skos:broader aeco:aeco-00590 ;
-    skos:notation "aeco-01010" ;
-    skos:prefLabel "Load-bearing wall"@en-US , "Loadbearing wall"@en-GB ;
-    skos:altLabel "bearing wall"@en-US ,
-        "structural wall"@en-US ;
-    skos:hiddenLabel "wall"@en-US ;
-    skos:definition "A vertical element of masonry, concrete or framing that supports floors and roofs above, in addition to its own weight."@en ;
-    skos:scopeNote "A wall that resists wind and seismic forces is a Shear wall"@en ;
-    aeco:primaryTag aeco:tag-what ;
-    aeco:tag aeco:tag-what ;
-    aeco:appliesUnder aeco:std-shared ;
-    dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01011 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00590 ;
+    iso-thes:broaderPartitive aeco:aeco-00590 ;
     skos:notation "aeco-01011" ;
     skos:prefLabel "Structural connection"@en-US , "Structural connection"@en-GB ;
     skos:altLabel "beam-to-column connection"@en-US ,
@@ -340,11 +328,28 @@ aeco:aeco-01011 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01123 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00590 ;
+    iso-thes:broaderGeneric aeco:aeco-00590 ;
+    skos:notation "aeco-01123" ;
+    skos:prefLabel "Moment frame"@en-US , "Moment-resisting frame"@en-GB ;
+    skos:altLabel "moment-resisting frame"@en-US ,
+        "rigid frame"@en-US ,
+        "rigid frame"@en-GB ;
+    skos:definition "A frame of beams and columns with rigid joints that resists wind and seismic forces without braces or shear walls."@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00591 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-00591" ;
     skos:prefLabel "Floor structure"@en-US , "Upper floors"@en-GB ;
     skos:altLabel "floor construction"@en-US ,
@@ -354,11 +359,12 @@ aeco:aeco-00591 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01012 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00591 ;
+    iso-thes:broaderPartitive aeco:aeco-00591 ;
     skos:notation "aeco-01012" ;
     skos:prefLabel "Floor slab"@en-US , "Floor slab"@en-GB ;
     skos:altLabel "elevated slab"@en-US ,
@@ -371,11 +377,12 @@ aeco:aeco-01012 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01013 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00591 ;
+    iso-thes:broaderPartitive aeco:aeco-00591 ;
     skos:notation "aeco-01013" ;
     skos:prefLabel "Joist"@en-US , "Joist"@en-GB ;
     skos:altLabel "bar joist"@en-US ,
@@ -388,11 +395,12 @@ aeco:aeco-01013 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00592 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-00592" ;
     skos:prefLabel "Roof structure"@en-US , "Roof structure"@en-GB ;
     skos:altLabel "roof deck"@en-US ,
@@ -403,11 +411,12 @@ aeco:aeco-00592 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01014 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00592 ;
+    iso-thes:broaderPartitive aeco:aeco-00592 ;
     skos:notation "aeco-01014" ;
     skos:prefLabel "Truss"@en-US , "Truss"@en-GB ;
     skos:altLabel "floor truss"@en-US ,
@@ -418,11 +427,12 @@ aeco:aeco-01014 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01015 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00592 ;
+    iso-thes:broaderPartitive aeco:aeco-00592 ;
     skos:notation "aeco-01015" ;
     skos:prefLabel "Rafter"@en-US , "Rafter"@en-GB ;
     skos:altLabel "common rafter"@en-US ,
@@ -432,11 +442,12 @@ aeco:aeco-01015 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01016 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00592 ;
+    iso-thes:broaderPartitive aeco:aeco-00592 ;
     skos:notation "aeco-01016" ;
     skos:prefLabel "Purlin"@en-US , "Purlin"@en-GB ;
     skos:altLabel "roof purlin"@en-US ;
@@ -445,26 +456,27 @@ aeco:aeco-01016 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00593 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-00593" ;
     skos:prefLabel "Lateral force-resisting system"@en-US , "Stability system"@en-GB ;
     skos:altLabel "braced frame"@en-US ,
-        "lateral system"@en-US ,
-        "moment frame"@en-US ;
+        "lateral system"@en-US ;
     skos:definition "The walls, braces and rigid frames that keep a building stable against wind and earthquakes."@en ;
     aeco:primaryTag aeco:tag-what ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01017 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00593 ;
+    iso-thes:broaderPartitive aeco:aeco-00593 ;
     skos:notation "aeco-01017" ;
     skos:prefLabel "Shear wall"@en-US , "Shear wall"@en-GB ;
     skos:altLabel "shear panel"@en-US ;
@@ -474,11 +486,12 @@ aeco:aeco-01017 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01018 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00593 ;
+    iso-thes:broaderPartitive aeco:aeco-00593 ;
     skos:notation "aeco-01018" ;
     skos:prefLabel "Brace"@en-US , "Brace"@en-GB ;
     skos:altLabel "X-bracing"@en-US ,
@@ -490,11 +503,12 @@ aeco:aeco-01018 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00594 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-00594" ;
     skos:prefLabel "Stair"@en-US , "Stair"@en-GB ;
     skos:altLabel "staircase"@en-US ,
@@ -505,11 +519,12 @@ aeco:aeco-00594 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01019 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00594 ;
+    iso-thes:broaderPartitive aeco:aeco-00594 ;
     skos:notation "aeco-01019" ;
     skos:prefLabel "Stair flight"@en-US , "Flight"@en-GB ;
     skos:altLabel "flight of stairs"@en-US ,
@@ -519,11 +534,12 @@ aeco:aeco-01019 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01020 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00594 ;
+    iso-thes:broaderPartitive aeco:aeco-00594 ;
     skos:notation "aeco-01020" ;
     skos:prefLabel "Stair landing"@en-US , "Landing"@en-GB ;
     skos:altLabel "intermediate landing"@en-US ,
@@ -535,11 +551,12 @@ aeco:aeco-01020 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01021 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00594 ;
+    iso-thes:broaderPartitive aeco:aeco-00594 ;
     skos:notation "aeco-01021" ;
     skos:prefLabel "Railing"@en-US , "Balustrade"@en-GB ;
     skos:altLabel "balustrade"@en-US ,
@@ -552,11 +569,12 @@ aeco:aeco-01021 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01000 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-01000" ;
     skos:prefLabel "Ramp"@en-US , "Ramp"@en-GB ;
     skos:altLabel "accessible ramp"@en-US ,
@@ -567,11 +585,29 @@ aeco:aeco-01000 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-25"^^xsd:date ;
-    dct:modified "2026-10-25"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01010 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
+    skos:notation "aeco-01010" ;
+    skos:prefLabel "Load-bearing wall"@en-US , "Loadbearing wall"@en-GB ;
+    skos:altLabel "bearing wall"@en-US ,
+        "structural wall"@en-US ;
+    skos:hiddenLabel "wall"@en-US ;
+    skos:definition "A vertical element of masonry, concrete or framing that supports floors and roofs above, in addition to its own weight."@en ;
+    skos:scopeNote "A wall that resists wind and seismic forces is a Shear wall"@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-10-25"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-01055 a skos:Concept ;
     skos:inScheme aeco:base ;
     skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderPartitive aeco:aeco-00457 ;
     skos:notation "aeco-01055" ;
     skos:prefLabel "Movement joint"@en-US , "Movement joint"@en-GB ;
     skos:altLabel "contraction joint"@en-US ,
@@ -585,7 +621,67 @@ aeco:aeco-01055 a skos:Concept ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-26"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01119 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderGeneric aeco:aeco-00457 ;
+    skos:notation "aeco-01119" ;
+    skos:prefLabel "Steel-framed superstructure"@en-US , "Steel-framed superstructure"@en-GB ;
+    skos:altLabel "steel-framed building"@en-US ;
+    skos:definition "A superstructure in which steel columns and beams, joined by bolts or welds, carry the loads."@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01120 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderGeneric aeco:aeco-00457 ;
+    skos:notation "aeco-01120" ;
+    skos:prefLabel "Cast-in-place concrete-framed superstructure"@en-US , "In situ concrete-framed superstructure"@en-GB ;
+    skos:altLabel "cast-in-place concrete frame building"@en-US ,
+        "in situ concrete frame building"@en-GB ;
+    skos:definition "A superstructure in which concrete columns, with beams or flat slabs, are cast on site and carry the loads."@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01121 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderGeneric aeco:aeco-00457 ;
+    skos:notation "aeco-01121" ;
+    skos:prefLabel "Mass timber superstructure"@en-US , "Mass timber superstructure"@en-GB ;
+    skos:altLabel "mass timber building"@en-US ,
+        "engineered timber structure"@en-GB ;
+    skos:definition "A superstructure in which large engineered wood members or panels carry the loads."@en ;
+    skos:scopeNote "Uses posts and beams, load-bearing panels, or both"@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
+
+aeco:aeco-01122 a skos:Concept ;
+    skos:inScheme aeco:base ;
+    skos:broader aeco:aeco-00457 ;
+    iso-thes:broaderGeneric aeco:aeco-00457 ;
+    skos:notation "aeco-01122" ;
+    skos:prefLabel "Load-bearing masonry superstructure"@en-US , "Loadbearing masonry superstructure"@en-GB ;
+    skos:altLabel "bearing wall masonry building"@en-US ,
+        "loadbearing masonry construction"@en-GB ;
+    skos:definition "A superstructure in which walls of brick, block or stone carry the floors and the roof."@en ;
+    aeco:primaryTag aeco:tag-what ;
+    aeco:tag aeco:tag-what ;
+    aeco:appliesUnder aeco:std-shared ;
+    dct:created "2026-12-28"^^xsd:date ;
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00458 a skos:Concept ;
     skos:inScheme aeco:base ;

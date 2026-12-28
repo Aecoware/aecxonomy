@@ -21,6 +21,22 @@ _Avoid_: Kipling tag, question, kind
 **Primary tag**:
 The first 5W1H tag of a concept.
 
+**Kind of**:
+The parent link that says every one of these is also one of those: a moment frame is a kind of structural frame.
+_Avoid_: Type of, is a
+
+**Part of**:
+The link that says this is a piece of that whole: a roof structure is a part of a superstructure. A concept can be a part of many wholes.
+_Avoid_: Belongs to, component of
+
+**Main part**:
+A concept listed as a part of another concept in `src/parts.tsv`. The whole always has it, has at least one of a group, or has it in some designs. Not to be confused with a Part, which is a piece of a 3D model.
+_Avoid_: Component, sub-element
+
+**Option**:
+A concept that is one way to build its parent, with its own main parts: mass timber superstructure is an option for superstructure.
+_Avoid_: Variant, alternative, configuration
+
 **Related concept**:
 A concept joined to another concept inside the taxonomy, outside the parent and child line.
 _Avoid_: Related link, link
@@ -90,6 +106,10 @@ _Avoid_: Area, zone
 **District**:
 In the territory map, a child of a region, drawn as a cell inside it. A click on a district opens its region.
 _Avoid_: Subregion
+
+**Section**:
+On the map, the Kinds or the Parts of one concept, drawn as one cell when it has both. It is not a concept: it has no code, and no count includes it.
+_Avoid_: Group, category
 
 **Filter**:
 A 5W1H tag or an outside standard that narrows which concepts the explorer shows. A concept counts under every tag it has.

@@ -5,6 +5,7 @@ site/aeco.jsonld
 site/aeco-mappings.ttl
 site/explorer-data.json
 site/explorer-turtle.json
+site/search.json
 site/c/
 site/models/
 site/sitemap.xml

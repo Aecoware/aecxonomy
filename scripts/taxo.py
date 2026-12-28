@@ -6,10 +6,13 @@ Needs Python 3.9+, rdflib and pyshacl.
 
   python3 scripts/taxo.py check
       Runs the SHACL shapes in scripts/shapes.ttl, plus the checks SHACL cannot do:
-      sentence length, unique labels, depth limits, children per concept, shared labels,
+      sentence length, unique labels, children per concept, shared labels, kinds and parts,
       deprecated concepts and their replacements, actions and the things they act on,
       and the field words in scripts/field-words.tsv: each word must find exactly the
       concepts listed for it. Exit code 1 when a blocking check fails.
+
+  python3 scripts/taxo.py parts
+      Writes src/parts.ttl from src/parts.tsv, the main parts of each concept. Then runs check.
 
   python3 scripts/build_site.py
       Builds the explorer and the merged data files in site/.
@@ -48,6 +51,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 BRANCHES = SRC / "branches"
 RELATED = SRC / "related.tsv"
+PARTS = SRC / "parts.tsv"
+PART_FIELDS = ["whole", "whole_label", "part", "part_label", "need", "added"]
+# How a whole needs a part: the property in Turtle, and the words on the concept page.
+NEEDS = {"always": ("requiredPart", "Always"), "choice": ("alternativePart", "At least one of these"), "design": ("optionalPart", "Depends on the design")}
+# What a parent link says (docs/adr/0006-kinds-and-parts.md). An unmarked link has only skos:broader.
+LINKS = {"kind": "broaderGeneric", "part": "broaderPartitive"}
+ISO_THES = Namespace("http://purl.org/iso25964/skos-thes#")
 REL_FIELDS = ["code_a", "label_a", "code_b", "label_b", "group", "session", "added"]
 MAP_FIELDS = ["code", "label_en_us", "relation", "target", "target_label", "note", "group", "added"]
 MAP_REL = {"exact": "skos:exactMatch", "close": "skos:closeMatch", "broad": "skos:broadMatch", "narrow": "skos:narrowMatch"}
@@ -69,7 +79,7 @@ STD = {"Shared": "std-shared", "AIA": "std-aia", "ConsensusDocs": "std-consensus
 STD_BACK = {v: k for k, v in STD.items()}
 CSV_FIELDS = ["temp_id", "code", "parent", "level", "session", "batch", "rev", "label_en_us", "label_en_gb", "definition",
               "alt_labels_en_us", "alt_labels_en_gb", "hidden_labels", "tags", "standard_sets", "scope_note", "iso_term",
-              "group", "depth_limit", "change_note", "refs", "decision", "comment", "edits", "decided_at", "applied_rev"]
+              "group", "change_note", "refs", "decision", "comment", "edits", "decided_at", "applied_rev"]
 MAX_WORDS = 25
 TODAY = dt.date.today().isoformat()
 ACTIONS = "aeco-01074"  # the Actions branch: verbs such as Approve, Submit and Close
@@ -82,6 +92,9 @@ PREFIXES = """@prefix aeco: <https://w3id.org/aeco/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 """
+
+
+ISO_PREFIX = f"@prefix iso-thes: <{ISO_THES}> .\n"
 
 
 def tag_iri(t):
@@ -130,10 +143,10 @@ def load():
                 tags.append(name)
         parent = g.value(s, SKOS.broader)
         repl = g.value(s, DCTERMS.isReplacedBy)
-        depth = g.value(s, AECO.depthLimit)
         out[code] = {
             "code": code,
             "parent": str(parent).replace(NS, "") if parent else "",
+            "link": next((k for k, prop in LINKS.items() if (s, ISO_THES[prop], parent) in g), ""),
             "label_en_us": labels.get("en-US", ""),
             "label_en_gb": labels.get("en-GB", ""),
             "definition": str(g.value(s, SKOS.definition) or ""),
@@ -144,7 +157,6 @@ def load():
             "std": sorted(STD_BACK.get(str(o).replace(NS, ""), str(o)) for o in g.objects(s, AECO.appliesUnder)),
             "scope_note": str(g.value(s, SKOS.scopeNote) or ""),
             "group": str(g.value(s, AECO.group) or ""),
-            "depth_limit": int(depth) if depth is not None else None,
             "created": str(g.value(s, DCTERMS.created) or TODAY),
             "modified": str(g.value(s, DCTERMS.modified) or TODAY),
             "deprecated": bool(g.value(s, OWL.deprecated)),
@@ -158,6 +170,8 @@ def load():
 def block(c):
     L = [f"aeco:{c['code']} a skos:Concept ;", "    skos:inScheme aeco:base ;"]
     L.append(f"    skos:broader aeco:{c['parent']} ;" if c["parent"] else "    skos:topConceptOf aeco:base ;")
+    if c["parent"] and c.get("link"):
+        L.append(f"    iso-thes:{LINKS[c['link']]} aeco:{c['parent']} ;")
     L.append(f'    skos:notation "{c["code"]}" ;')
     labels = [lit(c["label_en_us"], "en-US")] + ([lit(c["label_en_gb"], "en-GB")] if c["label_en_gb"] else [])
     L.append("    skos:prefLabel " + " , ".join(labels) + " ;")
@@ -180,8 +194,6 @@ def block(c):
         L.append(f"    aeco:actsOn aeco:{c['acts_on']} ;")
     if c["group"]:
         L.append(f'    aeco:group "{c["group"]}" ;')
-    if c["depth_limit"]:
-        L.append(f"    aeco:depthLimit {int(c['depth_limit'])} ;")
     if c["deprecated"]:
         L.append("    owl:deprecated true ;")
         if c["replaced_by"]:
@@ -209,8 +221,9 @@ def render(concepts):
         for old in BRANCHES.glob(f"{t}-*.ttl"):
             if old.name != name:
                 old.unlink()
-        body = [f"# Branch {t}: {c['label_en_us']}", "# Generated by scripts/taxo.py from accepted review decisions. Edit through the review, not by hand.", "", PREFIXES]
-        body += [block(concepts[k]) + "\n" for k in [t] + descendants(concepts, t)]
+        body = [f"# Branch {t}: {c['label_en_us']}", "# Generated by scripts/taxo.py from accepted review decisions. Edit through the review, not by hand.", ""]
+        blocks = [block(concepts[k]) + "\n" for k in [t] + descendants(concepts, t)]
+        body += [PREFIXES + (ISO_PREFIX if any("iso-thes:" in b for b in blocks) else "")] + blocks
         (BRANCHES / name).write_text("\n".join(body))
     modified = max([c["modified"] for c in concepts.values()] + [TODAY])
     base = [
@@ -235,11 +248,17 @@ def render(concepts):
              "",
              'aeco:group a owl:DatatypeProperty ;\n    rdfs:label "framework group"@en ;\n    rdfs:comment "For a top branch: Results, Process, Resources or Properties after the ISO 12006-2 framework, or Added for a branch outside it."@en .',
              "",
-             'aeco:depthLimit a owl:DatatypeProperty ;\n    rdfs:label "depth limit"@en ;\n    rdfs:comment "For a top branch: the maximum number of levels in the base, the top branch included."@en .',
-             "",
              'aeco:actionType a owl:ObjectProperty ;\n    rdfs:label "action type"@en ;\n    rdfs:comment "For a concept that names one action on one thing, such as Approve change order: the action, a concept in the Actions branch."@en ;\n    rdfs:range skos:Concept .',
              "",
              'aeco:actsOn a owl:ObjectProperty ;\n    rdfs:label "acts on"@en ;\n    rdfs:comment "For a concept that names one action on one thing: the thing that the action acts on, such as Change order."@en ;\n    rdfs:range skos:Concept .',
+             ""]
+    base += ['aeco:hasPart a owl:ObjectProperty ;\n    rdfs:subPropertyOf dct:hasPart ;\n    rdfs:label "has part"@en ;\n    rdfs:comment "Links a whole to one of its main parts. A part can belong to many wholes. It says nothing about how many, how large or where."@en ;\n    rdfs:range skos:Concept .',
+             "",
+             'aeco:requiredPart a owl:ObjectProperty ;\n    rdfs:subPropertyOf aeco:hasPart ;\n    rdfs:label "always has part"@en ;\n    rdfs:comment "The whole always has this part."@en ;\n    rdfs:range skos:Concept .',
+             "",
+             'aeco:alternativePart a owl:ObjectProperty ;\n    rdfs:subPropertyOf aeco:hasPart ;\n    rdfs:label "has at least one of the parts"@en ;\n    rdfs:comment "The whole has at least one of all the parts that it names with this property."@en ;\n    rdfs:range skos:Concept .',
+             "",
+             'aeco:optionalPart a owl:ObjectProperty ;\n    rdfs:subPropertyOf aeco:hasPart ;\n    rdfs:label "can have part"@en ;\n    rdfs:comment "The whole has this part in some designs and not in others."@en ;\n    rdfs:range skos:Concept .',
              ""]
     (SRC / "aeco-base.ttl").write_text("\n".join(base))
 
@@ -265,6 +284,87 @@ def render_related(rows):
         body.append(f"aeco:{r['code_a']} skos:related aeco:{r['code_b']} .  # {r['label_a']} / {r['label_b']}")
         body.append(f"aeco:{r['code_b']} skos:related aeco:{r['code_a']} .")
     (SRC / "related.ttl").write_text("\n".join(body) + "\n")
+
+
+# ---------- parts ----------
+def read_parts():
+    if not PARTS.exists():
+        return []
+    with open(PARTS, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def render_parts(rows):
+    with open(PARTS, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=PART_FIELDS, delimiter="\t")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in PART_FIELDS})
+    body = ["# The main parts of concepts in the Aecoware Open Taxonomy.", "# Generated by scripts/taxo.py parts from src/parts.tsv.", "", PREFIXES]
+    body += [f"aeco:{r['whole']} aeco:{NEEDS[r['need']][0]} aeco:{r['part']} .  # {r['whole_label']} / {r['part_label']}"
+             for r in sorted(rows, key=lambda x: (x["whole"], list(NEEDS).index(x["need"]), x["part"]))]
+    (SRC / "parts.ttl").write_text("\n".join(body) + "\n", encoding="utf-8")
+
+
+def parts():
+    """Write src/parts.ttl again from src/parts.tsv, with the labels of today, then run check."""
+    cs, rows = load(), read_parts()
+    bad = [f"{r['whole']} / {r['part']}: {r['need']}" for r in rows if r["need"] not in NEEDS or r["whole"] not in cs or r["part"] not in cs]
+    if bad:
+        print("\n".join(["Unknown code or need in src/parts.tsv:"] + bad))
+        return bad
+    for r in rows:
+        r["whole_label"], r["part_label"] = cs[r["whole"]]["label_en_us"], cs[r["part"]]["label_en_us"]
+    render_parts(rows)
+    print(f"{len(rows)} part links written.")
+    return check()
+
+
+def part_findings(cs, rows):
+    """Kinds and parts: the marks on parent links and the rows of src/parts.tsv agree, and nothing is part of itself."""
+    out, wholes, seen = [], {}, set()
+    for r in rows:
+        w, p, need = r["whole"], r["part"], r["need"]
+        tag = f"{w}, {p}"
+        if w not in cs or p not in cs:
+            out.append(("BLOCK", tag, "Part", "A part link points to a code that is not in the base."))
+            continue
+        if need not in NEEDS:
+            out.append(("BLOCK", tag, "Part", f"Unknown need '{need}'. Use always, choice or design."))
+            continue
+        if (w, p) in seen:
+            out.append(("BLOCK", tag, "Part", "The same part is listed twice for one whole."))
+        seen.add((w, p))
+        if cs[w]["deprecated"] or cs[p]["deprecated"]:
+            out.append(("WARN", tag, "Part", "A part link names a deprecated concept. Move it to the replacement."))
+        if cs[p]["parent"] == w and cs[p]["link"] != "part":
+            out.append(("BLOCK", tag, "Part", "A concept is not both a kind of and a part of the same concept. Mark the parent link as part, or remove the part link."))
+        wholes.setdefault(w, {})[p] = need
+    for code, c in cs.items():
+        if c["link"] == "part" and not c["deprecated"] and (c["parent"], code) not in seen:
+            out.append(("BLOCK", code, "Part", f"It is marked as a part of {c['parent']}, but src/parts.tsv does not say how that whole needs it."))
+    for w, ps in wholes.items():
+        if list(ps.values()).count("choice") == 1:
+            out.append(("BLOCK", w, "Part", "A choice needs two or more parts to choose from."))
+        todo, below = list(ps), set()
+        while todo:
+            p = todo.pop()
+            if p not in below:
+                below.add(p)
+                todo += wholes.get(p, {})
+        if w in below:
+            out.append(("BLOCK", w, "Part", "The part links go round in a circle: the concept is a part of itself."))
+        # A kind keeps what its parent says: every part the parent always has, and one of each choice.
+        parent = cs[w]["parent"]
+        if cs[w]["link"] == "kind" and parent in wholes:
+            for p, need in wholes[parent].items():
+                if need == "always" and ps.get(p) != "always":
+                    out.append(("BLOCK", w, "Part", f"{parent} always has {p}, so this kind of it has it too."))
+            choice = {p for p, need in wholes[parent].items() if need == "choice"}
+            mine = {p for p in choice if ps.get(p) == "always"} or (choice if all(ps.get(p) == "choice" for p in choice) else set())
+            if choice and not mine:
+                out.append(("BLOCK", w, "Part", f"{parent} has at least one of {', '.join(sorted(choice))}. This kind of it must say which, or keep the choice."))
+    return out
 
 
 def relate(tsv_path, specs):
@@ -435,17 +535,6 @@ def check(verbose=True, all_findings=False):
                 lab_index.setdefault((lang, c[key].lower()), []).append(code)
         if not c["label_en_gb"] and "Shared" in c["std"]:
             found.append(("WARN", code, "en-GB", "A Shared concept has no en-GB label."))
-        # depth
-        depth, cur, top, guard = 1, c, c, 0
-        while cur["parent"] and guard < 10:
-            cur = cs.get(cur["parent"]) or {"parent": ""}
-            if "code" in cur:
-                top = cur
-            depth += 1
-            guard += 1
-        limit = top.get("depth_limit")
-        if limit and depth > limit:
-            found.append(("BLOCK", code, "Depth", f"Level {depth} is past the limit of {limit} for {top['label_en_us']}."))
         kids = [k for k, o in cs.items() if o["parent"] == code and not o["deprecated"]]
         if len(kids) == 1:
             found.append(("WARN", code, "Children", "Only one child. Merge, or add a sibling."))
@@ -520,6 +609,7 @@ def check(verbose=True, all_findings=False):
             found.append(("BLOCK", code, "Action", f"actsOn {on} is not a concept outside the Actions branch."))
         elif cs[on]["deprecated"]:
             found.append(("WARN", code, "Action", f"actsOn {on} is deprecated. Move it to the replacement."))
+    found += part_findings(cs, read_parts())
     found += field_word_findings(cs)
     found = sorted(set(found))
     if all_findings:
@@ -611,9 +701,9 @@ def apply(csv_path, reviews_dir):
                 "alt_en_us": split_list(r["alt_labels_en_us"]), "alt_en_gb": split_list(r["alt_labels_en_gb"]),
                 "hidden": split_list(r["hidden_labels"]), "tags": split_list(r["tags"], ","),
                 "std": split_list(r["standard_sets"]), "scope_note": r["scope_note"], "group": r["group"],
-                "depth_limit": int(r["depth_limit"]) if r["depth_limit"] else None,
                 "created": old.get("created", TODAY), "modified": TODAY, "deprecated": False, "replaced_by": "",
                 "action_type": old.get("action_type", ""), "acts_on": old.get("acts_on", ""),
+                "link": old.get("link", "") if old.get("parent") == (parent or "") else "",
             }
         log.append(r)
     render(concepts)
@@ -702,11 +792,13 @@ def page(csv_path, out_dir):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if not args or args[0] not in ("check", "apply", "page", "relate", "map"):
+    if not args or args[0] not in ("check", "parts", "apply", "page", "relate", "map"):
         print(__doc__)
         sys.exit(2)
     if args[0] == "check":
         sys.exit(1 if check() else 0)
+    if args[0] == "parts":
+        sys.exit(1 if parts() else 0)
     if args[0] == "apply":
         sys.exit(1 if apply(args[1], args[2]) else 0)
     if args[0] == "relate":

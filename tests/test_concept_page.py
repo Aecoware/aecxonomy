@@ -71,7 +71,6 @@ def test_only_a_page_with_a_model_names_the_viewer_and_the_model_file_is_copied(
         html = (site / "c" / f"{code}.html").read_text(encoding="utf-8")
         assert ('id="model"' in html) == (code in modelled), code
         assert ("Examples (" in html) == (code in exampled), code
-        assert ("No examples yet" in html) == (code not in exampled), code
     for src in re.findall(r'data-src="\.\./models/([^"]+)"', "".join((site / "c" / f"{c}.html").read_text(encoding="utf-8") for c in modelled)):
         assert (site / "models" / src).exists(), src
 
@@ -80,7 +79,7 @@ def test_a_model_of_parts_lists_its_parts_in_the_page_with_links_to_their_concep
     assert parted(), "src/models.ttl should hold at least one model made of parts"
     for code, desc in parted().items():
         html = (site / "c" / f"{code}.html").read_text(encoding="utf-8")
-        assert 'class="model parts"' in html and f"<h3>Parts ({len(desc['parts'])})</h3>" in html, code
+        assert 'class="model parts ' in html and f"<h3>Parts ({len(desc['parts'])})</h3>" in html, code
         assert (site / "models" / f"{code}.parts.json").exists(), code
         for p in desc["parts"]:
             row = re.search(rf'<li data-part="{p["id"]}">.*?</li>', html, re.S).group(0)
@@ -88,9 +87,9 @@ def test_a_model_of_parts_lists_its_parts_in_the_page_with_links_to_their_concep
             if p["concept"]:
                 assert f'<a href="{p["concept"]}.html">{taxonomy[p["concept"]]["label"]}</a>' in row, p["id"]
     viewer = (site / "model-parts.js").read_text(encoding="utf-8")
-    template = (site / "concept-template.html").read_text(encoding="utf-8")
+    page_js = (site / "page.js").read_text(encoding="utf-8")
     pinned = re.search(r"https://cdn\.jsdelivr\.net/npm/three@[\d.]+/build/three\.module\.min\.js", viewer).group(0)
-    assert f"const THREE_URL = '{pinned}'" in template and re.search(r"THREE_HASH = 'sha384-[A-Za-z0-9+/=]{64}'", template)
+    assert f"const THREE_URL = '{pinned}'" in page_js and re.search(r"THREE_HASH = 'sha384-[A-Za-z0-9+/=]{64}'", page_js)
 
 
 def test_the_examples_export_holds_every_model_and_example(site):
@@ -168,14 +167,12 @@ def test_the_parts_viewer_loads_on_request_and_shows_hides_pulls_and_cuts(page, 
     expect(page.get_by_role("button", name="Open in 3D")).to_be_enabled()
 
 
-def test_a_concept_without_a_model_or_examples_says_so_and_offers_to_take_one(page, taxonomy):
+def test_a_concept_without_a_model_or_examples_shows_neither_section(page, taxonomy):
     modelled, exampled = extras()
     code = sorted(set(taxonomy) - modelled - exampled)[0]
     page.goto(f"/c/{code}.html")
     expect(page.locator("#model")).to_have_count(0)
-    expect(page.locator("#examples")).to_contain_text("No examples yet")
-    suggest = page.locator("#examples").get_by_role("link", name="Suggest one")
-    assert code in suggest.get_attribute("href")
+    expect(page.locator("#examples")).to_have_count(0)
 
 
 def test_the_data_tabs_switch_and_the_copy_button_copies(page, taxonomy):
@@ -186,7 +183,7 @@ def test_the_data_tabs_switch_and_the_copy_button_copies(page, taxonomy):
     page.get_by_role("tab", name="JSON-LD").click()
     expect(page.locator("pre[data-k=ttl]")).to_be_hidden()
     expect(page.locator("pre[data-k=jsonld]")).to_contain_text('"skos:prefLabel"')
-    page.get_by_role("button", name="Copy IRI").click()
+    page.get_by_role("button", name="Copy link").click()
     expect(page.get_by_role("button", name="Copied")).to_be_visible()
     assert page.evaluate("navigator.clipboard.readText()") == f"https://w3id.org/aeco/{code}"
 
@@ -198,18 +195,29 @@ def test_the_page_links_into_the_map_and_the_map_links_back_to_the_page(page, ta
     expect_loaded(page, taxonomy)
     panel = page.locator("#panel")
     expect(panel.get_by_role("heading", level=2)).to_have_text(taxonomy[code]["label"])
-    link = panel.get_by_role("link", name="Page")
+    link = panel.get_by_role("link", name="Open the page")
     assert link.get_attribute("href") == f"c/{code}.html"
     link.click()
     expect(page.get_by_role("heading", level=1)).to_have_text(taxonomy[code]["label"])
 
 
-def test_the_search_box_on_a_page_opens_the_explorer_with_the_results(page, taxonomy):
-    code = sorted(extras()[0])[0]
-    page.goto(f"/c/{code}.html")
+def test_the_search_field_on_a_page_lists_concepts_and_enter_opens_the_explorer(page, taxonomy):
+    code = "aeco-01123"
+    page.goto("/c/aeco-00457.html")
     box = page.get_by_role("searchbox")
     box.fill(taxonomy[code]["label"])
-    box.press("Enter")
+    hit = page.get_by_role("option").filter(has_text=code)
+    expect(hit).to_have_attribute("href", f"../c/{code}.html")
+    box.press("Enter")   # no row is picked, so the words go to the explorer
     expect_loaded(page, taxonomy)
     expect(page.get_by_role("option").filter(has_text=code)).to_be_visible()
     assert "q=" not in page.url
+
+
+def test_nothing_but_the_3d_viewer_loads_from_another_site(site):
+    """The fonts, the styles and D3 are in the site itself (docs/adr/0007-application-look.md)."""
+    pages = [site / "index.html", site / "404.html"] + [site / "c" / f"{c}.html" for c in ("aeco-00457", "aeco-01123")]
+    for p in pages:
+        html = p.read_text(encoding="utf-8")
+        loaded = re.findall(r'<script[^>]*src="([^"]+)"|<link rel="(?:stylesheet|preload|preconnect)" href="([^"]+)"', html)
+        assert loaded and not [u for pair in loaded for u in pair if u.startswith("http")], p.name

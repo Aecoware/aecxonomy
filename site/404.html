@@ -5,36 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found · Aecoware Open Taxonomy</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='61 66 232 232'%3E%3Crect x='61' y='66' width='232' height='232' fill='%23121211'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8'/%3E%3Cpolygon points='81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5'/%3E%3Cpolygon points='81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='61 66 232 232'%3E%3Crect x='61' y='66' width='232' height='232' fill='%231a1a1a'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8'/%3E%3Cpolygon points='81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5'/%3E%3Cpolygon points='81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5'/%3E%3C/g%3E%3C/svg%3E">
+<!-- GitHub Pages shows this page at any address that has none, however deep, so every link here starts at the site's root.
+     The look is that of the concept pages, from the same three files. -->
+<link rel="stylesheet" href="/aecxonomy/tokens.css">
+<link rel="stylesheet" href="/aecxonomy/piece.css">
+<link rel="stylesheet" href="/aecxonomy/concept.css">
 <style>
-  /* The look of the explorer, in a few lines: ground, ink, square corners, no web fonts needed for one page. */
-  body { margin: 0; background: #f1f0ec; color: #121211; font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .ribbon { background: #121211; color: #fff; font: 12px ui-monospace, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 16px; }
-  .ribbon a { color: inherit; text-decoration: none; }
-  main { max-width: 40rem; margin: 0 auto; padding: 64px 16px 96px; }
-  .eyebrow { margin: 0 0 16px; font: 12px ui-monospace, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #57534e; }
-  h1 { margin: 0 0 24px; font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.15 Newsreader, Georgia, serif; }
-  p { margin: 0 0 16px; }
-  code { font: 13px ui-monospace, Menlo, monospace; background: #fff; border: 1px solid #d6d3d1; padding: 0 6px; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; margin-top: 16px; font-weight: 500; border: 1px solid #121211; background: #121211; color: #fff; text-decoration: none; }
+  .lost { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-height: 55vh; padding-block: var(--space-16); }
+  .lost p { margin: 0; max-width: var(--measure); }
+  .lost dl { width: 100%; max-width: 720px; grid-template-columns: 136px minmax(0, 1fr); margin-block: 0 var(--space-2); border-bottom: 1px solid var(--line); }
+  @media (max-width: 767px) { .lost dl { grid-template-columns: minmax(0, 1fr); } }
+  .lost dd { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<div class="ribbon"><a href="https://aecoware.com">Aecoware.com ↗</a></div>
-<main>
-  <p class="eyebrow">Aecoware Open Taxonomy · 404</p>
-  <h1>There is no page at this address.</h1>
-  <p>Every concept has a page, such as <code>https://aecoware.github.io/aecxonomy/c/aeco-01008.html</code>, a place in the explorer, such as <code>https://aecoware.github.io/aecxonomy/#aeco-01008</code>, and a permanent IRI, such as <code>https://w3id.org/aeco/aeco-01008</code>.</p>
-  <p id="hint"></p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/aecxonomy/" aria-label="Aecoware Open Taxonomy, back to the explorer">
+      <svg width="28" height="28" viewBox="61 66 232 232" aria-hidden="true"><rect x="61" y="66" width="232" height="232"></rect><g><polygon points="81,114.5 223.2,114.5 273,134.2 273,155.8 127,155.8 81,136.8"></polygon><polygon points="81,191 236,165.5 273,165.5 273,187.5 125.6,208.4 81,199.5"></polygon><polygon points="81,219.5 224.6,219.5 273,228 273,249.2 125,249.2 81,239.5"></polygon></g></svg>
+      <span>Aecoware Open Taxonomy</span>
+    </a>
+    <form class="search" role="search" action="/aecxonomy/">
+      <div class="box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20 L16 16"></path></g></svg>
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Search, for example moment frame">
+      </div>
+    </form>
+  </div>
+</header>
+<main class="wrap lost">
+  <h1>There is no page at this address</h1>
+  <p id="hint" hidden></p>
+  <p>Every concept has three addresses. This is what they look like:</p>
+  <dl class="facts">
+    <dt>Its page</dt><dd class="mono">https://aecoware.github.io/aecxonomy/c/aeco-01008.html</dd>
+    <dt>In the map</dt><dd class="mono">https://aecoware.github.io/aecxonomy/#aeco-01008</dd>
+    <dt>Permanent link</dt><dd class="mono">https://w3id.org/aeco/aeco-01008</dd>
+  </dl>
   <a class="btn" href="/aecxonomy/">Open the explorer</a>
 </main>
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand"><p class="f-name">Aecoware Open Taxonomy</p><p>An open SKOS taxonomy for architecture, engineering, construction and operations.</p></div>
+      <ul><li><a href="/aecxonomy/">The explorer</a></li><li><a href="https://github.com/Aecoware/aecxonomy">Source on GitHub</a></li><li><a href="https://github.com/Aecoware/aecxonomy/blob/main/NOTICE.md">Credits and third-party notices</a></li><li><a href="https://aecoware.com">Aecoware.com</a></li></ul>
+    </div>
+    <p class="f-note"><span>© 2026 the Aecoware founders</span><span>Content <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, code Apache 2.0</span></p>
+  </div>
+</footer>
 <script>
-  // A path that ends in a concept code, such as /aecxonomy/aeco-01008, most likely meant the concept.
+  // An address that ends in a concept code, such as /aecxonomy/aeco-01008, most likely meant the concept.
   const m = location.pathname.match(/(aeco-\d{5})\/?$/);
   if (m) {
     const a = document.createElement('a'); a.href = '/aecxonomy/c/' + m[1] + '.html'; a.textContent = 'Open the page of ' + m[1];
-    const p = document.getElementById('hint'); p.textContent = 'This address ends in a concept code. '; p.appendChild(a); p.append('.');
+    const p = document.getElementById('hint'); p.append('This address ends in a concept code. ', a, '.'); p.hidden = false;
   }
 </script>
 </body>

@@ -1,0 +1,49 @@
+/* The 3D model on a concept page: the drawing, and the viewer with its panel, all in one frame. Only pages with a model
+   load this file. Values come from tokens.css; the frame, the bar and the buttons from piece.css. The viewer,
+   site/model-parts.js, reads the --m- variables, so its dark look is only another set of them. */
+.piece-model { --m-paper: var(--paper); --m-shade: var(--tone-4); --m-ink: var(--ink); --m-accent: var(--stone-400); --m-section: var(--tone-5); --m-ground: var(--paper); }
+.piece-model.dark { --m-paper: var(--stone-700); --m-shade: var(--ink); --m-ink: var(--stone-100); --m-accent: var(--stone-400); --m-section: var(--stone-300); --m-ground: var(--ink); }
+
+/* ---- The stage: a line drawing until the viewer opens ---- */
+.stage3d { position: relative; display: grid; place-items: center; height: min(34rem, 72vh); background: var(--m-ground); overflow: hidden; }
+.stage3d img { display: block; width: 100%; height: 100%; padding: var(--space-4); object-fit: contain; }
+.stage3d .open3d { position: absolute; left: var(--space-4); bottom: var(--space-4); z-index: 1; }
+.stage3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.stage3d canvas:active { cursor: grabbing; }
+.stage3d canvas:focus-visible { outline-offset: -2px; }
+.stage3d .pointed { position: absolute; left: var(--space-3); top: var(--space-3); max-width: calc(100% - var(--space-6)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--m-ink); color: var(--m-ground); font: var(--weight-label) var(--text-small)/var(--leading-small) var(--sans); pointer-events: none; }
+
+/* ---- Open: the model on the left, the tools and the parts on the right ---- */
+.piece-model.open .viewer3d { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; }
+.piece-model.open .viewer3d > .foot { grid-column: 1 / -1; }
+.panel3d { display: flex; flex-direction: column; height: min(34rem, 72vh); min-width: 0; border-left: 1px solid var(--line); font-size: var(--text-small); line-height: var(--leading-small); }
+.tools3d { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.tools3d .range { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-small); white-space: nowrap; }
+.tools3d .range input { flex: 1; min-width: 0; }
+.panel3d .close3d { flex: none; margin: var(--space-3); }
+.panel3d h3 { padding: var(--space-3) var(--space-3) var(--space-2); font-size: var(--text-small); line-height: var(--leading-small); }
+.partlist { flex: 1; min-height: 0; margin: 0; padding: 0; overflow-y: auto; border-block: 1px solid var(--line); list-style: none; }
+.partlist li { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); cursor: pointer; }
+.partlist li:first-child { border-top: 0; }
+.partlist li.on { background: var(--lit-fill); }
+.partlist li.off b { color: var(--muted); font-weight: var(--weight-text); }
+.partlist li input { margin-top: 2px; }
+.partlist li > div { min-width: 0; }
+.partlist b { display: block; font-weight: var(--weight-label); }
+.partlist .words { display: block; font-size: var(--text-tag); color: var(--muted); }
+/* The note and the link show for the part in hand only, so that a long list stays short. */
+.partlist p, .partlist a { display: none; margin: var(--space-1) 0 0; }
+.partlist li.open p { display: block; }
+.partlist li.open a { display: inline-block; }
+
+@media screen and (max-width: 767px) {
+  .stage3d { height: auto; aspect-ratio: 1 / 1; }
+  .stage3d img { padding: var(--space-2); }
+  .piece-model.open .viewer3d { grid-template-columns: minmax(0, 1fr); }
+  .panel3d { height: auto; border-left: 0; border-top: 1px solid var(--line); }
+  .partlist { max-height: 20rem; }
+  .tools3d .range { min-height: var(--control-tap); }
+}
+@media print {
+  .stage3d .open3d { display: none; }
+}
