@@ -1,5 +1,7 @@
 # A 3D model is made of named parts, built by the kit or by Blender, and shown in one viewer
 
+> Superseded by [ADR 0005](0005-no-models-or-examples.md): the models, the viewer and the build engines are gone from the repository.
+
 ADR 0003 gave a physical concept a 3D model: one shape in one piece, shown with `<model-viewer>`. That shows what a thing looks like. It does not show how the thing is put together, and that is what a reader of a taxonomy of building elements needs: a wall has an exterior face, a frame and an interior face. So a model is now made of named parts, and the page lets a reader point at a part, hide it, pull the parts apart and cut the model in half. Only agents author models; no outside model is used, so every model stays Aecoware's own work under CC BY 4.0.
 
 ## The part contract

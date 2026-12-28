@@ -11,12 +11,10 @@ Reads src/, scripts/shapes.ttl, site/template.html and site/concept-template.htm
   c/<code>.html         one page for each concept (docs/adr/0003-concept-page.md)
   c/<code>.ttl, .jsonld the same concept as Turtle and as JSON-LD, for tools and agents
   sitemap.xml           the explorer and every concept page
-  models/               the 3D models and their posters, copied from src/models/
   aeco.ttl              the core taxonomy in one Turtle file: the scheme, the concepts,
                         the 5W1H tags, the standard sets and the related links
   aeco.jsonld           the same core taxonomy in JSON-LD
   aeco-mappings.ttl     every link to an outside standard, in one Turtle file
-  aeco-examples.ttl     the 3D models and the examples, from the opt-in files src/models.ttl and src/examples/
 
 Needs Python 3.9+, rdflib and pyshacl.
 """
@@ -26,8 +24,6 @@ import hashlib
 import json
 import pathlib
 import re
-import shutil
-import struct
 import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -45,7 +41,6 @@ LICENSE_IRI = "https://creativecommons.org/licenses/by/4.0/"
 OUT_PREFIX = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
 BY_NAME = [("iso", "mappings-iso-12006-2.tsv", "iso_12006_2_class"), ("riba", "mappings-riba-plan-of-work.tsv", "riba_stage")]
 SH = Namespace("http://www.w3.org/ns/shacl#")
-SCHEMA = Namespace("https://schema.org/")
 RULE = {  # rule findings from taxo.check: (path, component) for the explorer's validation report
     "en-GB": ("skos:prefLabel", "EnGbLabel"),
     "Length": ("skos:definition", "SentenceLength"),
@@ -130,105 +125,6 @@ def concept_ttl(c, maps, related):
     return taxo.block(c) + ("\n\n" + "\n".join(lines) if lines else "")
 
 
-def read_parts(path, glb, code, cs):
-    """The description of a model made of parts (docs/adr/0004-model-parts.md), and what is wrong with it."""
-    if not path.exists():
-        return None, [f"src/models/{path.name} does not exist."]
-    doc, wrong = json.loads(path.read_text(encoding="utf-8")), []
-    if doc.get("concept") != code:
-        wrong.append(f"{path.name} is about {doc.get('concept')}, not {code}.")
-    ids = [p["id"] for p in doc["parts"]]
-    for p in doc["parts"]:
-        if not (p.get("label") and p.get("note") and len(p.get("move", [])) == 3):
-            wrong.append(f"the part {p['id']} needs a label, a note and a move.")
-        if p.get("concept") and (p["concept"] not in cs or cs[p["concept"]]["deprecated"]):
-            wrong.append(f"the part {p['id']} names {p['concept']}, which is not a concept in use.")
-    if glb.exists():
-        data = glb.read_bytes()
-        nodes = [n.get("name") for n in json.loads(data[20:20 + struct.unpack("<I", data[12:16])[0]])["nodes"]]
-        if sorted(nodes) != sorted(ids):
-            wrong.append(f"the nodes of {glb.name} are {sorted(nodes)} but {path.name} describes {sorted(ids)}.")
-    return doc, wrong
-
-
-def read_extras(cs):
-    """The 3D models and the examples from the opt-in files, checked, and their graph for the export.
-
-    Returns models by code, examples by code, each concept's part of the graph as Turtle for the page's Data tab, the
-    problems that stop the build, and the whole graph.
-    """
-    g = Graph()
-    for path in [SRC / "models.ttl"] + sorted((SRC / "examples").glob("*.ttl")):
-        if path.exists():
-            g.parse(path, format="turtle")
-    bind(g).bind("schema", SCHEMA, override=True, replace=True)
-    problems, models, examples, nodes = [], {}, {}, {}
-
-    def text(node, pred):
-        v = g.value(node, pred)
-        return str(v) if v is not None else ""
-
-    def code_of(node, iri):
-        code = text(node, SCHEMA.about).replace(taxo.NS, "")
-        if code not in cs:
-            problems.append(f"{iri}: schema:about names {code or 'nothing'}, which is not a concept.")
-        elif cs[code]["deprecated"]:
-            problems.append(f"{iri}: {code} is deprecated. Move the entry to its replacement.")
-        return code
-
-    for m in sorted(g.subjects(RDF.type, SCHEMA["3DModel"])):
-        iri = str(m).replace(taxo.NS, "aeco:")
-        code = code_of(m, iri)
-        url, poster = text(m, SCHEMA.contentUrl), text(m, SCHEMA.thumbnailUrl)
-        name, poster_name = url.rsplit("/", 1)[-1], poster.rsplit("/", 1)[-1]
-        for n in (name, poster_name):
-            if n and not (SRC / "models" / n).exists():
-                problems.append(f"{iri}: src/models/{n} does not exist.")
-        if not text(m, SCHEMA.caption) or not text(m, DCTERMS.license) or not text(m, DCTERMS.creator):
-            problems.append(f"{iri}: a model needs schema:caption, dct:creator and dct:license.")
-        if (URIRef(taxo.NS + code), SCHEMA.subjectOf, m) not in g:
-            problems.append(f"{iri}: the concept must point back with schema:subjectOf.")
-        if code in models:
-            problems.append(f"{iri}: {code} already has a model. One model per concept.")
-        parts_name, parts = text(m, SCHEMA.associatedMedia).rsplit("/", 1)[-1], None
-        if not parts_name:
-            problems.append(f"{iri}: a model needs schema:associatedMedia, the description of its parts.")
-        else:
-            parts, wrong = read_parts(SRC / "models" / parts_name, SRC / "models" / name, code, cs)
-            problems += [f"{iri}: {w}" for w in wrong]
-        if not problems:
-            models[code] = {"iri": str(m), "file": name, "poster": poster_name, "caption": text(m, SCHEMA.caption), "description": text(m, SCHEMA.description),
-                            "creator": text(m, DCTERMS.creator), "licence": text(m, DCTERMS.license), "size": (SRC / "models" / name).stat().st_size,
-                            "parts": parts, "parts_file": parts_name}
-            nodes.setdefault(code, []).append(m)
-    for s_, e in sorted(g.subject_objects(SKOS.example)):
-        iri = str(e).replace(taxo.NS, "aeco:")
-        code = code_of(e, iri)
-        if str(s_) != taxo.NS + code:
-            problems.append(f"{iri}: skos:example comes from {str(s_).replace(taxo.NS, 'aeco:')} but schema:about names {code}.")
-        terms = text(e, DCTERMS.license) or text(e, DCTERMS.rights)
-        if not (text(e, SCHEMA.name) and text(e, SCHEMA.url) and text(e, DCTERMS.publisher) and terms):
-            problems.append(f"{iri}: an example needs schema:name, schema:url, dct:publisher and dct:license or dct:rights.")
-        if not problems:
-            examples.setdefault(code, []).append({"iri": str(e), "name": text(e, SCHEMA.name), "type": text(e, DCTERMS.type), "publisher": text(e, DCTERMS.publisher),
-                                                  "url": text(e, SCHEMA.url), "description": text(e, SCHEMA.description),
-                                                  "terms": "Public domain (US federal work)" if "usa.gov/government-copyright" in terms else text(e, DCTERMS.rights) or concept_page.licence_name(terms)})
-            nodes.setdefault(code, []).append(e)
-    for code, exs in examples.items():
-        if len(exs) > concept_page.MAX_EXAMPLES:
-            problems.append(f"{code} has {len(exs)} examples. The most is {concept_page.MAX_EXAMPLES}: keep the ones that show the concept best.")
-    extras_ttl = {}
-    for code, ns in nodes.items():
-        sub = Graph()
-        for prefix, ns_ in g.namespaces():
-            sub.bind(prefix, ns_)
-        for subj in [URIRef(taxo.NS + code)] + ns:
-            for t in g.triples((subj, None, None)):
-                sub.add(t)
-        extras_ttl[code] = sub.serialize(format="turtle").strip() + "\n"
-    return models, examples, extras_ttl, problems, g
-
-
 def findings():
     from pyshacl import validate
     g = bind(taxo.graph())
@@ -288,13 +184,11 @@ def explorer_file_contents(version, repo):
     return data, turtle, {"cs": cs, "maps": maps, "related": related, "tag_defs": tag_defs}
 
 
-def write_concept_pages(ctx, turtle, version, extras):
-    """One page for each concept, the sitemap and the model files. Returns the number of pages."""
-    models, examples, extras_ttl, _, _ = extras
+def write_concept_pages(ctx, turtle, version):
+    """One page for each concept and the sitemap. Returns the number of pages."""
     css = f"concept.css?v={hashlib.sha256((SITE / 'concept.css').read_bytes()).hexdigest()[:12]}"
     pages = concept_page.Pages(taxo.load(), ctx["maps"], ctx["related"], ctx["tag_defs"], turtle["ttl"], taxo.MAP_SOURCES, version,
-                               (SITE / "concept-template.html").read_text(encoding="utf-8"), css, models, examples, extras_ttl,
-                               f"model-parts.js?v={hashlib.sha256((SITE / 'model-parts.js').read_bytes()).hexdigest()[:12]}")
+                               (SITE / "concept-template.html").read_text(encoding="utf-8"), css)
     folder = SITE / concept_page.PAGES
     folder.mkdir(exist_ok=True)
     for old in list(folder.glob("*.html")) + list(folder.glob("*.ttl")) + list(folder.glob("*.jsonld")):
@@ -305,11 +199,6 @@ def write_concept_pages(ctx, turtle, version, extras):
         (folder / f"{code}.ttl").write_text(pages.turtle_file(pages.cs[code]), encoding="utf-8")
         (folder / f"{code}.jsonld").write_text(pages.skos_jsonld(pages.cs[code]) + "\n", encoding="utf-8")
     (SITE / "sitemap.xml").write_text(pages.sitemap(dt.date.today().isoformat()), encoding="utf-8")
-    (SITE / "models").mkdir(exist_ok=True)
-    for m in models.values():
-        for name in (m["file"], m["poster"], m["parts_file"]):
-            if name:
-                shutil.copyfile(SRC / "models" / name, SITE / "models" / name)
     return len(pages.cs)
 
 
@@ -330,10 +219,6 @@ def main():
     repo = citation("repository-code", "")
     core, links = write_exports(version)
     data, turtle, ctx = explorer_file_contents(version, repo)
-    extras = read_extras(taxo.load())
-    if extras[3]:
-        print("\n".join(["The models or examples in src/ have problems:"] + extras[3]))
-        return 1
     template = (SITE / "template.html").read_text(encoding="utf-8")
     if template.count("__VERSION__") != 1:
         print("site/template.html must hold the marker __VERSION__ exactly once.")
@@ -343,10 +228,8 @@ def main():
         return 1
     files = {"data": write_hashed_json("explorer-data.json", data), "turtle": write_hashed_json("explorer-turtle.json", turtle)}
     (SITE / "index.html").write_text(template.replace("/*FILES*/null", json.dumps(files)).replace("__VERSION__", version), encoding="utf-8")
-    extras[4].serialize(destination=str(SITE / "aeco-examples.ttl"), format="turtle")
-    pages = write_concept_pages(ctx, turtle, version, extras)
-    print(f"site/index.html: {len(data['c'])} concepts, version {version}. site/c/: {pages} concept pages, "
-          f"{len(extras[0])} with a 3D model and {len(extras[1])} with examples.")
+    pages = write_concept_pages(ctx, turtle, version)
+    print(f"site/index.html: {len(data['c'])} concepts, version {version}. site/c/: {pages} concept pages.")
     print(f"site/aeco.ttl and site/aeco.jsonld: {core} triples. site/aeco-mappings.ttl: {links} triples.")
     return 0
 
