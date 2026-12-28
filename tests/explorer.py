@@ -40,6 +40,11 @@ def cell(page, code):
     return next(c for c in frame(page)["cells"] if c["code"] == code)
 
 
+def key(item):
+    """What tells a cell or a label apart: a concept's code, or a section's key, since a section has no code (ADR 0006)."""
+    return item["code"] or item["section"]
+
+
 def click_cell(page, c):
     page.locator(CANVAS).click(position=c["mid"])
 

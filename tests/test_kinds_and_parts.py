@@ -80,7 +80,7 @@ def test_a_concept_file_and_the_download_hold_the_marks_and_the_parts(site):
 def test_the_page_shows_kinds_parts_and_other_wholes_apart(page):
     page.goto(f"/c/{SUPER}.html")
     assert page.locator("#kinds a").count() == 4
-    assert page.locator("#parts h4").all_text_contents() == ["Always", "At least one of these", "Depends on the design"]
+    assert page.locator("#parts h3").all_text_contents() == ["Always (2)", "At least one of these (2)", "Depends on the design (4)"]
     assert page.locator(f"#parts a[href='{ROOF}.html']").count() == 1
     assert page.locator(f"#kinds a[href='{ROOF}.html']").count() == 0
     page.goto(f"/c/{MOMENT}.html")
@@ -95,7 +95,7 @@ def test_the_side_panel_of_the_map_shows_kinds_and_parts_apart(page, taxonomy):
     panel = page.locator("#panel")
     for title in ("Kinds (4)", "Parts: always (2)", "Parts: at least one of these (2)", "Parts: depends on the design (4)"):
         assert panel.get_by_role("heading", name=title, exact=True).count() == 1, title
-    assert panel.get_by_role("heading", name="Narrower").count() == 0
+    assert panel.get_by_role("heading", name="Children").count() == 0
     open_concept(page, MOMENT)
     assert panel.get_by_role("heading", name="Kind of", exact=True).count() == 1
     assert panel.get_by_role("heading", name="Part of (1)", exact=True).count() == 1
@@ -105,7 +105,7 @@ def test_the_side_panel_of_the_map_shows_kinds_and_parts_apart(page, taxonomy):
 def test_the_map_puts_kinds_and_parts_in_two_sections(page, taxonomy, map_type):
     open_map(page, taxonomy, map_type, f"#{SUPER}")
     page.wait_for_function(f"(f => f.focus === '{SUPER}' && !f.moving)(explorerMap.lastFrame())")
-    names = {c["code"]: c["name"] for c in page.evaluate("explorerMap.lastFrame().cells")}
+    names = {c["section"]: c["name"] for c in page.evaluate("explorerMap.lastFrame().cells")}
     assert (names[f"{SUPER}-kind"], names[f"{SUPER}-part"]) == ("Kinds", "Parts")
     tree = page.locator("#tree [role=group] [role=treeitem]")
     assert tree.evaluate_all("els => els.map(e => e.getAttribute('aria-label'))") == ["Kinds, 4 below", "Parts, 22 below"]

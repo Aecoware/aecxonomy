@@ -1,26 +1,26 @@
 """The concept pages: one static HTML page for each concept, written by build_site.py from site/concept-template.html.
 
 The layout is the one docs/adr/0003-concept-page.md records: a reference entry with the article on the left, in the
-order of the explorer's side panel, and a rail of facts on the right. A physical concept can show a 3D model and any
+order the name, what it is made of, where it belongs, and a column of facts on the right. The look is the one of
+docs/adr/0007-application-look.md. A physical concept can show a 3D model and any
 concept can list examples; both come from the opt-in files src/models.ttl and src/examples/.
 """
 import html
 import json
 import re
-import urllib.parse
 
 IRI = "https://w3id.org/aeco/"
 LIVE = "https://aecoware.github.io/aecxonomy/"
 PAGES = "c"  # the folder under site/ that holds the pages
-REPO = "https://github.com/Aecoware/aecxonomy"
 MAX_EXAMPLES = 5
 SRC_NAME = {"ifc": "IFC 4.3", "bot": "BOT", "brick": "Brick", "rec": "RealEstateCore", "uniclass": "Uniclass 2015", "wikidata": "Wikidata",
             "aat": "Getty AAT", "iso": "ISO 12006-2", "riba": "RIBA Plan of Work"}
 SRC_ORDER = list(SRC_NAME)
-REL = {"exact": "Exact", "close": "Close", "broad": "Broader", "narrow": "Narrower"}
+REL = {"exact": "Same meaning", "close": "Nearly the same", "broad": "Wider meaning", "narrow": "Narrower meaning"}
+LONG = 12  # a group with more entries than this is cut short, with a Show all button
 PREFIXES = {"aeco": IRI, "skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/", "xsd": "http://www.w3.org/2001/XMLSchema#",
             "schema": "https://schema.org/", "iso-thes": "http://purl.org/iso25964/skos-thes#"}
-PARENT_TITLE = {"kind": "Kind of", "part": "Part of", "": "Broader"}
+PARENT_TITLE = {"kind": "Kind of", "part": "Part of", "": "Parent"}
 
 
 def esc(s):
@@ -46,20 +46,15 @@ def highlight_json(text):
     return re.sub(r'(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?', rep, esc(text))
 
 
-def kv(rows):
-    body = "".join(f"<dt>{esc(k)}</dt><dd>{v if v.startswith('<') else esc(v)}</dd>" for k, v in rows if v)
-    return f'<dl class="kv">{body}</dl>'
-
-
 class Pages:
     """Everything the pages share. render(code) gives one page; sitemap() lists them."""
 
-    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None, viewer_href="", parts=None, needs=None, links=None):
+    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, search_href, models=None, examples=None, extras_ttl=None, viewer_href="", parts=None, needs=None, links=None):
         self.cs = concepts  # taxo.load(): every concept, deprecated ones too, since a code never goes away
         self.maps, self.related, self.tag_defs, self.turtle = maps, related, tag_defs, turtle
         self.map_ns = {src: ns for src, (_, _, ns) in map_sources.items()}
         self.map_prefix = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
-        self.version, self.template, self.css_href, self.viewer_href = version, template, css_href, viewer_href
+        self.version, self.template, self.search_href, self.viewer_href = version, template, search_href, viewer_href
         self.models, self.examples, self.extras_ttl = models or {}, examples or {}, extras_ttl or {}
         self.needs, self.links = needs or {}, links or {}  # taxo.NEEDS and taxo.LINKS
         self.parts, self.wholes = {}, {}
@@ -93,18 +88,17 @@ class Pages:
         return self.map_ns[src] + target if src in self.map_ns else ""
 
     # ---- pieces ----
-    def crumbs(self, c):
-        items = [f'<a href="../">All branches</a>'] + [f'<a href="{k}.html">{esc(self.label(k))}</a>' for k in self.path(c["code"])[:-1]]
-        return '<nav class="path" aria-label="Path">' + ' <span class="sep">›</span> '.join(items) + "</nav>"
-
-    def title_block(self, c):
-        return (f'<div class="titlerow"><h1>{esc(c["label_en_us"])}</h1><span class="code-pill">{c["code"]}</span>'
-                f'<button type="button" class="copy" data-copy="{IRI}{c["code"]}">Copy IRI</button></div>\n<div class="iri">{IRI}{c["code"]}</div>')
-
-    def definition(self, c):
-        s = f'<div id="definition"><p class="def">{esc(c["definition"])}</p>'
+    def head(self, c):
+        crumbs = ['<a href="../">All branches</a>'] + [f'<a href="{k}.html">{esc(self.label(k))}</a>' for k in self.path(c["code"])[:-1]]
+        s = ('<div class="head" id="definition"><nav class="path" aria-label="Path">' + ' <span class="sep" aria-hidden="true">›</span> '.join(crumbs) + "</nav>\n"
+             f'<h1>{esc(c["label_en_us"])}</h1>\n{self.deprecated_note(c)}'
+             f'<div class="idline"><span class="iri">{IRI}{c["code"]}</span><button type="button" class="btn outline small copy" data-copy="{IRI}{c["code"]}">Copy link</button></div>\n'
+             f'<p class="def">{esc(c["definition"])}</p>')
         if c["scope_note"]:
-            s += f'<p class="note">{esc(c["scope_note"])}.</p>'
+            s += f'<p class="use">{esc(c["scope_note"])}.</p>'
+        for title, names in (("Also called", c["alt_en_us"]), ("Also in the UK", c["alt_en_gb"])):
+            if names:
+                s += f'<p class="names"><b>{title}:</b> {esc(", ".join(names))}</p>'
         return s + "</div>"
 
     def deprecated_note(self, c):
@@ -112,97 +106,93 @@ class Pages:
             return ""
         r = c["replaced_by"]
         link = f' Replaced by <a href="{r}.html">{esc(self.label(r))}</a>.' if r in self.cs else ""
-        return f'<div class="mode"><span class="chip warn">Deprecated</span><span>This concept is no longer in use. Its code stays, so old links keep working.{link}</span></div>'
+        return f'<p class="names"><span class="pill status">Deprecated</span> This concept is no longer in use. Its code stays, so old links keep working.{link}</p>\n'
 
     def tags_block(self, c):
         rows = "".join(f'<div class="q"><b><i style="background:var(--q-{t.lower()})"></i>{t}</b><span>{esc(self.tag_defs.get(t, ""))}{"<em>primary</em>" if i == 0 else ""}</span></div>'
                        for i, t in enumerate(c["tags"]))
-        return f'<div class="sec" id="tags"><h3>5W1H tags</h3><div class="qs">{rows}</div></div>'
+        return f'<div class="tags" id="tags"><h2>5W1H tags</h2><div class="qs">{rows}</div></div>'
 
     def facts(self, c):
         n = self.below(c["code"])
-        return [("Code", c["code"]), ("IRI", f'<span class="iri">{IRI}{c["code"]}</span>'), ("UK English", c["label_en_gb"] or "Not set yet"),
-                ("Also called", ", ".join(c["alt_en_us"])), ("Also in UK", ", ".join(c["alt_en_gb"])), ("Also found by", ", ".join(c["hidden"])),
+        rows = [("Code", c["code"]), ("UK English", c["label_en_gb"] or "Not set yet"), ("Also found by", ", ".join(c["hidden"])),
                 ("Applies under", ", ".join(c["std"])), ("Level", f'{len(self.path(c["code"]))}' + (f" · {n} concepts below" if n else "")),
                 ("Added", c["created"]), ("Changed", c["modified"])]
+        return '<dl id="facts">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows if v) + "</dl>"
 
-    def concept_link(self, k, meta=None):
-        n = self.below(k)
-        m = meta if meta is not None else (str(n) if n else k)
-        return f'<a class="row" href="{k}.html"><span>{esc(self.label(k))}</span><span class="n">{esc(m)}</span></a>'
+    def group(self, id_, title, codes):
+        """A named list of concepts in a column."""
+        long = len(codes) > LONG
+        rows = "".join(f'<li><a href="{k}.html">{esc(self.label(k))}</a></li>' for k in codes)
+        more = '<button type="button" class="btn outline small showall">Show all</button>' if long else ""
+        return f'<div id="{id_}"><h3>{title}</h3><ul class="kids{" long" if long else ""}">{rows}</ul>{more}</div>'
 
-    def link_section(self, id_, title, codes):
-        return f'<div class="sec" id="{id_}"><h3>{title}</h3><div class="kids">{"".join(self.concept_link(k) for k in codes)}</div></div>'
+    def section(self, id_, title, body):
+        return f'<section class="sec" id="{id_}"><h2>{title}</h2>{body}</section>'
+
+    def kinds_section(self, c):
+        """The kinds of this concept, each with what it is, so that a reader can pick one."""
+        kinds = [k for k in self.children.get(c["code"], []) if self.cs[k]["link"] == "kind"]
+        if not kinds:
+            return ""
+        cards = "".join(f'<a class="card" href="{k}.html"><b>{esc(self.label(k))}</b><span class="why">{esc(self.cs[k]["definition"])}</span></a>' for k in kinds)
+        return self.section("kinds", f"Kinds ({len(kinds)})", f'<div class="cards">{cards}</div>')
 
     def parts_section(self, c):
+        """The main parts, in one column for each way a part can be needed."""
         ps = self.parts.get(c["code"], [])
         if not ps:
             return ""
-        body = ""
+        cols = ""
         for need, (_, words) in self.needs.items():
             codes = sorted((p for n, p in ps if n == need), key=self.label)
             if codes:
-                body += f'<h4>{words}</h4><div class="kids">{"".join(self.concept_link(k) for k in codes)}</div>'
-        return f'<div class="sec" id="parts"><h3>Parts ({len(ps)})</h3>{body}</div>'
+                cols += self.group(f"parts-{need}", f"{words} ({len(codes)})", codes)
+        return self.section("parts", f"Parts ({len(ps)})", f'<div class="cols">{cols}</div>')
 
-    def family_block(self, c):
-        """The concepts around this one. A marked link says kind of or part of; an unmarked one only says broader or narrower."""
+    def family_section(self, c):
+        """Where the concept belongs. A marked link says kind of or part of; an unmarked one only says parent and children."""
         code, parent, out = c["code"], c["parent"], []
         others = sorted((w for w in self.wholes.get(code, []) if w != parent), key=self.label)
-        if parent:
-            out.append(self.link_section("broader", PARENT_TITLE[c["link"]], [parent]))
+        up = self.group("broader", PARENT_TITLE[c["link"]], [parent]) if parent else ""
         if others:
-            out.append(self.link_section("wholes", f"Also part of ({len(others)})" if c["link"] == "part" else f"Part of ({len(others)})", others))
-        kids = self.children.get(code, [])
-        kinds, plain = [k for k in kids if self.cs[k]["link"] == "kind"], [k for k in kids if not self.cs[k]["link"]]
-        if kinds:
-            out.append(self.link_section("kinds", f"Kinds ({len(kinds)})", kinds))
-        if code in self.parts:
-            out.append(self.parts_section(c))
+            up += self.group("wholes", f"Also part of ({len(others)})" if c["link"] == "part" else f"Part of ({len(others)})", others)
+        if up:
+            out.append(f'<div class="stack">{up}</div>')
+        plain = [k for k in self.children.get(code, []) if not self.cs[k]["link"]]
         if plain:
-            out.append(self.link_section("narrower", f"Narrower ({len(plain)})", plain))
-        elif not kids and code not in self.parts:
-            out.append('<div class="sec" id="narrower"><h3>Narrower</h3><p class="empty-sec">None. This is a leaf.</p></div>')
+            out.append(self.group("narrower", f"Children ({len(plain)})", plain))
         sibs = [k for k in self.children.get(parent, []) if k != code and self.cs[k]["link"] == c["link"]]
         if sibs:
             title = {"kind": "Other kinds", "part": "Other parts beside it", "": "Beside it"}[c["link"]] if parent else "Other branches"
-            out.append(self.link_section("siblings", f"{title} ({len(sibs)})", sibs))
-        return '<div class="family" id="taxonomy">' + "\n".join(out) + "</div>"
-
-    def related_block(self, c):
-        rl = [k for k in self.related.get(c["code"], []) if k in self.cs and not self.cs[k]["deprecated"]]
-        if not rl:
-            return '<div class="sec" id="related"><h3>Related</h3><p class="empty-sec">No related concepts yet.</p></div>'
-        rows = "".join(self.concept_link(k, self.label(self.path(k)[0])) for k in sorted(rl, key=self.label))
-        return f'<div class="sec" id="related"><h3>Related ({len(rl)})</h3><div class="kids">{rows}</div></div>'
+            out.append(self.group("siblings", f"{title} ({len(sibs)})", sibs))
+        rl = sorted((k for k in self.related.get(code, []) if k in self.cs and not self.cs[k]["deprecated"]), key=self.label)
+        rows = "".join(f'<li><a href="{k}.html"><span>{esc(self.label(k))}</span><small>{esc(self.label(self.path(k)[0]))}</small></a></li>' for k in rl)
+        related = f'<div id="related"><h3>Related ({len(rl)})</h3><ul class="links">{rows}</ul></div>' if rl else ""
+        return self.section("taxonomy", "Where it belongs", f'<div class="cols">{"".join(out)}</div>{related}')
 
     def standards_block(self, c):
         ms = sorted(self.maps.get(c["code"], []), key=lambda m: (SRC_ORDER.index(m[0]) if m[0] in SRC_ORDER else 99, m[2]))
         if not ms:
-            body = '<p class="empty-sec">No links yet.</p>'
-        else:
-            rows = []
-            for s, r, t, tl in ms:
-                label = f"{t} {tl}" if s == "wikidata" and tl else t
-                tgt = (f'<a href="{esc(self.url(s, t))}" target="_blank" rel="noopener">{esc(label)}</a>' if self.url(s, t)
-                       else f'<span class="plain">{esc(t)} (by name)</span>')
-                rows.append(f'<div class="row"><span class="src">{esc(SRC_NAME.get(s, s))}</span>{tgt}<span class="rel{"" if r == "exact" else " other"}">{REL.get(r, r)}</span></div>')
-            body = f'<div class="maps">{"".join(rows)}</div>'
-        return (f'<div class="sec" id="standards"><h3>Same concept in other standards</h3>{body}'
-                '<p class="note">Links are our own judgement of meaning, not official mappings. Codes and identifiers only.</p></div>')
+            return ""
+        rows = []
+        for s, r, t, tl in ms:
+            label = f"{t} {tl}" if s == "wikidata" and tl else t
+            tgt = (f'<a href="{esc(self.url(s, t))}" target="_blank" rel="noopener">{esc(label)}</a>' if self.url(s, t)
+                   else f'<span>{esc(t)} (by name)</span>')
+            rows.append(f'<div class="row"><span class="src">{esc(SRC_NAME.get(s, s))}</span>{tgt}<span class="muted small">{REL.get(r, r)}</span></div>')
+        return self.section("standards", "In other standards", f'<div class="maps">{"".join(rows)}</div>'
+                            '<p class="muted small">Links are our own judgement of meaning, not official mappings. Codes and identifiers only.</p>')
 
     def viewer(self, c):
         m = self.models.get(c["code"])
         if not m:
             return ""
         size = f"{max(1, round(m['size'] / 1024))} KB"
-        still = (f'<img src="../models/{esc(m["poster"])}" alt="{esc(m["caption"])}" width="600" height="400">' if m["poster"]
-                 else f'<span class="note">{esc(m["caption"])}</span>')
-        credit = (f'<span class="cred">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · '
-                  f'<a href="../models/{esc(m["file"])}" download>Download GLB</a></span>')
-        return self.parts_viewer(m, still, size, credit)
+        still = f'<img src="../models/{esc(m["poster"])}" alt="{esc(m["caption"])}" width="600" height="400">' if m["poster"] else f"<p>{esc(m['caption'])}</p>"
+        return self.parts_viewer(m, still, size)
 
-    def parts_viewer(self, m, still, size, credit):
+    def parts_viewer(self, m, still, size):
         """A model made of named parts: the drawing, and the panel the viewer shows beside the model once it is open, with
         the tools and the list of parts. The list is in the page's HTML, so tools that read the page find the parts."""
         d = m["parts"]
@@ -213,8 +203,9 @@ class Pages:
             rows.append(f'<li data-part="{esc(p["id"])}"><input type="checkbox" checked aria-label="Show {esc(p["label"])}">'
                         f'<div><b>{esc(p["label"])}</b>{f"""<span class="words">{words}</span>""" if words else ""}<p>{esc(p["note"])}</p>{link}</div></li>')
         data = json.dumps({"cut": d.get("cut"), "parts": [{"id": p["id"], "label": p["label"], "move": p["move"]} for p in d["parts"]]}, ensure_ascii=False).replace("</", "<\\/")
-        return f"""<figure class="model parts" id="model" data-src="../models/{esc(m["file"])}" data-viewer="../{esc(self.viewer_href)}" data-alt="{esc(m["description"] or m["caption"])}">
-  <div class="viewer3d">
+        return f"""<section class="sec" id="model-section"><h2>3D model</h2>
+<figure class="model parts piece piece-model" id="model" data-src="../models/{esc(m["file"])}" data-viewer="../{esc(self.viewer_href)}" data-alt="{esc(m["description"] or m["caption"])}">
+  <div class="frame viewer3d">
     <div class="stage3d">
       {still}
       <button type="button" class="btn small open3d">Open in 3D</button>
@@ -222,34 +213,28 @@ class Pages:
     <div class="panel3d" hidden>
       <div class="tools3d">
         <label class="range">Pull apart <input type="range" class="pull" min="0" max="100" value="0"></label>
-        <label><input type="checkbox" class="cut"> Cut in half</label>
-        <label><input type="checkbox" class="dark"> Dark</label>
+        <label class="check"><input type="checkbox" class="cut"> Cut in half</label>
+        <label class="check"><input type="checkbox" class="dark"> Dark</label>
       </div>
       <h3>Parts ({len(rows)})</h3>
       <ul class="partlist">{"".join(rows)}</ul>
       <button type="button" class="btn outline small close3d">Back to the drawing</button>
     </div>
+    <div class="bar foot small"><span>{esc(m["caption"])} <span class="muted">The viewer is about 180 KB, the model {size}.</span></span>
+      <span class="push muted">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · <a href="../models/{esc(m["file"])}" download>Download GLB</a></span></div>
   </div>
-  <figcaption>
-    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 180 KB load, and the viewer lists the {len(rows)} parts.</span></span>
-    {credit}
-  </figcaption>
   <script type="application/json" class="partdata">{data}</script>
-</figure>"""
+</figure></section>"""
 
     def examples_block(self, c):
         exs = self.examples.get(c["code"], [])
-        issue = (f"{REPO}/issues/new?labels=needs-triage&title=" + urllib.parse.quote(f"Example for {c['label_en_us']} ({c['code']})")
-                 + "&body=" + urllib.parse.quote("What is it, who made it, where is it (a link) and what are its terms of use?"))
         if not exs:
-            return (f'<div class="sec examples" id="examples"><h3>Examples</h3><p class="empty-sec">No examples yet. <a href="{esc(issue)}">Suggest one</a>: '
-                    'a document, a product or a picture that shows what this is.</p></div>')
+            return ""
         cards = "".join(
-            f'<a class="card" href="{esc(e["url"])}" target="_blank" rel="noopener"><span class="kind">{esc(e["type"])}</span><b>{esc(e["name"])}</b>'
+            f'<a class="card" href="{esc(e["url"])}" target="_blank" rel="noopener"><span class="muted small">{esc(e["type"])}</span><b>{esc(e["name"])}</b>'
             f'<span class="why">{esc(e["description"])}</span><span class="meta">{esc(e["publisher"])}<br>{esc(e["terms"])}</span></a>' for e in exs)
-        return (f'<div class="sec examples" id="examples"><h3>Examples ({len(exs)})</h3><div class="cards">{cards}</div>'
-                f'<p class="note">Outside works that show the concept. The taxonomy links to them and does not copy them. Each says who made it and on what terms. '
-                f'<a href="{esc(issue)}">Suggest another</a>.</p></div>')
+        return self.section("examples", f"Examples ({len(exs)})", f'<div class="cards">{cards}</div>'
+                            '<p class="muted small">Outside works that show the concept. The taxonomy links to them and does not copy them.</p>')
 
     def skos_jsonld(self, c):
         ctx = {"aeco": IRI, "skos": PREFIXES["skos"], "dct": PREFIXES["dct"], "xsd": PREFIXES["xsd"]}
@@ -305,19 +290,21 @@ class Pages:
         return text + "\n"
 
     def data_block(self, c):
-        tabs = [("ttl", "Turtle", highlight_ttl(self.turtle_tab(c)), "The concept as it sits in the repo, with its outside links and related links."),
-                ("jsonld", "JSON-LD", highlight_json(self.skos_jsonld(c)), "The same triples in JSON-LD, for web tools.")]
-        if c["code"] in self.extras_ttl:
-            tabs.append(("extra", "Model and examples", highlight_ttl(self.extras_ttl[c["code"]]),
-                         "From src/models.ttl and src/examples/: opt-in files beside the core tree, like the mappings."))
-        btns = "".join(f'<button type="button" role="tab" data-k="{k}" aria-selected="{"true" if i == 0 else "false"}">{l}</button>' for i, (k, l, _, _) in enumerate(tabs))
-        pres = "".join(f'<pre class="code" data-k="{k}" tabindex="0"{"" if i == 0 else " hidden"}>{body}</pre>' for i, (k, _, body, _) in enumerate(tabs))
-        notes = "".join(f'<div class="dnote" data-k="{k}"{"" if i == 0 else " hidden"}>{n}</div>' for i, (k, _, _, n) in enumerate(tabs))
-        return (f'<div class="sec" id="data"><h3>Data</h3><div class="datasec"><div class="dtabs" role="tablist" aria-label="Machine-readable views">{btns}'
-                f'<button type="button" class="copy" data-copy-pre>Copy</button></div>{pres}{notes}</div>\n'
-                f'<p class="note">This concept as a file: <a href="{c["code"]}.ttl">Turtle</a> · <a href="{c["code"]}.jsonld">JSON-LD</a>. '
-                'The whole taxonomy: <a href="../aeco.ttl">Turtle</a> · <a href="../aeco.jsonld">JSON-LD</a> · '
-                '<a href="../aeco-mappings.ttl">links to outside standards</a> · <a href="../aeco-examples.ttl">models and examples</a>.</p></div>')
+        code = c["code"]
+        tabs = [("ttl", "Turtle", highlight_ttl(self.turtle_tab(c))), ("jsonld", "JSON-LD", highlight_json(self.skos_jsonld(c)))]
+        if code in self.extras_ttl:
+            tabs.append(("extra", "Model and examples", highlight_ttl(self.extras_ttl[code])))
+        btns = "".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="view-{k}" data-k="{k}" aria-selected="{"false" if i else "true"}" tabindex="{-1 if i else 0}">{l}</button>'
+                       for i, (k, l, _) in enumerate(tabs))
+        views = "".join(f'<div class="view{"" if i else " on"}" role="tabpanel" id="view-{k}" data-k="{k}" aria-labelledby="tab-{k}"><p class="viewname">{l}</p>'
+                        f'<pre class="code" data-k="{k}" tabindex="0" aria-label="{l}">{body}</pre></div>' for i, (k, l, body) in enumerate(tabs))
+        files = "".join(f'<tr><td>{name}</td><td>{fmt}</td><td><a href="{href}" download aria-label="Download {name}, {fmt}">Download</a></td></tr>' for name, fmt, href in (
+            ("This concept", "Turtle", f"{code}.ttl"), ("This concept", "JSON-LD", f"{code}.jsonld"), ("The whole taxonomy", "Turtle", "../aeco.ttl"),
+            ("The whole taxonomy", "JSON-LD", "../aeco.jsonld"), ("Links to outside standards", "Turtle", "../aeco-mappings.ttl")))
+        return self.section("data", "Files", f'<div class="frame datasec"><div class="dtabs"><div class="tabs" role="tablist" aria-label="Files of this page">{btns}</div>'
+                            f'<button type="button" class="btn ghost small copy" data-copy-pre>Copy</button></div>{views}</div>\n'
+                            '<table class="files"><thead class="sr-only"><tr><th scope="col">Name</th><th scope="col">Format</th><th scope="col">Download</th></tr></thead>'
+                            f"<tbody>{files}</tbody></table>")
 
     def schema_jsonld(self, c):
         """What search engines read: the concept as a schema.org DefinedTerm."""
@@ -342,20 +329,19 @@ class Pages:
     # ---- the page ----
     def render(self, code):
         c = self.cs[code]
-        exs = self.examples.get(code, [])
-        toc = [("definition", "Definition")] + ([("model", "3D model")] if code in self.models else []) + [("examples", f"Examples ({len(exs)})" if exs else "Examples"),
-               ("taxonomy", "In the taxonomy"), ("standards", "Other standards"), ("related", "Related"), ("data", "Data")]
-        article = "\n".join(x for x in [self.deprecated_note(c), self.crumbs(c), self.title_block(c), self.definition(c), self.viewer(c), self.examples_block(c),
-                                        self.family_block(c), self.standards_block(c), self.related_block(c), self.data_block(c)] if x)
+        blocks = [("definition", "Definition", self.head(c)), ("kinds", "Kinds", self.kinds_section(c)),
+                  ("parts", "Parts", self.parts_section(c)), ("taxonomy", "Where it belongs", self.family_section(c)), ("model-section", "3D model", self.viewer(c)), ("examples", "Examples", self.examples_block(c)),
+                  ("standards", "In other standards", self.standards_block(c)), ("data", "Files", self.data_block(c))]
+        article = "\n".join(body for _, _, body in blocks if body)
         rail = "\n".join([
-            '<div class="sec toc-sec"><h3>On this page</h3><ul class="toc">' + "".join(f'<li><a href="#{k}">{v}</a></li>' for k, v in toc) + "</ul></div>",
-            self.tags_block(c),
-            f'<div class="sec" id="facts"><h3>Facts</h3>{kv(self.facts(c))}</div>',
-            f'<a class="btn mapbtn2" href="../#{code}">Open in the map</a>'])
+            '<nav class="toc-sec" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul class="toc">'
+            + "".join(f'<li><a href="#{k}">{title}</a></li>' for k, title, body in blocks if body) + "</ul></nav>",
+            self.tags_block(c), self.facts(c)])
         page = self.template
         for marker, value in (("__TITLE__", esc(c["label_en_us"])), ("__DESCRIPTION__", esc(c["definition"])), ("__CANONICAL__", f"{LIVE}{PAGES}/{code}.html"),
                               ("__LDJSON__", self.schema_jsonld(c).replace("</", "<\\/")),
-                              ("__SKOS_LDJSON__", self.skos_jsonld(c).replace("</", "<\\/")), ("__CODE__", code), ("__CSS__", self.css_href),
+                              ("__SKOS_LDJSON__", self.skos_jsonld(c).replace("</", "<\\/")), ("__CODE__", code), ("__SEARCH__", self.search_href),
+                              ("__MODEL_CSS__", '\n<link rel="stylesheet" href="../model.css">' if code in self.models else ""),
                               ("__ARTICLE__", article), ("__RAIL__", rail), ("__VERSION__", esc(self.version))):
             page = page.replace(marker, value)
         return page

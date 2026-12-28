@@ -86,9 +86,9 @@ def test_back_and_forward_bring_back_the_map_type_of_each_address(page, taxonomy
 
 
 TERRITORY_LIBRARIES = [
-    "https://cdn.jsdelivr.net/npm/d3-weighted-voronoi@1.1.3/",
-    "https://cdn.jsdelivr.net/npm/d3-voronoi-map@2.1.1/",
-    "https://cdn.jsdelivr.net/npm/d3-voronoi-treemap@1.1.2/",
+    "vendor/d3-voronoi/d3-weighted-voronoi.min.js",
+    "vendor/d3-voronoi/d3-voronoi-map.min.js",
+    "vendor/d3-voronoi/d3-voronoi-treemap.min.js",
 ]
 
 
@@ -98,17 +98,17 @@ def test_the_territory_libraries_load_only_when_territory_is_picked_and_are_pinn
     page.goto("/")
     expect_loaded(page, taxonomy)
     frame(page)  # the map has drawn, and the page has asked for all it asks for before a pick
-    assert [u for u in asked if "jsdelivr" in u] == []
+    assert [u for u in asked if "voronoi" in u] == []
     pick(page, "Territory")
     wait_for_map_type(page, "territory")
-    assert [next(u for u in asked if u.startswith(lib)) for lib in TERRITORY_LIBRARIES]
-    scripts = page.evaluate("[...document.querySelectorAll('script[src*=jsdelivr]')].map(s => [s.src, s.integrity, s.crossOrigin])")
-    assert [src for src, _, _ in scripts if not any(src.startswith(lib) for lib in TERRITORY_LIBRARIES)] == []
-    assert len(scripts) == 3 and all(sri.startswith("sha384-") and cors == "anonymous" for _, sri, cors in scripts)
+    assert [next(u for u in asked if u.endswith(lib)) for lib in TERRITORY_LIBRARIES]
+    scripts = page.evaluate("[...document.querySelectorAll('script[src*=voronoi]')].map(s => [s.src, s.integrity])")
+    assert [src for src, _ in scripts if not any(src.endswith(lib) for lib in TERRITORY_LIBRARIES)] == []
+    assert len(scripts) == 3 and all(sri.startswith("sha384-") for _, sri in scripts)
 
 
 def test_when_the_territory_libraries_do_not_load_the_icicle_shows_with_a_short_message(page, taxonomy):
-    page.route("https://cdn.jsdelivr.net/**", lambda route: route.abort())
+    page.route("**/vendor/d3-voronoi/**", lambda route: route.abort())
     page.goto("/?map=sunburst")
     expect_loaded(page, taxonomy)
     pick(page, "Territory")
@@ -130,15 +130,15 @@ def test_rings_is_hidden_in_the_territory_map_and_shown_in_the_others(page, taxo
 
 def test_a_failed_territory_load_does_not_undo_a_later_pick(page, taxonomy):
     held = []
-    page.route("https://cdn.jsdelivr.net/**", lambda route: held.append(route))
+    page.route("**/vendor/d3-voronoi/**", lambda route: held.append(route))
     page.goto("/")
     expect_loaded(page, taxonomy)
-    with page.expect_request(lambda r: "jsdelivr" in r.url):
+    with page.expect_request(lambda r: "voronoi" in r.url):
         pick(page, "Territory")
     pick(page, "Sunburst")
     wait_for_map_type(page, "sunburst")
     held[0].abort()
-    page.wait_for_function("!document.querySelector('script[src*=jsdelivr]')")
+    page.wait_for_function("!document.querySelector('script[src*=voronoi]')")
     expect(page.locator("#map-note")).to_be_hidden()
     assert frame(page)["map"] == "sunburst"
     expect(switch(page).locator("[aria-pressed=true]")).to_have_text("Sunburst")

@@ -125,7 +125,7 @@ The taxonomy is written in SKOS and Turtle, with a JSON-LD export, and checked w
 
 ## Explorer and tools
 
-- The explorer in `site/` loads D3 (ISC licence, Copyright 2010-2023 Mike Bostock) and the Newsreader, Inter and Geist Mono fonts (SIL Open Font License 1.1, Copyright the Newsreader Project Authors, the Inter Project Authors and the Geist Project Authors) when it runs. It does not redistribute them.
+- The site includes copies of D3 (ISC licence, Copyright 2010-2023 Mike Bostock) in `site/vendor/d3/`, and of d3-voronoi-treemap, d3-voronoi-map and d3-weighted-voronoi in `site/vendor/d3-voronoi/`. It also includes the fonts Inter and Geist Mono (SIL Open Font License 1.1, Copyright the Inter Project Authors and the Geist Project Authors) in `site/fonts/`. Each folder holds the licence of its files.
 - `scripts/` uses rdflib (BSD 3-Clause), pySHACL (Apache License 2.0) and manifold3d (Apache License 2.0) as installed dependencies, and Blender (GNU GPL) as a separate program that an author runs to shape a few models. It does not redistribute them. A model file is the output of our own scripts and is not covered by the licence of the tool that computed it.
 
 ## No endorsement

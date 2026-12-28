@@ -4,7 +4,7 @@ import math
 import pytest
 from playwright.sync_api import expect
 
-from explorer import (CANVAS, FRAME_BUDGET_MS, MAP_TYPES, best_of_three, biggest_branch, branches, cell, children,
+from explorer import (CANVAS, FRAME_BUDGET_MS, MAP_TYPES, best_of_three, biggest_branch, branches, cell, children, key,
                       click_cell, code_of, concepts_under, enter_full_screen, expect_loaded, frame, narrow, open_concept,
                       open_map, slowed_frame_times)
 
@@ -251,15 +251,15 @@ def test_sunburst_labels_fit_their_arcs_and_read_from_the_left_and_every_child_i
     along_the_radius = 0
     for focus in [None] + sorted(branches(taxonomy)):
         f = open_by_address(page, focus)
-        cells = {c["code"]: c for c in f["cells"]}
+        cells = {key(c): c for c in f["cells"]}
         rings = [l for l in f["labels"] if l["code"] != focus]
         assert rings, focus
         for l in f["labels"]:
             assert 12 <= l["size"] <= 14, (focus, l["text"])
-            assert inside_arc(l["corners"], cells[l["code"]]["arc"]), (focus, l["text"])
+            assert inside_arc(l["corners"], cells[key(l)]["arc"]), (focus, l["text"])
             assert math.cos(l["angle"]) > -1e-3, (focus, l["text"])  # it reads from the left, or down the page
         for l in rings:
-            name = cells[l["code"]]["name"]
+            name = cells[key(l)]["name"]
             assert l["text"] == name or (l["text"].endswith("…") and name.startswith(l["text"][:-1])), (focus, l["text"])
         along_the_radius += sum(l["angle"] != 0 for l in rings)
         kids = [cells[k]["arc"] for k in children(taxonomy, focus or "")]
@@ -326,11 +326,11 @@ def test_territory_labels_sit_inside_their_cells_never_overlap_and_name_every_re
     floor = 24 if narrow(page) else 20
     for focus in [None] + sorted(branches(taxonomy)):
         f = open_by_address(page, focus)
-        polys, labels = {c["code"]: c.get("poly") for c in f["cells"]}, f["labels"]
+        polys, labels = {key(c): c.get("poly") for c in f["cells"]}, f["labels"]
         for l in labels:
             assert l["size"] >= 12, (focus, l["text"])
             if l["code"] != focus:
-                assert all(in_polygon(p, polys[l["code"]]) for p in l["corners"]), (focus, l["text"])
+                assert all(in_polygon(p, polys[key(l)]) for p in l["corners"]), (focus, l["text"])
         assert [(a["text"], b["text"]) for i, a in enumerate(labels) for b in labels[i + 1:]
                 if quads_overlap(a["corners"], b["corners"])] == [], focus
         assert {l["code"] for l in labels} >= set(children(taxonomy, focus or "")), focus
@@ -339,7 +339,7 @@ def test_territory_labels_sit_inside_their_cells_never_overlap_and_name_every_re
 
 def test_coming_back_to_a_focus_gives_the_same_territory(page, taxonomy):
     biggest = biggest_branch(taxonomy)
-    shapes = lambda f: {c["code"]: (c["x"], c["y"], c["w"], c["h"]) for c in f["cells"]}
+    shapes = lambda f: {key(c): (c["x"], c["y"], c["w"], c["h"]) for c in f["cells"]}
     before = shapes(open_territory(page, taxonomy))
     click_cell(page, cell(page, biggest))
     assert frame(page)["focus"] == biggest

@@ -1,0 +1,93 @@
+/* The values of the application's design system (docs/adr/0007-application-look.md), as variables. The explorer, the
+   concept pages, every figure and the 3D viewer take their colours, sizes, spacing, corners and shadows from here, so
+   that they cannot drift apart. No other style file holds a literal colour, font name or font size.
+   Redline and orange are not here on purpose: in the application that colour means "Suggested" and nothing else.
+   One light theme. */
+@font-face { font-family: "Inter Variable"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("fonts/inter-variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono Variable"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("fonts/geist-mono-variable.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces, ink and the stone ramp */
+  --ink: #1a1a1a;
+  --paper: #ffffff;
+  --ground: #f5f5f5;            /* the second surface: hover, table heads, tags, tab lists */
+  --stone-50: #fafafa;
+  --stone-100: #f4f4f5;
+  --stone-200: #ebebed;
+  --stone-300: #e0e0e2;
+  --stone-400: #a1a1aa;
+  --stone-500: #71717a;
+  --stone-600: #5c5c63;
+  --stone-700: #3f3f46;
+  --line: var(--stone-300);     /* every border that only separates */
+  --hairline: #e4e4e7;          /* the edge of a tag */
+  --field-edge: #8a8a91;        /* the edge of a field, darker, since a person finds a field by it */
+  --muted: var(--stone-600);    /* second text. Never lighter than this for words */
+  --error: oklch(0.444 0.161 26.9);
+
+  /* The 5W1H colours. Only as a small square beside the word. */
+  --q-who: #d8a48f; --q-what: #a3b6cf; --q-where: #b5c49f; --q-when: #dcc58f; --q-why: #bcaccb; --q-how: #95c1b6;
+
+  /* Lines and fills inside a figure: a drawing, a diagram, a chart, a timeline */
+  --fig-line: var(--stone-700);     /* the main line of a shape */
+  --fig-line-soft: #c4c4c9;         /* helper lines: lanes, grids, leaders */
+  --fig-fill: var(--paper);         /* a shape at rest */
+  --fig-fill-soft: var(--stone-100);/* a shape behind, a ground, a band */
+  --fig-text: var(--ink);
+  --fig-text-soft: var(--stone-600);
+  --lit-fill: var(--stone-200);     /* the part, step, row or cell in hand: ink on a grey tint, never a colour */
+  --lit-edge: var(--ink);
+  --lit-width: 2.5px;
+  /* Neutral steps for materials and series, from light to dark. The text on 1 to 4 is ink, on 5 and 6 paper. */
+  --tone-1: #f4f4f5; --tone-2: #e4e4e7; --tone-3: #d0d0d5; --tone-4: #b4b4bb; --tone-5: #71717a; --tone-6: #3f3f46;
+
+  /* Type. Inter sets every word, Geist Mono only codes and figures. Nothing is under 12 px. */
+  --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-title: 34px;           /* 28 px on a phone, below */
+  --text-section: 20px;
+  --text-group: 16px;
+  --text-body: 15px;
+  --text-small: 13px;
+  --text-tag: 12px;             /* the floor */
+  --leading-title: 1.05;
+  --leading-section: 1.4;
+  --leading-group: 1.5;
+  --leading-body: 1.6;
+  --leading-small: 1.54;
+  --tracking-title: -0.02em;
+  --weight-text: 400;
+  --weight-label: 500;
+  --weight-heading: 600;
+  --measure: 65ch;              /* the longest line of running text */
+
+  /* Spacing in steps of 4 px. The number is the count of steps. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+
+  /* Corners */
+  --radius-sm: 6px;             /* rows, small details */
+  --radius-md: 8px;             /* buttons, fields */
+  --radius-lg: 10px;            /* menus, panels, tab lists */
+  --radius-xl: 12px;            /* frames and cards */
+  --radius-full: 9999px;        /* pills */
+
+  /* The two shadows: a frame lifts a hair, a menu or a tip floats. */
+  --shadow-card: 0 1px 2px rgba(15, 15, 20, 0.04), 0 1px 3px rgba(15, 15, 20, 0.04);
+  --shadow-float: 0 12px 32px -8px rgba(15, 15, 20, 0.16), 0 2px 6px rgba(15, 15, 20, 0.06);
+
+  /* The one transition. Write: transition: background-color var(--ease); */
+  --ease: 150ms ease-out;
+
+  /* Heights: a control on a desk, a small one, and one that a finger taps */
+  --control: 36px;
+  --control-small: 32px;
+  --control-tap: 44px;
+}
+@media screen and (max-width: 767px) {
+  :root { --text-title: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease: 0ms linear; }
+}

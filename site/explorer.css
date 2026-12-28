@@ -1,0 +1,203 @@
+/* The explorer page, site/index.html, written by scripts/build_site.py from site/template.html. The values are in
+   tokens.css, the shared parts (frame, bar, buttons, switch, pills, facts) in piece.css, and what the explorer has in common
+   with the concept pages (header, search field, breadcrumbs, 5W1H tags, code view, footer) in concept.css, so that the two
+   look like one product. This file holds only what the explorer alone has: the introduction, the
+   view and filter rows, the frames of the map and the columns, the side panel and full screen.
+   The map is drawn, not laid out. It reads --ink, --paper, --muted, --stone-700, --sans, --mono, --text-small and --text-tag
+   from here, and its rules are in site/template.html: every row under the focus is at least 20 px high, or 30 px when the
+   map is under 520 px wide, where a tap target is also at least 24 by 24 px.
+   One break: at 900 px and below the panel goes under the map and every control is 44 px high. */
+:root {
+  /* The map's data colours: branch tints (lightness, its step per level, saturation). The 5W1H tints are in tokens.css. */
+  --arc-l: 0.84; --arc-step: -0.05; --arc-s: 0.2;
+}
+/* Wider than a concept page, since the map uses the room. */
+.explorer .wrap { max-width: 1312px; }
+kbd { padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--muted); font: var(--weight-text) var(--text-tag)/18px var(--mono); }
+/* A small label in front of a row of controls. */
+.flabel { color: var(--muted); font-size: var(--text-small); line-height: var(--leading-small); }
+/* A 5W1H colour: a small square with an ink edge, always beside its word. */
+.dot { flex: none; width: 12px; height: 12px; border: 1.5px solid var(--ink); border-radius: 3px; }
+/* A button that reads as a link in a line of text. */
+.linkbtn { padding: 4px 0; border: 0; background: none; font-size: var(--text-small); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---- The header: the switch between the map and the columns. The search is in concept.css. ---- */
+.layout { flex: none; margin-left: auto; }
+.switch button[aria-selected="true"] { background: var(--paper); border-color: var(--ink); color: var(--ink); }
+
+/* ---- The introduction: what is here, how far to trust it, and pages to open. It stays short, so the map, which is the
+   point of the page, starts on the first screen. ---- */
+.hero { border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template: "title say" auto "acts acts" auto / minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4) var(--space-12); padding-block: var(--space-6); }
+.hero h1 { grid-area: title; max-width: 16em; }
+.say { grid-area: say; display: flex; flex-direction: column; gap: var(--space-2); }
+.say p { margin: 0; }
+.hero .lead { color: var(--stone-700); }
+.honest { font-size: var(--text-small); line-height: var(--leading-small); color: var(--muted); }
+.honest .pill { margin-right: var(--space-1); }
+.cta-row { grid-area: acts; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.tries { display: contents; list-style: none; }
+.tries a { text-decoration: none; }
+.stats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-6); margin: 0; color: var(--muted); }
+/* Until the data is here there is nothing to count and nothing to tell. */
+.stats span:has(> b:empty) { visibility: hidden; }
+aside.panel:empty { visibility: hidden; }
+.stats b { font-weight: var(--weight-label); font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* ---- The files for programs, under the map ---- */
+.thedata { display: flex; flex-direction: column; gap: var(--space-4); padding-bottom: var(--space-12); }
+.thedata h2, .plain h2 { margin: 0; font: var(--weight-heading) var(--text-section)/var(--leading-section) var(--sans); }
+.thedata p { margin: 0; }
+.files-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---- Without scripts, or when the map does not load: the branches as links in place of the map ---- */
+.plain { padding-block: var(--space-8); }
+.plain ul { margin-top: var(--space-4); columns: 2 320px; column-gap: var(--space-8); }
+.plain li { break-inside: avoid; }
+.js body:not(.nomap) .plain { display: none; }
+html:not(.js) :is(.search, .layout, .filters, main.explore, .stats) { display: none; }
+
+/* ---- The view and the filters ---- */
+.filters .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding-block: var(--space-4); }
+.frow { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fgroup > .flabel { min-width: 40px; }
+#fs > .flabel { margin-right: var(--space-1); }
+.vdesc { flex: 1 1 260px; color: var(--muted); font-size: var(--text-small); line-height: var(--leading-small); }
+.chipbtn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--control-small); padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); cursor: pointer; transition: background-color var(--ease); }
+.chipbtn:hover { background: var(--ground); }
+.chipbtn .n { font-family: var(--mono); font-size: var(--text-small); color: var(--muted); }
+.chipbtn small { font-size: var(--text-small); color: var(--muted); }
+.chipbtn[aria-pressed="true"] { border-color: var(--lit-edge); background: var(--lit-fill); font-weight: var(--weight-label); }
+.chipbtn[aria-pressed="true"] :is(.n, small) { font-weight: var(--weight-text); color: var(--stone-700); }
+/* Dashed means not on yet: the outside links are opt-in. */
+.plug { border-style: dashed; border-color: var(--field-edge); }
+.plug[aria-pressed="true"] { border-style: solid; }
+.fcount { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; font-size: var(--text-small); color: var(--muted); }
+.fcount b { font-weight: var(--weight-label); font-variant-numeric: tabular-nums; color: var(--ink); }
+#why-btn { padding-inline: var(--space-2); }
+/* The pop-up opens under the whole 5W1H row, from its left edge, so it stays on screen at every width. It is the short
+   version of docs/5w1h.md: why the tags, how an agent routes with them, the six definitions, and a link. */
+#fq { position: relative; }
+.why .pop { position: absolute; z-index: 25; top: calc(100% + var(--space-2)); left: 0; width: min(420px, calc(100vw - 32px)); padding: var(--space-4) var(--space-6) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-float); }
+.why .pop h2 { margin: 0 0 var(--space-2); font: var(--weight-heading) var(--text-group)/var(--leading-group) var(--sans); }
+.why .pop p { margin: 0 0 var(--space-3); }
+.why .pop dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: var(--space-2) var(--space-3); margin: var(--space-4) 0; padding-block: var(--space-4); border-block: 1px solid var(--line); font-size: var(--text-small); line-height: var(--leading-small); }
+.why .pop dt { display: flex; align-items: center; align-self: start; gap: var(--space-2); font-weight: var(--weight-label); }
+.why .pop dd { margin: 0; color: var(--stone-700); }
+.why .pop .kip { font-size: var(--text-small); line-height: var(--leading-small); color: var(--muted); }
+
+/* ---- The map or the columns, in a frame, beside the panel ---- */
+main.explore { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6); padding-block: var(--space-2) var(--space-16); }
+.stage { position: relative; flex: 999 1 560px; min-width: 0; overflow: visible; }
+.stage .bar { padding: var(--space-3); }
+/* The breadcrumbs of a concept page, with the concept in the middle of the map as their last word. */
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); flex: 1 1 280px; min-width: 0; font-size: var(--text-small); color: var(--muted); }
+.crumbs button, .panel .path button { padding: 4px 0; border: 0; background: none; font-size: var(--text-small); color: var(--muted); cursor: pointer; }
+:is(.crumbs, .panel .path) button:hover { color: var(--ink); text-decoration: underline; }
+.crumbs .here { font: var(--weight-heading) var(--text-group)/var(--leading-group) var(--sans); color: var(--ink); }
+.acts { display: flex; gap: var(--space-2); }
+/* A control and its label wrap to a new line together, and all of them stand above the breadcrumbs, so that the path is
+   the title of the map and Tab goes from the last button to the map's tree. */
+.ctls { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.ctl { display: inline-flex; align-items: center; gap: var(--space-2); }
+.map-note { margin: var(--space-3) var(--space-3) 0; }
+.chart { position: relative; touch-action: manipulation; }
+.chart canvas { display: block; }
+/* A tip floats: paper, a soft line and the float shadow. */
+.tip { position: absolute; z-index: 20; max-width: 320px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--shadow-float); font-size: var(--text-small); line-height: var(--leading-small); pointer-events: none; }
+.tip .t1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+.tip .t1 b { font-size: var(--text-body); font-weight: var(--weight-heading); }
+.tip .t1 .code { font-family: var(--mono); font-feature-settings: "zero" 1; color: var(--muted); }
+.tip .t2 { margin-bottom: var(--space-1); color: var(--muted); }
+.load { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); min-height: 320px; padding: var(--space-6); text-align: center; color: var(--muted); }
+.load p { margin: 0; }
+.legend, .hint, .cols-foot { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); padding: var(--space-3); border-top: 1px solid var(--line); font-size: var(--text-small); line-height: var(--leading-small); color: var(--muted); }
+/* A colour and its words. */
+.legend > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.legend b, .hint b { font-weight: var(--weight-label); color: var(--ink); }
+/* Read by assistive technology and reached with the keyboard, but not drawn: the map's tree. */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+
+.cols-scroll { overflow-x: auto; }
+.columns { display: flex; min-height: 600px; height: 64vh; }
+.col { flex: 0 0 244px; overflow-y: auto; padding: var(--space-2); border-right: 1px solid var(--line); }
+.col h3 { margin: 0; padding: var(--space-1) var(--space-2) var(--space-2); font: var(--weight-label) var(--text-small)/var(--leading-small) var(--sans); color: var(--muted); }
+.col button, .kids button { display: flex; align-items: baseline; gap: var(--space-2); width: 100%; padding: 6px var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; text-align: left; cursor: pointer; transition: background-color var(--ease); }
+.col button:hover, .kids button:hover, .col button.on { background: var(--ground); }
+.col button:focus-visible, .kids button:focus-visible { outline-offset: -2px; }
+.col button.on { font-weight: var(--weight-label); }
+.col button.sel { background: var(--lit-fill); font-weight: var(--weight-label); box-shadow: inset 0 0 0 1px var(--lit-edge); }
+.col button .m, .kids .n { flex: none; margin-left: auto; font-weight: var(--weight-text); font-size: var(--text-small); color: var(--muted); }
+.col button .mono, .kids .mono { font-family: var(--mono); font-feature-settings: "zero" 1; }
+.kids .n:not(.mono) { flex: 0 1 auto; max-width: 50%; text-align: right; }
+.col button .chev { color: var(--muted); }
+.col .none { padding: 6px var(--space-2); color: var(--muted); font-size: var(--text-small); }
+/* Only on the path: the concept itself does not belong to this group. */
+.col button.ctx, .kids button.ctx { color: var(--muted); font-style: italic; }
+.col button.ctx.sel { color: var(--ink); }
+
+/* Full screen: the explorer covers the screen, by the Fullscreen API or, where there is none, by filling the window. It
+   scrolls on its own, to the legend and the hint, and on a narrow screen to the panel under the map. */
+main.explore.full { position: fixed; inset: 0; z-index: 40; max-width: none; margin: 0; overflow: auto; background: var(--paper); padding-block: var(--space-4); }
+body.full { overflow: hidden; }
+
+/* ---- The panel ---- */
+aside.panel { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-6) var(--space-6); overflow: visible; }
+/* Drag handle between the map and the panel. At 900 px and below the panel wraps under the map and the handle is hidden. */
+.splitter { display: none; }
+@media (min-width: 901px) {
+  main.explore { flex-wrap: nowrap; gap: 0; }
+  .stage { flex: 1 1 0; }
+  aside.panel { flex: 0 0 clamp(320px, var(--panel-w, 400px), calc(100% - 464px)); }
+  .splitter { display: block; flex: 0 0 24px; align-self: stretch; position: relative; cursor: col-resize; touch-action: none; }
+  .splitter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 11px; width: 2px; border-radius: var(--radius-full); transition: background-color var(--ease); }
+  .splitter i { position: sticky; top: calc(50vh - 16px); display: block; width: 4px; height: 32px; margin: 128px auto 0; border-radius: var(--radius-full); background: var(--stone-400); transition: background-color var(--ease); }
+  .splitter:hover::before, .splitter.drag::before, .splitter:focus-visible::before,
+  .splitter:hover i, .splitter.drag i, .splitter:focus-visible i { background: var(--ink); }
+  .splitter:focus-visible { outline: none; }
+  body.resizing { cursor: col-resize; user-select: none; }
+}
+.panel .mode { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); min-height: 22px; font-size: var(--text-small); line-height: var(--leading-small); color: var(--muted); }
+/* A finding or a match worth seeing: the pill of piece.css with an ink edge, or lit. */
+.pill.warn { border-color: var(--ink); color: var(--ink); }
+.pill.on { border-color: var(--ink); background: var(--lit-fill); color: var(--ink); }
+.panel .path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-bottom: calc(-1 * var(--space-3)); }
+.panel h2 { margin: 0; font: var(--weight-heading) var(--text-section)/var(--leading-section) var(--sans); text-wrap: balance; }
+.titleblock { display: flex; flex-direction: column; gap: var(--space-2); }
+.panel .idline .copy { min-height: 28px; font-size: var(--text-small); }
+.panel .use { font-size: var(--text-small); line-height: var(--leading-small); }
+/* The way to the concept's own page, and in a word which figures it has. */
+.topage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.topage .has { flex: 1 1 140px; min-height: 1.54em; }
+.panel .facts { grid-template-columns: 120px minmax(0, 1fr); margin: 0; border-bottom: 1px solid var(--line); }
+.psec h3 { margin: 0 0 var(--space-2); font: var(--weight-heading) var(--text-group)/var(--leading-group) var(--sans); }
+.panel .kids { max-height: 260px; overflow-y: auto; }
+.panel .maps .row { grid-template-columns: 104px minmax(0, 1fr) auto; padding-inline: 0; }
+.panel .datasec { box-shadow: none; }
+.panel .dtabs { margin: var(--space-2) var(--space-2) 0; }
+.panel .dtabs .copy, .panel .tabs button { font-size: var(--text-small); padding-inline: 10px; }
+.panel pre.code { padding: var(--space-3); }
+.panel pre.code:focus-visible { border-radius: var(--radius-sm); }
+
+@media (max-width: 900px) {
+  .search kbd { display: none; }   /* a phone and a tablet have no / key */
+  .hero .wrap { grid-template: "title" auto "say" auto "acts" auto / minmax(0, 1fr); }
+  main.explore { padding-bottom: var(--space-12); }
+  .btn, .btn.small, .chipbtn, .check, .switch button, .panel .idline .copy, .panel .tabs button, .panel .dtabs .copy { min-height: var(--control-tap); }
+  .crumbs button, .panel .path button, .linkbtn { min-height: 28px; }
+  .why .pop { right: 0; width: auto; }
+  .panel .maps .row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+@media screen and (max-width: 767px) {
+  .tries small { display: none; }   /* the names alone take two rows, and the map stands higher */
+  /* The name, the search field and the switch take a row each. */
+  .search, .layout { flex: 1 1 100%; }
+  .layout button { flex: 1; }
+  aside.panel { padding-inline: var(--space-4); }
+  #vseg button { padding-inline: 10px; }
+  .kids button { min-height: var(--control-tap); align-items: center; }
+  /* A table of names and values keeps its two columns here, as every value is short. */
+  .panel .facts { grid-template-columns: 120px minmax(0, 1fr); }
+  .panel .facts dt, .panel .facts dd { padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+}
