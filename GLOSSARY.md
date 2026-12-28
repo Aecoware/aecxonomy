@@ -107,6 +107,10 @@ _Avoid_: Area, zone
 In the territory map, a child of a region, drawn as a cell inside it. A click on a district opens its region.
 _Avoid_: Subregion
 
+**Section**:
+On the map, the Kinds or the Parts of one concept, drawn as one cell when it has both. It is not a concept: it has no code, and no count includes it.
+_Avoid_: Group, category
+
 **Filter**:
 A 5W1H tag or an outside standard that narrows which concepts the explorer shows. A concept counts under every tag it has.
 _Avoid_: Facet

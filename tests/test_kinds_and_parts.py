@@ -99,3 +99,28 @@ def test_the_side_panel_of_the_map_shows_kinds_and_parts_apart(page, taxonomy):
     open_concept(page, MOMENT)
     assert panel.get_by_role("heading", name="Kind of", exact=True).count() == 1
     assert panel.get_by_role("heading", name="Part of (1)", exact=True).count() == 1
+
+
+@pytest.mark.parametrize("map_type", ["icicle", "sunburst", "territory"])
+def test_the_map_puts_kinds_and_parts_in_two_sections(page, taxonomy, map_type):
+    open_map(page, taxonomy, map_type, f"#{SUPER}")
+    page.wait_for_function(f"(f => f.focus === '{SUPER}' && !f.moving)(explorerMap.lastFrame())")
+    names = {c["code"]: c["name"] for c in page.evaluate("explorerMap.lastFrame().cells")}
+    assert (names[f"{SUPER}-kind"], names[f"{SUPER}-part"]) == ("Kinds", "Parts")
+    tree = page.locator("#tree [role=group] [role=treeitem]")
+    assert tree.evaluate_all("els => els.map(e => e.getAttribute('aria-label'))") == ["Kinds, 4 below", "Parts, 22 below"]
+
+
+def test_a_section_is_not_counted_and_opens_like_a_concept(page, taxonomy):
+    open_map(page, taxonomy, "icicle", f"#{SUPER}")
+    panel = page.locator("#panel")
+    assert "26 concepts below" in panel.text_content()
+    tree = page.locator("#tree")
+    tree.focus()
+    for key in ("ArrowRight", "ArrowDown", "Enter"):
+        page.keyboard.press(key)
+    page.wait_for_function("(f => f.focusName === 'Parts' && !f.moving)(explorerMap.lastFrame())")
+    assert "not a version of it" in panel.text_content()
+    assert panel.locator(".kids button").count() == 8
+    page.keyboard.press("Escape")
+    page.wait_for_function(f"(f => f.focus === '{SUPER}' && !f.moving)(explorerMap.lastFrame())")

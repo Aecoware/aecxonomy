@@ -279,7 +279,7 @@ a.copy { display: inline-flex; align-items: center; text-decoration: none; }
 .kids { display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; margin: 0 -8px; }
 .kids button { display: flex; align-items: baseline; gap: 8px; width: 100%; border: 0; background: transparent; text-align: left; padding: 8px; cursor: pointer; }
 .kids button:hover, .kids button:focus-visible { background: var(--ground); }
-.kids .n { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--stone-600); font-variant-numeric: tabular-nums; }
+.kids .n { margin-left: auto; white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--stone-600); font-variant-numeric: tabular-nums; }
 .maps { display: flex; flex-direction: column; gap: 8px; }
 .maps .row { display: grid; grid-template-columns: minmax(84px, 118px) minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
 .maps .src { color: var(--stone-600); }
@@ -1489,18 +1489,33 @@ function start(DATA) {
   };
   const VIEW_ORDER = ['branches', 'kinds', 'kipling', 'standards'];
 
+  // A concept with both kinds and parts below it shows them in two sections, so that a kind of it and a part of it do
+  // not look alike (ADR 0006). A section is not a concept: it has no code, and no count includes it.
+  const SECTIONS = [
+    { link: 'kind', label: 'Kinds', def: c => `Each one is a kind of ${c.label}: the whole thing, built in one way.` },
+    { link: 'part', label: 'Parts', def: c => `Each one is a part of ${c.label}: a piece of it, not a version of it.` }
+  ];
+  function inSections(c, kids) {
+    const linkOf = k => DATA.k[k.c.code] || '';
+    if (!SECTIONS.every(x => kids.some(k => linkOf(k) === x.link))) return kids;
+    return SECTIONS.map(x => ({ s: { key: c.code + '-' + x.link, label: x.label, def: x.def(c), of: c }, member: false, kids: kids.filter(k => linkOf(k) === x.link) }))
+      .concat(kids.filter(k => !linkOf(k)));
+  }
+  const sectionsOver = d => d.ancestors().filter(a => a !== d && a.data.s).length;
+  const conceptKids = kids => kids.flatMap(k => k.data.s ? k.children : [k]);
+
   function buildTree(vk) {
     const v = VIEWS[vk];
     let rootD;
     if (!v.groups) {
-      const proj = c => ({ c, member: true, kids: c.children.map(proj) });
+      const proj = c => ({ c, member: true, kids: inSections(c, c.children.map(proj)) });
       rootD = { kids: tops.map(proj) };
     } else {
       rootD = { kids: v.groups.map(g => {
         const proj = c => {
           const kids = c.children.map(proj).filter(Boolean);
           const member = v.of(c).includes(g.key);
-          return (member || kids.length) ? { c, member, kids } : null;
+          return (member || kids.length) ? { c, member, kids: inSections(c, kids) } : null;
         };
         return { g, kids: tops.map(proj).filter(Boolean) };
       }).filter(x => x.kids.length) };
@@ -1522,8 +1537,8 @@ function start(DATA) {
     if (v.groups) r.children.forEach(g => { const s = new Set(); g.each(d => { if (d.data.c && d.data.member) s.add(d.data.c.code); }); g.uniq = s.size; });
     return { root: r, byC, occAll, placements };
   }
-  const nameOf = d => d.data.c ? d.data.c.label : d.data.g ? d.data.g.label : VIEWS[viewKey].root;
-  const below = d => d.descendants().length - 1;
+  const nameOf = d => d.data.c ? d.data.c.label : d.data.g ? d.data.g.label : d.data.s ? d.data.s.label : VIEWS[viewKey].root;
+  const below = d => d.descendants().filter(x => x !== d && !x.data.s).length;
 
   let linksOn = false;
   try { linksOn = localStorage.getItem('aot-links') === '1'; } catch (e) {}
@@ -1656,7 +1671,8 @@ function start(DATA) {
       if (g.key === 'none') return d3.interpolateRgb(TINT.grey, TINT.paper)(0.45);
       return d3.hsl((i * 360 / v.groups.length + 215) % 360, Math.min(0.62, TINT.S + 0.12), clamp(TINT.L - 0.1)).formatHex();
     }
-    const c = d.data.c, level = d.depth - (v.groups ? 1 : 0);
+    if (d.data.s) return d3.interpolateRgb(fillOf(d.parent, mode), TINT.paper)(0.5);
+    const c = d.data.c, level = d.depth - (v.groups ? 1 : 0) - sectionsOver(d);
     let col;
     if (mode === 'question') { const base = d3.hsl(TINT.q[c.tags[0]] || '#999999'); base.l = clamp(base.l + (level - 1) * TINT.step * 0.6); col = base.formatHex(); }
     else col = d3.hsl((branchIndex.get(c.top.code) * 360 / tops.length + 205) % 360, TINT.S, clamp(TINT.L + (level - 1) * TINT.step)).formatHex();
@@ -1667,7 +1683,7 @@ function start(DATA) {
     return viewKey === 'branches' ? `${fmt(TOTAL)} concepts` : `${fmt(TOTAL)} concepts in ${fmt(T.placements)} places`;
   }
   const map = createMap(chartEl, {
-    name: nameOf, code: d => d.data.c ? d.data.c.code : null, fill: fillOf, summary: summaryOf,
+    name: nameOf, code: d => d.data.c ? d.data.c.code : d.data.s ? d.data.s.key : null, fill: fillOf, summary: summaryOf,
     count: d => fmt(d.data.g ? d.uniq : below(d))
   });
   map.on('focus', f => { focus = f; drawCrumbs(); if (!selected) renderPanel(null, false); buildTreeList(); announceFocus(f); });
@@ -1720,7 +1736,7 @@ function start(DATA) {
   const otherPlaces = d => twinsOf(d).filter(t => t !== d && t.group && t.group.data.g).map(t => t.group.data.g.label);
   function showTip(d, e) {
     if (treeHasFocus) return;  // the tip never covers the focus ring
-    const { c, g } = d.data, parts = [], chain = pathText(d), others = otherPlaces(d), def = c ? c.def : g ? g.def : '';
+    const { c, g, s } = d.data, parts = [], chain = pathText(d), others = otherPlaces(d), def = (c || g || s || { def: '' }).def;
     if (chain) parts.push(chain);
     parts.push(!d.children ? 'no children' : matchSet ? `${fmt(matchCount.get(d) || 0)} matches below` : `${fmt(below(d))} below`);
     if (c) parts.push(c.tags.join(', '));
@@ -1750,7 +1766,7 @@ function start(DATA) {
      a concept without children selects it, Left and Escape go up. Each new focus is announced once. */
   const tree = document.getElementById('tree'), mapStatus = document.getElementById('map-status');
   let treeActive = null, treeHasFocus = false, announced = null;
-  const itemId = d => 'ti-' + (d.data.c ? d.data.c.code : d.data.g ? 'g-' + d.data.g.key : 'root');
+  const itemId = d => 'ti-' + (d.data.c ? d.data.c.code : d.data.g ? 'g-' + d.data.g.key : d.data.s ? 's-' + d.data.s.key : 'root');
   const itemName = d => [nameOf(d), d.data.c && d.data.c.code, d.children ? `${fmt(below(d))} below` : 'no children'].filter(Boolean).join(', ');
   function buildTreeList() {
     tree.textContent = '';
@@ -2078,6 +2094,7 @@ function start(DATA) {
     panel.appendChild(mode);
     if (!d) return renderOverview();
     if (d.data.g) return renderGroup(d, mode);
+    if (d.data.s) return renderSection(d);
     return renderConcept(d, mode, preview);
   }
   function renderOverview() {
@@ -2090,6 +2107,13 @@ function start(DATA) {
     panel.appendChild(sec('Views', vl));
     const kids = visibleKids(root);
     panel.appendChild(sec(`${kids.length} ${VIEWS[viewKey].col.toLowerCase()} in this view`, kidList(kids)));
+  }
+  function renderSection(d) {
+    const { s } = d.data, kids = visibleKids(d);
+    panel.appendChild(pathLine(d));
+    const tr = el('div', 'titlerow'); tr.appendChild(el('h2', null, s.label)); panel.appendChild(tr);
+    panel.appendChild(el('p', 'def', s.def));
+    panel.appendChild(sec(`${s.label} (${kids.length}${kids.length !== d.children.length ? ' of ' + d.children.length : ''})`, kidList(kids)));
   }
   function renderGroup(d, mode) {
     const g = d.data.g;
@@ -2176,7 +2200,7 @@ function start(DATA) {
     if (link && up.length) panel.appendChild(sec(link === 'kind' ? 'Kind of' : 'Part of', kidList(up)));
     const others = nodesOf(DATA.p.filter(p => p[2] === c.code && p[0] !== c.parent).map(p => p[0]));
     if (others.length) panel.appendChild(sec(`${link === 'part' ? 'Also part of' : 'Part of'} (${others.length})`, kidList(others)));
-    const vk = d.children ? visibleKids(d) : [];
+    const vk = d.children ? conceptKids(visibleKids(d)).filter(n => !matchSet || (matchCount.get(n) || 0) > 0) : [];
     const kidsWith = l => vk.filter(n => (DATA.k[n.data.c.code] || '') === l), allWith = l => c.children.filter(x => (DATA.k[x.code] || '') === l).length;
     [['kind', 'Kinds'], ['', 'Narrower']].forEach(([l, title]) => {
       const some = kidsWith(l), all = allWith(l);
