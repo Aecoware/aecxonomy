@@ -12,7 +12,6 @@ This repository contains the Aecoware Open Taxonomy, made by Aecoware (https://a
 | Part | Licence |
 |---|---|
 | Taxonomy content: `src/`, documentation | CC BY 4.0, see `LICENSE` |
-| 3D models: `src/models/` | CC BY 4.0, each credited in `src/models.ttl` and below |
 | Code: `scripts/`, `site/` | Apache License 2.0, see `LICENSES/Apache-2.0.txt` |
 
 If you share or adapt the taxonomy, you must credit it. Use this line or one with the same information:
@@ -99,18 +98,6 @@ The taxonomy links to the standards below. A link holds only an identifier, a co
 
 Some concepts carry a tag that names a US family of contract documents, codes or regulations: AIA contract documents, ConsensusDocs, DBIA, EJCDC, ICC International Codes, NFPA codes, OSHA 29 CFR 1926 and the ADA Standards. The tag only says that the concept is used under that set. We reproduce no text from these documents. The names belong to their owners.
 
-## 3D models
-
-`src/models.ttl` lists a 3D model for some physical concepts, with the model files in `src/models/`. Each entry names who made the model and its licence, and the concept page shows the same credit under the viewer.
-
-Every model there was made by Aecoware for the taxonomy, and no outside model was used. All of them are CC BY 4.0. Most are built by `scripts/make_models.py` from primitives: boxes, extruded profiles, swept bars, cut-outs and lofts. A few with curved bodies, such as the water closet (`aeco-00810`), are shaped in Blender by a script in `scripts/blender/`; `dct:source` on each entry says which.
-
-The concept pages show a model with three.js (MIT License, Copyright 2010-2024 three.js authors). It loads from jsDelivr only when someone opens the viewer, and is not redistributed.
-
-## Examples
-
-`src/examples/` links some concepts to outside works that show them: contract forms, guide specifications, reference books, photographs. An example is a link with the title of the work, who made it and its terms. We reproduce none of the works. The names of their publishers (the American Institute of Architects, the Engineers Joint Contract Documents Committee, the US General Services Administration, the Whole Building Design Guide, the American Institute of Steel Construction, Wikimedia Commons and others) identify the sources only; none of them endorses this taxonomy.
-
 ## Classification systems we do not use
 
 This repository contains no codes and no titles from MasterFormat, UniFormat or OmniClass. Three scope notes name MasterFormat or UniFormat only to explain how a branch is organized.
@@ -126,7 +113,7 @@ The taxonomy is written in SKOS and Turtle, with a JSON-LD export, and checked w
 ## Explorer and tools
 
 - The explorer in `site/` loads D3 (ISC licence, Copyright 2010-2023 Mike Bostock) and the Newsreader, Inter and Geist Mono fonts (SIL Open Font License 1.1, Copyright the Newsreader Project Authors, the Inter Project Authors and the Geist Project Authors) when it runs. It does not redistribute them.
-- `scripts/` uses rdflib (BSD 3-Clause), pySHACL (Apache License 2.0) and manifold3d (Apache License 2.0) as installed dependencies, and Blender (GNU GPL) as a separate program that an author runs to shape a few models. It does not redistribute them. A model file is the output of our own scripts and is not covered by the licence of the tool that computed it.
+- `scripts/` uses rdflib (BSD 3-Clause) and pySHACL (Apache License 2.0) as installed dependencies. It does not redistribute them.
 
 ## No endorsement
 

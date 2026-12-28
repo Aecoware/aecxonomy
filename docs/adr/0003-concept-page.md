@@ -1,5 +1,7 @@
 # A concept page is a reference entry with a sidebar, and shows a 3D model and examples from opt-in files
 
+> Superseded in part by [ADR 0005](0005-no-models-or-examples.md): the page stays, its 3D model and Examples blocks are gone.
+
 ADR 0001 gave every concept its own static page. This decides what the page looks like and what it holds. The page is a reference entry, like a dictionary or encyclopaedia page: the text runs down the left in the order of the explorer's side panel (path, title, definition, then the taxonomy around the concept, the outside standards, the related concepts and the data), and a column on the right keeps the facts and a list of what is on the page, and stays in view as the reader scrolls. On a phone the column follows the text. The founder chose this from four mocks in `docs/research/concept-page/`; the research behind the two new blocks is in `docs/research/concept-page.md`.
 
 Two blocks are new:

@@ -1,25 +1,21 @@
 """The concept pages: one static HTML page for each concept, written by build_site.py from site/concept-template.html.
 
 The layout is the one docs/adr/0003-concept-page.md records: a reference entry with the article on the left, in the
-order of the explorer's side panel, and a rail of facts on the right. A physical concept can show a 3D model and any
-concept can list examples; both come from the opt-in files src/models.ttl and src/examples/.
+order of the explorer's side panel, and a rail of facts on the right.
 """
 import html
 import json
 import re
-import urllib.parse
 
 IRI = "https://w3id.org/aeco/"
 LIVE = "https://aecoware.github.io/aecxonomy/"
 PAGES = "c"  # the folder under site/ that holds the pages
 REPO = "https://github.com/Aecoware/aecxonomy"
-MAX_EXAMPLES = 5
 SRC_NAME = {"ifc": "IFC 4.3", "bot": "BOT", "brick": "Brick", "rec": "RealEstateCore", "uniclass": "Uniclass 2015", "wikidata": "Wikidata",
             "aat": "Getty AAT", "iso": "ISO 12006-2", "riba": "RIBA Plan of Work"}
 SRC_ORDER = list(SRC_NAME)
 REL = {"exact": "Exact", "close": "Close", "broad": "Broader", "narrow": "Narrower"}
-PREFIXES = {"aeco": IRI, "skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/", "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "schema": "https://schema.org/"}
+PREFIXES = {"aeco": IRI, "skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/", "xsd": "http://www.w3.org/2001/XMLSchema#"}
 
 
 def esc(s):
@@ -53,13 +49,12 @@ def kv(rows):
 class Pages:
     """Everything the pages share. render(code) gives one page; sitemap() lists them."""
 
-    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None, viewer_href=""):
+    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href):
         self.cs = concepts  # taxo.load(): every concept, deprecated ones too, since a code never goes away
         self.maps, self.related, self.tag_defs, self.turtle = maps, related, tag_defs, turtle
         self.map_ns = {src: ns for src, (_, _, ns) in map_sources.items()}
         self.map_prefix = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
-        self.version, self.template, self.css_href, self.viewer_href = version, template, css_href, viewer_href
-        self.models, self.examples, self.extras_ttl = models or {}, examples or {}, extras_ttl or {}
+        self.version, self.template, self.css_href = version, template, css_href
         self.children = {}
         for code, c in sorted(concepts.items()):
             if not c["deprecated"]:
@@ -162,70 +157,8 @@ class Pages:
         return (f'<div class="sec" id="standards"><h3>Same concept in other standards</h3>{body}'
                 '<p class="note">Links are our own judgement of meaning, not official mappings. Codes and identifiers only.</p></div>')
 
-    def viewer(self, c):
-        m = self.models.get(c["code"])
-        if not m:
-            return ""
-        size = f"{max(1, round(m['size'] / 1024))} KB"
-        still = (f'<img src="../models/{esc(m["poster"])}" alt="{esc(m["caption"])}" width="600" height="400">' if m["poster"]
-                 else f'<span class="note">{esc(m["caption"])}</span>')
-        credit = (f'<span class="cred">{esc(m["creator"])} · <a href="{esc(m["licence"])}" rel="license">{esc(licence_name(m["licence"]))}</a> · '
-                  f'<a href="../models/{esc(m["file"])}" download>Download GLB</a></span>')
-        return self.parts_viewer(m, still, size, credit)
-
-    def parts_viewer(self, m, still, size, credit):
-        """A model made of named parts: the drawing, and the panel the viewer shows beside the model once it is open, with
-        the tools and the list of parts. The list is in the page's HTML, so tools that read the page find the parts."""
-        d = m["parts"]
-        rows = []
-        for p in d["parts"]:
-            words = " · ".join(esc(v) for v in p["params"].values())
-            link = (f'<a href="{p["concept"]}.html">{esc(self.label(p["concept"]))}</a>' if p["concept"] else "")
-            rows.append(f'<li data-part="{esc(p["id"])}"><input type="checkbox" checked aria-label="Show {esc(p["label"])}">'
-                        f'<div><b>{esc(p["label"])}</b>{f"""<span class="words">{words}</span>""" if words else ""}<p>{esc(p["note"])}</p>{link}</div></li>')
-        data = json.dumps({"cut": d.get("cut"), "parts": [{"id": p["id"], "label": p["label"], "move": p["move"]} for p in d["parts"]]}, ensure_ascii=False).replace("</", "<\\/")
-        return f"""<figure class="model parts" id="model" data-src="../models/{esc(m["file"])}" data-viewer="../{esc(self.viewer_href)}" data-alt="{esc(m["description"] or m["caption"])}">
-  <div class="viewer3d">
-    <div class="stage3d">
-      {still}
-      <button type="button" class="btn small open3d">Open in 3D</button>
-    </div>
-    <div class="panel3d" hidden>
-      <div class="tools3d">
-        <label class="range">Pull apart <input type="range" class="pull" min="0" max="100" value="0"></label>
-        <label><input type="checkbox" class="cut"> Cut in half</label>
-        <label><input type="checkbox" class="dark"> Dark</label>
-      </div>
-      <h3>Parts ({len(rows)})</h3>
-      <ul class="partlist">{"".join(rows)}</ul>
-      <button type="button" class="btn outline small close3d">Back to the drawing</button>
-    </div>
-  </div>
-  <figcaption>
-    <span class="cap">{esc(m["caption"])} <span class="muted">A drawing until you open it. Then {size} of model and a viewer of about 180 KB load, and the viewer lists the {len(rows)} parts.</span></span>
-    {credit}
-  </figcaption>
-  <script type="application/json" class="partdata">{data}</script>
-</figure>"""
-
-    def examples_block(self, c):
-        exs = self.examples.get(c["code"], [])
-        issue = (f"{REPO}/issues/new?labels=needs-triage&title=" + urllib.parse.quote(f"Example for {c['label_en_us']} ({c['code']})")
-                 + "&body=" + urllib.parse.quote("What is it, who made it, where is it (a link) and what are its terms of use?"))
-        if not exs:
-            return (f'<div class="sec examples" id="examples"><h3>Examples</h3><p class="empty-sec">No examples yet. <a href="{esc(issue)}">Suggest one</a>: '
-                    'a document, a product or a picture that shows what this is.</p></div>')
-        cards = "".join(
-            f'<a class="card" href="{esc(e["url"])}" target="_blank" rel="noopener"><span class="kind">{esc(e["type"])}</span><b>{esc(e["name"])}</b>'
-            f'<span class="why">{esc(e["description"])}</span><span class="meta">{esc(e["publisher"])}<br>{esc(e["terms"])}</span></a>' for e in exs)
-        return (f'<div class="sec examples" id="examples"><h3>Examples ({len(exs)})</h3><div class="cards">{cards}</div>'
-                f'<p class="note">Outside works that show the concept. The taxonomy links to them and does not copy them. Each says who made it and on what terms. '
-                f'<a href="{esc(issue)}">Suggest another</a>.</p></div>')
-
     def skos_jsonld(self, c):
         ctx = {"aeco": IRI, "skos": PREFIXES["skos"], "dct": PREFIXES["dct"], "xsd": PREFIXES["xsd"]}
-        if c["code"] in self.models or c["code"] in self.examples:
-            ctx["schema"] = PREFIXES["schema"]
         o = {"@context": ctx, "@id": "aeco:" + c["code"], "@type": "skos:Concept", "skos:inScheme": {"@id": "aeco:base"}}
         o["skos:broader" if c["parent"] else "skos:topConceptOf"] = {"@id": "aeco:" + (c["parent"] or "base")}
         o["skos:notation"] = c["code"]
@@ -247,10 +180,6 @@ class Pages:
         rl = self.related.get(c["code"], [])
         if rl:
             o["skos:related"] = [{"@id": "aeco:" + k} for k in sorted(rl)]
-        if c["code"] in self.models:
-            o["schema:subjectOf"] = {"@id": self.models[c["code"]]["iri"]}
-        if c["code"] in self.examples:
-            o["skos:example"] = [{"@id": e["iri"]} for e in self.examples[c["code"]]]
         o["dct:created"] = {"@value": c["created"], "@type": "xsd:date"}
         o["dct:modified"] = {"@value": c["modified"], "@type": "xsd:date"}
         return json.dumps(o, indent=2, ensure_ascii=False)
@@ -262,20 +191,12 @@ class Pages:
         return "\n".join(pfx) + "\n\n" + body
 
     def turtle_file(self, c):
-        """The concept as a Turtle file of its own: the concept, its links, and its model and examples if it has any."""
-        text = self.turtle_tab(c)
-        extra = self.extras_ttl.get(c["code"])
-        if extra:
-            body = "\n".join(l for l in extra.split("\n") if not l.startswith("@prefix")).strip()
-            text = text.replace("\n\n", f"\n@prefix schema: <{PREFIXES['schema']}> .\n\n", 1) + "\n\n" + body
-        return text + "\n"
+        """The concept as a Turtle file of its own: the concept and its links."""
+        return self.turtle_tab(c) + "\n"
 
     def data_block(self, c):
         tabs = [("ttl", "Turtle", highlight_ttl(self.turtle_tab(c)), "The concept as it sits in the repo, with its outside links and related links."),
                 ("jsonld", "JSON-LD", highlight_json(self.skos_jsonld(c)), "The same triples in JSON-LD, for web tools.")]
-        if c["code"] in self.extras_ttl:
-            tabs.append(("extra", "Model and examples", highlight_ttl(self.extras_ttl[c["code"]]),
-                         "From src/models.ttl and src/examples/: opt-in files beside the core tree, like the mappings."))
         btns = "".join(f'<button type="button" role="tab" data-k="{k}" aria-selected="{"true" if i == 0 else "false"}">{l}</button>' for i, (k, l, _, _) in enumerate(tabs))
         pres = "".join(f'<pre class="code" data-k="{k}" tabindex="0"{"" if i == 0 else " hidden"}>{body}</pre>' for i, (k, _, body, _) in enumerate(tabs))
         notes = "".join(f'<div class="dnote" data-k="{k}"{"" if i == 0 else " hidden"}>{n}</div>' for i, (k, _, _, n) in enumerate(tabs))
@@ -283,7 +204,7 @@ class Pages:
                 f'<button type="button" class="copy" data-copy-pre>Copy</button></div>{pres}{notes}</div>\n'
                 f'<p class="note">This concept as a file: <a href="{c["code"]}.ttl">Turtle</a> · <a href="{c["code"]}.jsonld">JSON-LD</a>. '
                 'The whole taxonomy: <a href="../aeco.ttl">Turtle</a> · <a href="../aeco.jsonld">JSON-LD</a> · '
-                '<a href="../aeco-mappings.ttl">links to outside standards</a> · <a href="../aeco-examples.ttl">models and examples</a>.</p></div>')
+                '<a href="../aeco-mappings.ttl">links to outside standards</a>.</p></div>')
 
     def schema_jsonld(self, c):
         """What search engines read: the concept as a schema.org DefinedTerm."""
@@ -297,21 +218,13 @@ class Pages:
         same = [self.url(s, t) for s, r, t, _ in self.maps.get(c["code"], []) if r == "exact" and self.url(s, t)]
         if same:
             o["sameAs"] = same
-        m = self.models.get(c["code"])
-        if m:
-            o["subjectOf"] = {"@type": "3DModel", "@id": m["iri"], "name": m["caption"], "contentUrl": f"{LIVE}models/{m['file']}", "encodingFormat": "model/gltf-binary",
-                              "license": m["licence"], "creator": {"@type": "Organization", "name": m["creator"]}}
-            if m["poster"]:
-                o["subjectOf"]["thumbnailUrl"] = f"{LIVE}models/{m['poster']}"
         return json.dumps(o, indent=1, ensure_ascii=False)
 
     # ---- the page ----
     def render(self, code):
         c = self.cs[code]
-        exs = self.examples.get(code, [])
-        toc = [("definition", "Definition")] + ([("model", "3D model")] if code in self.models else []) + [("examples", f"Examples ({len(exs)})" if exs else "Examples"),
-               ("taxonomy", "In the taxonomy"), ("standards", "Other standards"), ("related", "Related"), ("data", "Data")]
-        article = "\n".join(x for x in [self.deprecated_note(c), self.crumbs(c), self.title_block(c), self.definition(c), self.viewer(c), self.examples_block(c),
+        toc = [("definition", "Definition"), ("taxonomy", "In the taxonomy"), ("standards", "Other standards"), ("related", "Related"), ("data", "Data")]
+        article = "\n".join(x for x in [self.deprecated_note(c), self.crumbs(c), self.title_block(c), self.definition(c),
                                         self.family_block(c), self.standards_block(c), self.related_block(c), self.data_block(c)] if x)
         rail = "\n".join([
             '<div class="sec toc-sec"><h3>On this page</h3><ul class="toc">' + "".join(f'<li><a href="#{k}">{v}</a></li>' for k, v in toc) + "</ul></div>",
@@ -330,10 +243,3 @@ class Pages:
         urls = [(LIVE, today)] + [(f"{LIVE}{PAGES}/{k}.html", c["modified"]) for k, c in sorted(self.cs.items()) if not c["deprecated"]]
         body = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls)
         return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n"
-
-
-def licence_name(url):
-    m = re.search(r"creativecommons\.org/(licenses|publicdomain)/([a-z-]+)/(\d\.\d)", url)
-    if m:
-        return ("CC0 " if m.group(2) == "zero" else "CC " + m.group(2).upper() + " ") + m.group(3)
-    return "Licence"
