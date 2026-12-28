@@ -5,11 +5,18 @@ Thank you for helping. The taxonomy is only useful if people in the industry agr
 ## How a change gets in
 
 1. **Open an issue** with the concept proposal form. Use one issue for each concept or for one small group of related concepts.
-2. **A maintainer reviews it.** We check that the concept is not already in the taxonomy, that it fits one parent, and that the definition follows the writing rules below.
+2. **A maintainer reviews it.** We check that the concept is not already in the taxonomy, that it has one place in the tree, and that the definition follows the writing rules below.
 3. **A person decides.** AI tools help us draft and check, but a maintainer approves every change.
 4. **The change goes into a release** and the CHANGELOG lists it.
 
 Pull requests are welcome for small fixes, such as a typo or a broken link. For a new concept, open an issue first.
+
+## When something is a concept
+
+- People specify, buy, install, inspect or maintain it separately, or a record of work must point to it.
+- It is one thing. We do not make new names that join a thing and a document or a step, such as "Truss design submittal". Use two concepts together.
+- The name in the taxonomy stays. Another name for the same thing becomes a synonym.
+- Say what it is a kind of, and what it is a part of. See [ADR 0006](docs/adr/0006-kinds-and-parts.md).
 
 ## Writing rules for definitions
 

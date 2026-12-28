@@ -1948,6 +1948,8 @@ function start(DATA) {
   const loadTurtle = () => turtleLoad || (turtleLoad = getJson(FILES.turtle).then(t => (turtle = t), e => { turtleLoad = null; throw e; }));
   const fromTurtle = (preview, f) => () => turtle ? f(turtle) : preview ? '# Click the concept to load its Turtle.' : loadTurtle().then(f);
   const conceptTtl = (t, c) => t.ttl[c.code].split('\n').filter(l => linksOn || !MATCH_LINE.test(l)).join('\n').replace(/\n+$/, '');
+  const ISO = '@prefix iso-thes: <http://purl.org/iso25964/skos-thes#> .\n';
+  const conceptDoc = (t, c) => { const body = conceptTtl(t, c); return (body.includes('iso-thes:') ? ISO : '') + ttlPfx() + '\n' + body; };
   const sparqlPfx = list => list.map(x => x.replace('@prefix', 'PREFIX').replace(/ \.$/, '')).join('\n');
   function jsonld(c) {
     const o = { '@context': { aeco: 'https://w3id.org/aeco/', skos: 'http://www.w3.org/2004/02/skos/core#', dct: 'http://purl.org/dc/terms/' }, '@id': 'aeco:' + c.code, '@type': 'skos:Concept', 'skos:inScheme': { '@id': 'aeco:base' } };
@@ -1980,7 +1982,7 @@ function start(DATA) {
       if (r[3]) L.push('        sh:resultPath ' + r[3] + ' ;');
       L.push('        sh:resultSeverity sh:' + r[1] + ' ;', '        sh:sourceConstraintComponent sh:' + r[4] + ' ;', '        sh:resultMessage "' + r[2] + '"', '    ]' + (i < sh.length - 1 ? ' ,' : ' .'));
     });
-    L.push('', '# Rules SHACL does not express, checked by scripts/taxo.py:', '# sentence length, depth limit, number of children, shared labels');
+    L.push('', '# Rules SHACL does not express, checked by scripts/taxo.py:', '# sentence length, number of children, shared labels, kinds and parts');
     if (!rules.length) L.push('# none raised');
     rules.forEach(r => L.push('# ' + r[1].toUpperCase() + '  ' + (r[3] ? r[3] + '  ' : '') + r[2]));
     return L.join('\n');
@@ -2187,7 +2189,7 @@ function start(DATA) {
     const rl = (related.get(c.code) || []).map(x => T.byC.get(x)).filter(Boolean);
     if (rl.length) panel.appendChild(sec(`Related (${rl.length})`, kidList(rl, true)));
     panel.appendChild(sec('Data', dataBlock([
-      { k: 'ttl', label: 'Turtle', lang: 'ttl', text: fromTurtle(preview, t => ttlPfx() + '\n' + conceptTtl(t, c)), note: linksOn ? 'The concept as it sits in the repo, with its outside links and related links.' : 'The concept as it sits in the repo, with its related links. Outside links are unplugged.' },
+      { k: 'ttl', label: 'Turtle', lang: 'ttl', text: fromTurtle(preview, t => conceptDoc(t, c)), note: linksOn ? 'The concept as it sits in the repo, with its outside links and related links.' : 'The concept as it sits in the repo, with its related links. Outside links are unplugged.' },
       { k: 'jsonld', label: 'JSON-LD', lang: 'json', text: () => jsonld(c), note: 'The same triples in JSON-LD, for web tools.' },
       { k: 'shacl', label: 'SHACL report', lang: 'ttl', text: () => shaclReport(c), note: 'Validation run with pySHACL against the shapes, plus the rules SHACL cannot express.' },
       { k: 'shapes', label: 'Shapes', lang: 'ttl', text: fromTurtle(preview, t => t.shapes), note: 'scripts/shapes.ttl: the SHACL shapes every concept must pass.' }

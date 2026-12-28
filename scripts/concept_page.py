@@ -19,7 +19,8 @@ SRC_NAME = {"ifc": "IFC 4.3", "bot": "BOT", "brick": "Brick", "rec": "RealEstate
 SRC_ORDER = list(SRC_NAME)
 REL = {"exact": "Exact", "close": "Close", "broad": "Broader", "narrow": "Narrower"}
 PREFIXES = {"aeco": IRI, "skos": "http://www.w3.org/2004/02/skos/core#", "dct": "http://purl.org/dc/terms/", "xsd": "http://www.w3.org/2001/XMLSchema#",
-            "schema": "https://schema.org/"}
+            "schema": "https://schema.org/", "iso-thes": "http://purl.org/iso25964/skos-thes#"}
+PARENT_TITLE = {"kind": "Kind of", "part": "Part of", "": "Broader"}
 
 
 def esc(s):
@@ -34,7 +35,7 @@ def highlight_ttl(text):
             continue
         s = esc(line)
         s = re.sub(r'(&quot;(?:[^&]|&(?!quot;))*?&quot;(?:@[A-Za-z-]+|\^\^\w+:\w+)?)', r'<span class="s">\1</span>', s)
-        s = re.sub(r'(?<![\w"])((?:skos|dct|aeco|schema|owl|rdfs|xsd|ifc|wd|uc|brick|rec|bot|aat):[\w-]*|@prefix|\ba\b(?= ))', r'<span class="k">\1</span>', s)
+        s = re.sub(r'(?<![\w"])((?:iso-thes|skos|dct|aeco|schema|owl|rdfs|xsd|ifc|wd|uc|brick|rec|bot|aat):[\w-]*|@prefix|\ba\b(?= ))', r'<span class="k">\1</span>', s)
         out.append(s)
     return "\n".join(out)
 
@@ -53,13 +54,19 @@ def kv(rows):
 class Pages:
     """Everything the pages share. render(code) gives one page; sitemap() lists them."""
 
-    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None, viewer_href=""):
+    def __init__(self, concepts, maps, related, tag_defs, turtle, map_sources, version, template, css_href, models=None, examples=None, extras_ttl=None, viewer_href="", parts=None, needs=None, links=None):
         self.cs = concepts  # taxo.load(): every concept, deprecated ones too, since a code never goes away
         self.maps, self.related, self.tag_defs, self.turtle = maps, related, tag_defs, turtle
         self.map_ns = {src: ns for src, (_, _, ns) in map_sources.items()}
         self.map_prefix = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
         self.version, self.template, self.css_href, self.viewer_href = version, template, css_href, viewer_href
         self.models, self.examples, self.extras_ttl = models or {}, examples or {}, extras_ttl or {}
+        self.needs, self.links = needs or {}, links or {}  # taxo.NEEDS and taxo.LINKS
+        self.parts, self.wholes = {}, {}
+        for p in parts or []:
+            if not (concepts[p["whole"]]["deprecated"] or concepts[p["part"]]["deprecated"]):
+                self.parts.setdefault(p["whole"], []).append((p["need"], p["part"]))
+                self.wholes.setdefault(p["part"], []).append(p["whole"])
         self.children = {}
         for code, c in sorted(concepts.items()):
             if not c["deprecated"]:
@@ -124,21 +131,43 @@ class Pages:
         m = meta if meta is not None else (str(n) if n else k)
         return f'<a class="row" href="{k}.html"><span>{esc(self.label(k))}</span><span class="n">{esc(m)}</span></a>'
 
+    def link_section(self, id_, title, codes):
+        return f'<div class="sec" id="{id_}"><h3>{title}</h3><div class="kids">{"".join(self.concept_link(k) for k in codes)}</div></div>'
+
+    def parts_section(self, c):
+        ps = self.parts.get(c["code"], [])
+        if not ps:
+            return ""
+        body = ""
+        for need, (_, words) in self.needs.items():
+            codes = sorted((p for n, p in ps if n == need), key=self.label)
+            if codes:
+                body += f'<h4>{words}</h4><div class="kids">{"".join(self.concept_link(k) for k in codes)}</div>'
+        return f'<div class="sec" id="parts"><h3>Parts ({len(ps)})</h3>{body}</div>'
+
     def family_block(self, c):
-        parts = []
-        parent = c["parent"]
-        sibs = [k for k in self.children.get(parent, []) if k != c["code"]]
+        """The concepts around this one. A marked link says kind of or part of; an unmarked one only says broader or narrower."""
+        code, parent, out = c["code"], c["parent"], []
+        others = sorted((w for w in self.wholes.get(code, []) if w != parent), key=self.label)
         if parent:
-            parts.append(f'<div class="sec" id="broader"><h3>Broader</h3><div class="kids">{self.concept_link(parent)}</div></div>')
+            out.append(self.link_section("broader", PARENT_TITLE[c["link"]], [parent]))
+        if others:
+            out.append(self.link_section("wholes", f"Also part of ({len(others)})" if c["link"] == "part" else f"Part of ({len(others)})", others))
+        kids = self.children.get(code, [])
+        kinds, plain = [k for k in kids if self.cs[k]["link"] == "kind"], [k for k in kids if not self.cs[k]["link"]]
+        if kinds:
+            out.append(self.link_section("kinds", f"Kinds ({len(kinds)})", kinds))
+        if code in self.parts:
+            out.append(self.parts_section(c))
+        if plain:
+            out.append(self.link_section("narrower", f"Narrower ({len(plain)})", plain))
+        elif not kids and code not in self.parts:
+            out.append('<div class="sec" id="narrower"><h3>Narrower</h3><p class="empty-sec">None. This is a leaf.</p></div>')
+        sibs = [k for k in self.children.get(parent, []) if k != code and self.cs[k]["link"] == c["link"]]
         if sibs:
-            title = f"Beside it ({len(sibs)})" if parent else f"Other branches ({len(sibs)})"
-            parts.append(f'<div class="sec" id="siblings"><h3>{title}</h3><div class="kids">{"".join(self.concept_link(k) for k in sibs)}</div></div>')
-        kids = self.children.get(c["code"], [])
-        if kids:
-            parts.append(f'<div class="sec" id="narrower"><h3>Narrower ({len(kids)})</h3><div class="kids">{"".join(self.concept_link(k) for k in kids)}</div></div>')
-        else:
-            parts.append('<div class="sec" id="narrower"><h3>Narrower</h3><p class="empty-sec">None. This is a leaf.</p></div>')
-        return '<div class="family" id="taxonomy">' + "\n".join(parts) + "</div>"
+            title = {"kind": "Other kinds", "part": "Other parts beside it", "": "Beside it"}[c["link"]] if parent else "Other branches"
+            out.append(self.link_section("siblings", f"{title} ({len(sibs)})", sibs))
+        return '<div class="family" id="taxonomy">' + "\n".join(out) + "</div>"
 
     def related_block(self, c):
         rl = [k for k in self.related.get(c["code"], []) if k in self.cs and not self.cs[k]["deprecated"]]
@@ -228,6 +257,11 @@ class Pages:
             ctx["schema"] = PREFIXES["schema"]
         o = {"@context": ctx, "@id": "aeco:" + c["code"], "@type": "skos:Concept", "skos:inScheme": {"@id": "aeco:base"}}
         o["skos:broader" if c["parent"] else "skos:topConceptOf"] = {"@id": "aeco:" + (c["parent"] or "base")}
+        if c["parent"] and c["link"]:
+            ctx["iso-thes"] = PREFIXES["iso-thes"]
+            o["iso-thes:" + self.links[c["link"]]] = {"@id": "aeco:" + c["parent"]}
+        for need, part in self.parts.get(c["code"], []):
+            o.setdefault("aeco:" + self.needs[need][0], []).append({"@id": "aeco:" + part})
         o["skos:notation"] = c["code"]
         o["skos:prefLabel"] = [{"@value": c["label_en_us"], "@language": "en-US"}] + ([{"@value": c["label_en_gb"], "@language": "en-GB"}] if c["label_en_gb"] else [])
         alts = [{"@value": a, "@language": "en-US"} for a in c["alt_en_us"]] + [{"@value": a, "@language": "en-GB"} for a in c["alt_en_gb"]]
@@ -257,7 +291,7 @@ class Pages:
 
     def turtle_tab(self, c):
         body = self.turtle.get(c["code"], "")
-        pfx = [f"@prefix {p}: <{PREFIXES[p]}> ." for p in ("aeco", "skos", "dct", "xsd")]
+        pfx = [f"@prefix {p}: <{PREFIXES[p]}> ." for p in ("aeco", "skos", "dct", "xsd") + (("iso-thes",) if "iso-thes:" in body else ())]
         pfx += [f"@prefix {self.map_prefix[s]}: <{ns}> ." for s, ns in self.map_ns.items() if s in self.map_prefix and re.search(r"\b" + self.map_prefix[s] + r":", body)]
         return "\n".join(pfx) + "\n\n" + body
 

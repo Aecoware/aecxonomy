@@ -12,9 +12,9 @@ An open SKOS taxonomy for architecture, engineering, construction and operations
 
 | Item | Count |
 |---|---|
-| Concepts | 1,118 |
+| Concepts | 1,123 |
 | Top branches | 16 |
-| Synonyms (alternative labels) | 2,288 |
+| Synonyms (alternative labels) | 2,293 |
 | Related links between concepts | 378 |
 | 5W1H routing tags | 1 or 2 on every concept |
 | Links to outside standards | 854, opt-in, plus 23 links by name only |
@@ -34,7 +34,7 @@ Each concept has:
 |---|---|---|
 | aeco-00001 | Built assets | 70 |
 | aeco-00002 | Spaces | 70 |
-| aeco-00003 | Elements and systems | 137 |
+| aeco-00003 | Elements and systems | 142 |
 | aeco-00004 | Work results | 94 |
 | aeco-00005 | Processes and services | 90 |
 | aeco-00006 | Phases | 24 |
@@ -53,7 +53,9 @@ Counts include the branch concept itself. Actions is outside the ISO 12006-2 gro
 
 ## Design rules
 
-- **One concept, one parent.** The tree is at most 3 levels deep. Elements and systems, and Products and equipment, go to 4 levels.
+- **One concept, one place in the tree.** There is no limit on levels. The tree can change; codes cannot.
+- **A parent link says "kind of" or "part of".** A moment frame is a kind of structural frame. A roof structure is a part of a superstructure. A concept can be a kind of one concept and a part of another, never both of the same one. It sits under the concept it is a kind of. If there is none, it sits under its main whole. Superstructure is the first area with these marks; the other parent links say only "broader" until they are checked. [ADR 0006](docs/adr/0006-kinds-and-parts.md) has the rules.
+- **A way to build something is a concept with its own parts.** Mass timber superstructure is a kind of superstructure. `src/parts.tsv` lists the main parts of each whole, and says if the whole always has the part, has at least one of a group, or has it in some designs.
 - **Codes are opaque, permanent and never reused.** A label can change. The code and its meaning stay. When a meaning must change, the old concept is deprecated (`owl:deprecated`), points to its replacement (`dct:isReplacedBy`) and stays in the files. Software that stores a code can trust it.
 - **Plain definitions.** Definitions follow the writing rules of ASD-STE100 Simplified Technical English: short sentences, one meaning for each word, 25 words or fewer in a sentence.
 - **Elements and products are two views of one item.** An element is a part in its place and what it does. A product is the same item as something you specify and buy. Related links join the two.

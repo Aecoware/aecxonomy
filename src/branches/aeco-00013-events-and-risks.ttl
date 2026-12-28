@@ -20,7 +20,6 @@ aeco:aeco-00013 a skos:Concept ;
     aeco:tag aeco:tag-when ;
     aeco:appliesUnder aeco:std-shared ;
     aeco:group "Added" ;
-    aeco:depthLimit 3 ;
     dct:created "2026-10-24"^^xsd:date ;
     dct:modified "2026-10-26"^^xsd:date .
 

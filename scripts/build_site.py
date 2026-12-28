@@ -13,7 +13,7 @@ Reads src/, scripts/shapes.ttl, site/template.html and site/concept-template.htm
   sitemap.xml           the explorer and every concept page
   models/               the 3D models and their posters, copied from src/models/
   aeco.ttl              the core taxonomy in one Turtle file: the scheme, the concepts,
-                        the 5W1H tags, the standard sets and the related links
+                        the 5W1H tags, the standard sets, the related links and the main parts
   aeco.jsonld           the same core taxonomy in JSON-LD
   aeco-mappings.ttl     every link to an outside standard, in one Turtle file
   aeco-examples.ttl     the 3D models and the examples, from the opt-in files src/models.ttl and src/examples/
@@ -40,7 +40,7 @@ import taxo  # noqa: E402
 ROOT = taxo.ROOT
 SRC = taxo.SRC
 SITE = ROOT / "site"
-CORE = ["aeco-base.ttl", "tags.ttl", "standard-sets.ttl", "related.ttl"]
+CORE = ["aeco-base.ttl", "tags.ttl", "standard-sets.ttl", "related.ttl", "parts.ttl"]
 LICENSE_IRI = "https://creativecommons.org/licenses/by/4.0/"
 OUT_PREFIX = {"ifc": "ifc", "wikidata": "wd", "uniclass": "uc", "brick": "brick", "rec": "rec", "bot": "bot", "aat": "aat"}
 BY_NAME = [("iso", "mappings-iso-12006-2.tsv", "iso_12006_2_class"), ("riba", "mappings-riba-plan-of-work.tsv", "riba_stage")]
@@ -49,8 +49,8 @@ SCHEMA = Namespace("https://schema.org/")
 RULE = {  # rule findings from taxo.check: (path, component) for the explorer's validation report
     "en-GB": ("skos:prefLabel", "EnGbLabel"),
     "Length": ("skos:definition", "SentenceLength"),
-    "Depth": ("skos:broader", "DepthLimit"),
     "Children": ("skos:narrower", "ChildCount"),
+    "Part": ("aeco:hasPart", "KindsAndParts"),
     "Label": ("skos:prefLabel", "UniqueLabel"),
     "Shared label": ("skos:altLabel", "SharedLabel"),
     "Ambiguous label": ("skos:hiddenLabel", "AmbiguousLabel"),
@@ -69,7 +69,7 @@ def citation(key, default=""):
 
 
 def bind(g):
-    for prefix, ns in (("aeco", taxo.NS), ("skos", SKOS), ("dct", DCTERMS), ("owl", OWL), ("rdfs", RDFS), ("xsd", XSD)):
+    for prefix, ns in (("aeco", taxo.NS), ("skos", SKOS), ("dct", DCTERMS), ("owl", OWL), ("rdfs", RDFS), ("xsd", XSD), ("iso-thes", taxo.ISO_THES)):
         g.bind(prefix, ns, override=True, replace=True)
     for src, (_, _, ns) in taxo.MAP_SOURCES.items():
         g.bind(OUT_PREFIX.get(src, src), ns, override=True, replace=True)
@@ -91,7 +91,7 @@ def write_exports(version):
     g.add((base, OWL.versionInfo, Literal(version)))
     g.add((base, DCTERMS.license, URIRef(LICENSE_IRI)))
     g.serialize(destination=str(SITE / "aeco.ttl"), format="turtle")
-    context = {"aeco": taxo.NS, "skos": str(SKOS), "dct": str(DCTERMS), "owl": str(OWL), "rdfs": str(RDFS), "xsd": str(XSD)}
+    context = {"aeco": taxo.NS, "skos": str(SKOS), "dct": str(DCTERMS), "owl": str(OWL), "rdfs": str(RDFS), "xsd": str(XSD), "iso-thes": str(taxo.ISO_THES)}
     g.serialize(destination=str(SITE / "aeco.jsonld"), format="json-ld", context=context, indent=1)
     m = Graph()
     for p in sorted(SRC.glob("mappings-*.ttl")):
@@ -117,7 +117,7 @@ def read_mappings():
     return out
 
 
-def concept_ttl(c, maps, related):
+def concept_ttl(c, maps, related, parts=()):
     lines = []
     for src, rel, target, _ in maps.get(c["code"], []):
         if src not in taxo.MAP_SOURCES:
@@ -125,6 +125,9 @@ def concept_ttl(c, maps, related):
         local = target if re.fullmatch(r"[A-Za-z_][\w-]*", target) else None
         obj = f"{OUT_PREFIX[src]}:{local}" if local else f"<{taxo.MAP_SOURCES[src][2]}{target}>"
         lines.append(f"aeco:{c['code']} {taxo.MAP_REL[rel]} {obj} .")
+    for p in parts:
+        if p["whole"] == c["code"]:
+            lines.append(f"aeco:{c['code']} aeco:{taxo.NEEDS[p['need']][0]} aeco:{p['part']} .")
     for other in related.get(c["code"], []):
         lines.append(f"aeco:{c['code']} skos:related aeco:{other} .")
     return taxo.block(c) + ("\n\n" + "\n".join(lines) if lines else "")
@@ -259,7 +262,7 @@ def explorer_file_contents(version, repo):
     cs = {k: c for k, c in taxo.load().items() if not c["deprecated"]}
     maps = read_mappings()
     pairs = [[r["code_a"], r["code_b"]] for r in taxo.read_related()]
-    related = {}
+    related, parts = {}, taxo.read_parts()
     for a, b in pairs:
         related.setdefault(a, []).append(b)
         related.setdefault(b, []).append(a)
@@ -282,7 +285,7 @@ def explorer_file_contents(version, repo):
         "tags": tag_defs,
     }
     turtle = {
-        "ttl": {code: concept_ttl(cs[code], maps, related) for code in cs},
+        "ttl": {code: concept_ttl(cs[code], maps, related, parts) for code in cs},
         "shapes": (ROOT / "scripts" / "shapes.ttl").read_text(encoding="utf-8"),
     }
     return data, turtle, {"cs": cs, "maps": maps, "related": related, "tag_defs": tag_defs}
@@ -294,7 +297,8 @@ def write_concept_pages(ctx, turtle, version, extras):
     css = f"concept.css?v={hashlib.sha256((SITE / 'concept.css').read_bytes()).hexdigest()[:12]}"
     pages = concept_page.Pages(taxo.load(), ctx["maps"], ctx["related"], ctx["tag_defs"], turtle["ttl"], taxo.MAP_SOURCES, version,
                                (SITE / "concept-template.html").read_text(encoding="utf-8"), css, models, examples, extras_ttl,
-                               f"model-parts.js?v={hashlib.sha256((SITE / 'model-parts.js').read_bytes()).hexdigest()[:12]}")
+                               f"model-parts.js?v={hashlib.sha256((SITE / 'model-parts.js').read_bytes()).hexdigest()[:12]}",
+                               taxo.read_parts(), taxo.NEEDS, taxo.LINKS)
     folder = SITE / concept_page.PAGES
     folder.mkdir(exist_ok=True)
     for old in list(folder.glob("*.html")) + list(folder.glob("*.ttl")) + list(folder.glob("*.jsonld")):

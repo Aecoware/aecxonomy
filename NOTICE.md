@@ -113,7 +113,7 @@ The concept pages show a model with three.js (MIT License, Copyright 2010-2024 t
 
 ## Classification systems we do not use
 
-This repository contains no codes and no titles from MasterFormat, UniFormat or OmniClass. Three scope notes name MasterFormat or UniFormat only to explain how a branch is organized.
+This repository contains no codes and no titles from MasterFormat, UniFormat or OmniClass. No concept, note or definition refers to them.
 
 ## Writing rules
 

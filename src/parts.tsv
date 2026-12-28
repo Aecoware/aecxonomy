@@ -1,0 +1,64 @@
+whole	whole_label	part	part_label	need	added
+aeco-00457	Superstructure	aeco-00592	Roof structure	always	2026-12-28
+aeco-00457	Superstructure	aeco-00593	Lateral force-resisting system	always	2026-12-28
+aeco-00457	Superstructure	aeco-00590	Structural frame	choice	2026-12-28
+aeco-00457	Superstructure	aeco-01010	Load-bearing wall	choice	2026-12-28
+aeco-00457	Superstructure	aeco-00591	Floor structure	design	2026-12-28
+aeco-00457	Superstructure	aeco-00594	Stair	design	2026-12-28
+aeco-00457	Superstructure	aeco-01000	Ramp	design	2026-12-28
+aeco-00457	Superstructure	aeco-01055	Movement joint	design	2026-12-28
+aeco-00590	Structural frame	aeco-01009	Column	always	2026-12-28
+aeco-00590	Structural frame	aeco-01008	Beam	design	2026-12-28
+aeco-00590	Structural frame	aeco-01011	Structural connection	design	2026-12-28
+aeco-00591	Floor structure	aeco-01012	Floor slab	design	2026-12-28
+aeco-00591	Floor structure	aeco-01013	Joist	design	2026-12-28
+aeco-00591	Floor structure	aeco-01008	Beam	design	2026-12-28
+aeco-00591	Floor structure	aeco-01014	Truss	design	2026-12-28
+aeco-00592	Roof structure	aeco-01014	Truss	design	2026-12-28
+aeco-00592	Roof structure	aeco-01015	Rafter	design	2026-12-28
+aeco-00592	Roof structure	aeco-01016	Purlin	design	2026-12-28
+aeco-00592	Roof structure	aeco-01008	Beam	design	2026-12-28
+aeco-00592	Roof structure	aeco-01013	Joist	design	2026-12-28
+aeco-00593	Lateral force-resisting system	aeco-01017	Shear wall	choice	2026-12-28
+aeco-00593	Lateral force-resisting system	aeco-01018	Brace	choice	2026-12-28
+aeco-00593	Lateral force-resisting system	aeco-01123	Moment frame	choice	2026-12-28
+aeco-00594	Stair	aeco-01019	Stair flight	always	2026-12-28
+aeco-00594	Stair	aeco-01020	Stair landing	design	2026-12-28
+aeco-00594	Stair	aeco-01021	Railing	design	2026-12-28
+aeco-01000	Ramp	aeco-01021	Railing	design	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-00590	Structural frame	always	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-01008	Beam	always	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-01011	Structural connection	always	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-00592	Roof structure	always	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-00593	Lateral force-resisting system	always	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-00591	Floor structure	design	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-00594	Stair	design	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-01000	Ramp	design	2026-12-28
+aeco-01119	Steel-framed superstructure	aeco-01055	Movement joint	design	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-00590	Structural frame	always	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-00592	Roof structure	always	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-00593	Lateral force-resisting system	always	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-01010	Load-bearing wall	design	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-00591	Floor structure	design	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-00594	Stair	design	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-01000	Ramp	design	2026-12-28
+aeco-01120	Cast-in-place concrete-framed superstructure	aeco-01055	Movement joint	design	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-01011	Structural connection	always	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-00592	Roof structure	always	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-00593	Lateral force-resisting system	always	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-00590	Structural frame	choice	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-01010	Load-bearing wall	choice	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-00591	Floor structure	design	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-00594	Stair	design	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-01000	Ramp	design	2026-12-28
+aeco-01121	Mass timber superstructure	aeco-01055	Movement joint	design	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-01010	Load-bearing wall	always	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-00592	Roof structure	always	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-00593	Lateral force-resisting system	always	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-00591	Floor structure	design	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-00594	Stair	design	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-01000	Ramp	design	2026-12-28
+aeco-01122	Load-bearing masonry superstructure	aeco-01055	Movement joint	design	2026-12-28
+aeco-01123	Moment frame	aeco-01009	Column	always	2026-12-28
+aeco-01123	Moment frame	aeco-01008	Beam	always	2026-12-28
+aeco-01123	Moment frame	aeco-01011	Structural connection	design	2026-12-28

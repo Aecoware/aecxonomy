@@ -22,7 +22,6 @@ aeco:aeco-00008 a skos:Concept ;
     aeco:tag aeco:tag-what , aeco:tag-how ;
     aeco:appliesUnder aeco:std-shared ;
     aeco:group "Resources" ;
-    aeco:depthLimit 3 ;
     dct:created "2026-10-24"^^xsd:date ;
     dct:modified "2026-10-24"^^xsd:date .
 
@@ -61,12 +60,11 @@ aeco:aeco-00238 a skos:Concept ;
         "spec"@en-US ,
         "technical specification"@en-US ;
     skos:definition "A written document that states the products, quality and methods required for the work."@en ;
-    skos:scopeNote "Often organized by MasterFormat in the US"@en ;
     aeco:primaryTag aeco:tag-what ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     dct:created "2026-10-24"^^xsd:date ;
-    dct:modified "2026-10-26"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00239 a skos:Concept ;
     skos:inScheme aeco:base ;

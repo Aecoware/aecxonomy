@@ -17,14 +17,13 @@ aeco:aeco-00004 a skos:Concept ;
         "work result"@en-US ,
         "work section"@en-GB ;
     skos:definition "The finished product of one trade on a built asset. Examples are cast-in-place concrete, drywall and roofing."@en ;
-    skos:scopeNote "One trade's finished work: cast-in-place concrete, drywall, roofing. MasterFormat works this way"@en ;
+    skos:scopeNote "One trade's finished work: cast-in-place concrete, drywall, roofing"@en ;
     aeco:primaryTag aeco:tag-what ;
     aeco:tag aeco:tag-what ;
     aeco:appliesUnder aeco:std-shared ;
     aeco:group "Results" ;
-    aeco:depthLimit 3 ;
     dct:created "2026-10-24"^^xsd:date ;
-    dct:modified "2026-10-24"^^xsd:date .
+    dct:modified "2026-12-28"^^xsd:date .
 
 aeco:aeco-00666 a skos:Concept ;
     skos:inScheme aeco:base ;

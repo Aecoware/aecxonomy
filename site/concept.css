@@ -94,11 +94,13 @@ h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--h1
 .q b { display: inline-flex; align-items: center; gap: 8px; }
 .q span { color: var(--stone-700); }
 .q em { margin-left: 4px; font-style: normal; }
+.sec h4 { margin: 8px 0 0; font-size: 13px; font-weight: 400; color: var(--stone-600); }
+.sec h4 ~ h4 { margin-top: 16px; }
 .family { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
 .kids { display: flex; flex-direction: column; margin: 0 -8px; }
 .kids .row { display: flex; align-items: baseline; gap: 8px; padding: 8px; text-decoration: none; }
 .kids .row:hover, .kids .row:focus-visible { background: var(--paper); }
-.kids .n { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--stone-600); font-variant-numeric: tabular-nums; }
+.kids .n { margin-left: auto; white-space: nowrap; font-family: var(--mono); font-size: 13px; color: var(--stone-600); font-variant-numeric: tabular-nums; }
 .maps { display: flex; flex-direction: column; gap: 8px; }
 .maps .row { display: grid; grid-template-columns: minmax(84px, 118px) minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
 .maps .src { color: var(--stone-600); }
